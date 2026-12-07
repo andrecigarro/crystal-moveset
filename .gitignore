@@ -1,0 +1,5 @@
+# PokéAPI CSV dump (~23MB). Re-download with the steps in the README.
+data/raw/
+
+__pycache__/
+*.py[cod]

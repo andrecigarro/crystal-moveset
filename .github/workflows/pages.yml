@@ -1,0 +1,44 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# pages: write and id-token: write are required by actions/deploy-pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Configure GitHub Pages
+        # enablement is left off. actions/configure-pages can create the
+        # Pages site only with a PAT or GitHub App token
+        # (administration: write). The default GITHUB_TOKEN cannot, and
+        # enablement: true fails the job with
+        # "Resource not accessible by integration" before anything deploys.
+        # One-time setup: Settings → Pages → Source: GitHub Actions.
+        uses: actions/configure-pages@v6
+
+      - name: Upload app directory
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: app
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

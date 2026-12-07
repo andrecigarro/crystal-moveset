@@ -1,0 +1,43 @@
+{
+  "species": {
+    "typhlosion": {
+      "sources": [
+        "https://bulbapedia.bulbagarden.net/wiki/Typhlosion_(Pok%C3%A9mon)/Generation_II_learnset",
+        "https://serebii.net/pokedex-gs/157.shtml"
+      ],
+      "mismatches": [],
+      "levelUpCount": 10,
+      "machineCount": 33,
+      "tutor": [
+        "Flamethrower"
+      ],
+      "types": [
+        "fire"
+      ]
+    },
+    "gengar": {
+      "sources": [
+        "https://bulbapedia.bulbagarden.net/wiki/Gengar_(Pok%C3%A9mon)/Generation_II_learnset"
+      ],
+      "mismatches": [],
+      "levelUpCount": 10,
+      "machineCount": 32,
+      "tutor": [
+        "Thunderbolt"
+      ],
+      "types": [
+        "ghost",
+        "poison"
+      ]
+    }
+  },
+  "ok": true,
+  "crystalTutorMoves": [
+    "Flamethrower",
+    "Ice Beam",
+    "Thunderbolt"
+  ],
+  "magnemiteTypes": [
+    "electric"
+  ]
+}

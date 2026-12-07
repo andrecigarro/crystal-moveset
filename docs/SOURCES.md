@@ -1,0 +1,108 @@
+# Data sources, licenses, and Crystal-specific notes
+
+## Recommended bundle source
+
+**PokéAPI CSV dump** is the primary source for this project.
+
+- Repo: https://github.com/PokeAPI/pokeapi
+- CSVs: https://github.com/PokeAPI/pokeapi/tree/master/data/v2/csv
+- Live API (same data model): https://pokeapi.co/docs/v2
+- License: BSD-3-Clause — https://github.com/PokeAPI/pokeapi/blob/master/LICENSE.md
+- Snapshot used by `scripts/build_crystal.py`: commit `5787c890a4d0650e4c624bf1d17e5e7286b4500c` (2026-12-03)
+- Offline bundling: permitted, provided the copyright notice and license text are retained. Pokémon names are trademarks of Nintendo and Game Freak (the PokéAPI license names Nintendo). This project is an unofficial fan tool.
+
+### How Crystal learnsets appear
+
+- Version group `crystal` is id **4**: https://pokeapi.co/api/v2/version-group/crystal/
+- Learn methods present on that version group: `level-up`, `egg`, `tutor`, `machine`.
+- Table `pokemon_moves.csv`, rows with `version_group_id=4`:
+  - method `1` = level-up (`level` is the learn level)
+  - method `2` = egg
+  - method `3` = tutor
+  - method `4` = machine (join `machines.csv` on `move_id` + `version_group_id=4` to get TM/HM item codes)
+- Crystal tutors in this snapshot: **exactly three moves**, ids 53 / 85 / 58 (Flamethrower, Thunderbolt, Ice Beam), 220 Pokémon-move rows, 153 species. This matches the in-game tutor list.
+
+### How historically correct Gen II stats are produced
+
+Current `moves.csv` values are *latest generation*. Do not use them raw for Crystal.
+
+1. **CSV path (used by the build script):** `move_changelog.csv`. Each row is the *old* power / accuracy / PP / type / effect that applied *before* `changed_in_version_group_id`. Start from current stats, then apply every changelog whose version-group `order` is **greater than** Crystal’s order (6), newest first.
+   - Example: Ice Beam current power is 90; changelog row for version group `x-y` (id 15) has power 95, so Crystal is 95.
+   - Example: Tackle current is 40/100; rolled back through later changes to **35 power, 95 accuracy** in Gen II.
+2. **API path (equivalent):** `GET /api/v2/move/{id}/` → `past_values[]`. Each entry’s `version_group` is when the change happened; the fields are the pre-change values. Ice Beam: `past_values[0].power = 95`, `version_group = x-y`.
+3. **Flavor text:** `move_flavor_text.csv`, `version_group_id=4`, English (`language_id=9`) — 251 Crystal in-game descriptions.
+4. **Mechanical effect text:** `move_effect_prose.csv` for the historical `effect_id` (after changelog rollback). If `move_effect_changelog.csv` records a later wording change, the old prose is preferred.
+5. **Category (Gen II–III):** not the modern per-move `damage_class`. Physical vs special is taken from the move’s **type** (`types.csv` `damage_class_id`). Status moves stay status.
+6. **Hidden Power:** current games use power 60. In Gen II the power (and type) depend on DVs. The build script stores `power: null` and `variablePower: true` rather than publishing 60 or a placeholder 1 from the changelog.
+
+### Known typing gap (documented correction)
+
+`pokemon_types_past.csv` lists Magnemite and Magneton as Electric-only only under generation I, but they remained pure Electric through generation III (Steel was added in Gen IV). The script applies that correction and cites:
+
+- https://bulbapedia.bulbagarden.net/wiki/Magnemite_(Pok%C3%A9mon)
+- https://bulbapedia.bulbagarden.net/wiki/Magneton_(Pok%C3%A9mon)
+
+Fairy typings are already reversed correctly via past types (generation 5).
+
+## Other sources evaluated (not bundled)
+
+### Pokémon Showdown
+
+- https://github.com/smogon/pokemon-showdown
+- Learnsets: `data/learnsets.ts`. Gen II tutor flag is `2T` (Crystal). Level-up `2Lxx`, TM/HM `2M`, egg `2E`.
+- Gen II move *behavior* overrides: `data/mods/gen2/moves.ts` (inherits modern `data/moves.ts`; many power changes live in the main file’s generation logic, not only this mod).
+- License: MIT — https://github.com/smogon/pokemon-showdown/blob/master/LICENSE
+- Offline bundling: yes, keep the copyright notice. Useful as a cross-check or future legality layer. Not used as the PoC data source because Crystal-vs-Gold/Silver is easier to isolate in PokéAPI’s version group `crystal`, and because Showdown learnsets also encode inherited / transfer / event legality that a playthrough companion does not need by default.
+
+### Bulbapedia
+
+- License: CC BY-NC-SA (non-commercial, share-alike, attribution): https://bulbapedia.bulbagarden.net/wiki/Bulbapedia:Copyrights
+- Used as a **citation and verification** source, not as a bundled database (NC/SA is a poor fit for a redistributable data file).
+- Crystal tutor: https://bulbapedia.bulbagarden.net/wiki/Move_Tutor
+- TM/HM locations: https://bulbapedia.bulbagarden.net/wiki/List_of_TM_and_HM_locations_in_Generation_II
+- Verification pages:
+  - https://bulbapedia.bulbagarden.net/wiki/Typhlosion_(Pok%C3%A9mon)/Generation_II_learnset
+  - https://bulbapedia.bulbagarden.net/wiki/Gengar_(Pok%C3%A9mon)/Generation_II_learnset
+
+### Serebii
+
+- Crystal tutor: https://www.serebii.net/crystal/movetutor.shtml
+- TM/HM list: https://www.serebii.net/crystal/tmhm.shtml
+- Typhlosion G/S/C dex: https://serebii.net/pokedex-gs/157.shtml
+- No public open license for scraping or redistributing the site. Used for verification and location/cost citations only.
+
+### PokéDB (pokemondb.net)
+
+- About / reuse policy: https://pokemondb.net/about — written content, design, and data layouts are not offered for reuse; there is no official downloadable API. They point people at Veekun / PokéAPI instead.
+- Not used for bundling.
+
+## Crystal move tutor (verified)
+
+Bill’s father appears **outside the Goldenrod Game Corner** on **Wednesday and Saturday** after the player has entered the **Hall of Fame**, if they have the **Coin Case**. He teaches one of **Flamethrower, Thunderbolt, Ice Beam** for **4000 coins**, **one move per visit**.
+
+- Bulbapedia (NPC identified as Bill’s father; Hall of Fame + Coin Case; 4000 coins): https://bulbapedia.bulbagarden.net/wiki/Move_Tutor
+- Serebii (Goldenrod Game Corner, Wed/Sat, after the Champion, 4000 coins, one move per encounter): https://www.serebii.net/crystal/movetutor.shtml
+
+## Crystal TMs and HMs: buyable vs one-time
+
+In Generation II, **TMs are consumed** when used; **HMs are reusable**. Additional TM copies exist only if a shop or Game Corner sells them (or a later gift is repeated). Sources agree on the following **repeatable purchases**:
+
+**Goldenrod Department Store 5F** (https://bulbapedia.bulbagarden.net/wiki/Walkthrough:Pok%C3%A9mon_Crystal/Part_6, https://www.smogon.com/ingame/guides/gsc_tm_locations):
+
+- TM02 Headbutt — 2000 Poké Dollars, after the Ilex Forest gift
+- TM08 Rock Smash — 1000 Poké Dollars, after the Route 36 gift
+- TM33 Ice Punch — 3000
+- TM41 ThunderPunch — 3000
+- TM48 Fire Punch — 3000
+
+**Goldenrod Game Corner:** TM14 Blizzard, TM25 Thunder, TM38 Fire Blast — 5500 coins each
+(https://bulbapedia.bulbagarden.net/wiki/List_of_TM_and_HM_locations_in_Generation_II, https://www.serebii.net/crystal/tmhm.shtml).
+
+**Celadon Department Store:** TM10 Hidden Power (3000), TM11 Sunny Day (2000), TM17 Protect (3000), TM18 Rain Dance (2000), TM37 Sandstorm (2000)
+(https://www.smogon.com/ingame/guides/gsc_tm_locations, Bulbapedia TM list).
+
+**Celadon Game Corner:** TM15 Hyper Beam (7500 coins), TM29 Psychic (3500 coins), TM32 Double Team (1500 coins).
+
+All seven HMs are received once and are reusable (Ilex Forest, Cianwood, Ecruteak Kimono Girls, Olivine, Sprout Tower, Team Rocket HQ, Ice Path) — same two location pages as above.
+
+Other TMs (gym gifts, overworld items, Sunday friendship TMs at Goldenrod 5F, etc.) are treated as **one-time** in the bundled metadata. TM21 Frustration and TM27 Return are Sunday gifts, not shop stock.
