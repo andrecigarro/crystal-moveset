@@ -76,6 +76,48 @@ check(learner.name + " is offered Swift at Route 32", !!swift, learner.name);
 check("single-use Swift names a best recipient", swift && swift.best && swift.best.speciesId === learner.id, JSON.stringify(swift && swift.best));
 check("Fire Blast is not offered before Goldenrod", !result.teach.some((row) => row.code === "TM38"));
 
+const tms = Object.keys(progress.machines).filter((code) => code.startsWith("TM"));
+const hms = Object.keys(progress.machines).filter((code) => code.startsWith("HM"));
+check("all 50 TMs are present", tms.length === 50, String(tms.length));
+check("all 7 HMs are present", hms.length === 7, String(hms.length));
+for (const code of [...tms, ...hms]) {
+  const places = Progress.placesOf(progress.machines[code]);
+  check(code + " has a location", places.length >= 1 && places.every((place) => place.trim()), JSON.stringify(places));
+}
+check("Headbutt lists the gift and the shop", Progress.placesOf(progress.machines.TM02).length === 2);
+check("Steel Wing lists both places", Progress.placesOf(progress.machines.TM47).length === 2);
+
+const atStore = Progress.obtainLabel(progress, "TM33", "goldenrod");
+const beforeBadge = Progress.obtainLabel(progress, "TM45", "goldenrod");
+check("available punch TM names the store", atStore.startsWith("Available · ") && atStore.includes("Goldenrod Dept. Store 5F"), atStore);
+check("Whitney's TM stays after the badge with its prize", beforeBadge.startsWith("After Plain Badge · ") && beforeBadge.includes("Whitney"), beforeBadge);
+const tutorEarly = Progress.tutorLabel(progress, "goldenrod");
+check("tutor names the Game Corner before the Hall of Fame", tutorEarly.startsWith("After Hall of Fame · ") && tutorEarly.includes("Goldenrod Game Corner"), tutorEarly);
+
+function show(key, checkpoint) {
+  const mon = data.species.find((row) => row.key === key);
+  const listed = Progress.suggestions({
+    advisor: Advisor,
+    species: mon,
+    moves: [],
+    party: [{ speciesId: mon.id, moves: [] }],
+    checkpointId: checkpoint,
+    bag: { auto: true, overrides: {} },
+    data,
+    progress,
+    hmMoveIds: hm,
+  });
+  console.log("--- " + mon.name + " at " + checkpoint + " ---");
+  for (const row of listed.listed.filter((item) => item.code === "TM33" || item.code === "TM45" || item.code === "TM02" || item.code === "HM05" || item.code === "TM38")) {
+    console.log(row.code, data.moves[String(row.moveId)].name + ": " + row.obtain);
+  }
+  for (const row of listed.tutorMoves) {
+    console.log("Tutor", data.moves[String(row.moveId)].name + ": " + row.obtain);
+  }
+}
+show("cyndaquil", "goldenrod");
+show("magnemite", "goldenrod");
+
 if (failed) {
   console.error(failed + " failed");
   process.exit(1);

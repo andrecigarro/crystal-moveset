@@ -320,25 +320,24 @@ function tmSection(entry, species) {
     progress: PROGRESS,
     hmMoveIds: HM_MOVES,
   });
-  const teach = result.teach.slice(0, 3).map((row) => {
+  const lines = (result.listed || []).map((row) => {
     const move = moveOf(row.moveId);
-    const single = !row.repeatable;
-    const who = row.best && row.best.speciesId !== species.id
-      ? `Single-use: ${row.best.name} benefits more (${row.best.delta}).`
-      : single
-        ? `Single-use. ${row.advice.reason}`
-        : row.advice.reason;
-    return `<p class="why"><strong>${esc(row.code)} ${esc(move.name)}</strong> can be taught now. ${esc(who)}</p>`;
+    const single = row.advice && !row.repeatable;
+    const who = !row.advice
+      ? ""
+      : row.best && row.best.speciesId !== species.id
+        ? ` Single-use: ${row.best.name} benefits more (${row.best.delta}).`
+        : single
+          ? ` Single-use. ${row.advice.reason}`
+          : ` ${row.advice.reason}`;
+    return `<p class="where"><strong>${esc(row.code)} ${esc(move.name)}</strong> ${esc(row.obtain)}${esc(who)}</p>`;
   }).join("");
-  const later = result.later.map((row) => {
+  const tutor = (result.tutorMoves || []).map((row) => {
     const move = moveOf(row.moveId);
-    return `<p class="why">${esc(row.code)} ${esc(move.name)} unlocks at ${esc(row.when)}.</p>`;
+    return `<p class="where"><strong>Tutor ${esc(move.name)}</strong> ${esc(row.obtain)}</p>`;
   }).join("");
-  const tutor = result.tutorOpen
-    ? `<p class="why">Bill's father is outside the Goldenrod Game Corner on Wednesday and Saturday.</p>`
-    : "";
-  if (!teach && !later && !tutor) return "";
-  return `<h2>TMs and HMs</h2>${teach}${later}${tutor}`;
+  if (!lines && !tutor) return "";
+  return `<h2>TMs and HMs</h2>${lines}${tutor}`;
 }
 
 function speciesFromAsm(name) {
@@ -659,6 +658,15 @@ function evoLabel(row) {
   return row.method;
 }
 
+function obtainForMove(moveId) {
+  const machine = Object.entries(DATA.machines).find(([, row]) => row.move === moveId);
+  if (machine) return CrystalProgress.obtainLabel(PROGRESS, machine[0], checkpointId);
+  if (PROGRESS.tutor && PROGRESS.tutor.moveIds.includes(moveId)) {
+    return CrystalProgress.tutorLabel(PROGRESS, checkpointId);
+  }
+  return "";
+}
+
 function candidateMoves(species, level) {
   const ids = [];
   function add(id) {
@@ -682,7 +690,8 @@ function openMoveEditor(entry, index) {
     <button class="move" data-pick="0"><div class="name">Leave empty</div></button>
     ${ids.map((id) => {
       const move = moveOf(id);
-      return `<button class="move" data-pick="${id}"><div class="grow"><div class="name">${esc(move.name)}</div><div class="why">${esc(fmtMove(move))}</div></div></button>`;
+      const place = obtainForMove(id);
+      return `<button class="move" data-pick="${id}"><div class="grow"><div class="name">${esc(move.name)}</div><div class="why">${esc(fmtMove(move))}</div>${place ? `<div class="where">${esc(place)}</div>` : ""}</div></button>`;
     }).join("")}`;
   $("sheet").classList.remove("hidden");
   panel.querySelectorAll("[data-pick]").forEach((btn) => {
