@@ -45,6 +45,17 @@ Current `moves.csv` values are *latest generation*. Do not use them raw for Crys
 
 Citations: [Magnemite](https://bulbapedia.bulbagarden.net/wiki/Magnemite_(Pok%C3%A9mon)), [Magneton](https://bulbapedia.bulbagarden.net/wiki/Magneton_(Pok%C3%A9mon)).
 
+## Level-up moves, evolution, and the Move Deleter
+
+Checked against pret/pokecrystal commit `96e5274b540c3b7f82be6622c18b6c419ea81f72`:
+
+- [engine/pokemon/evolve.asm](https://github.com/pret/pokecrystal/blob/96e5274b540c3b7f82be6622c18b6c419ea81f72/engine/pokemon/evolve.asm) `FillMoves` builds a wild or gifted moveset from level-up moves at or below the current level. A new move fills an empty slot; when all four are full, the oldest is shifted out and the new move goes last. The same move is not added twice.
+- [engine/battle/core.asm](https://github.com/pret/pokecrystal/blob/96e5274b540c3b7f82be6622c18b6c419ea81f72/engine/battle/core.asm) raises the level one step at a time and calls `LearnLevelMoves` at each step, on the species it is now, before the battle ends. `LearnLevelMoves` prompts only for moves whose level equals that step.
+- `EvolveAfterBattle` runs from `ExitBattle`, after those prompts. You can cancel it (B) and an Everstone blocks it. On success, `LearnLevelMoves` runs again for the new species and only offers a move if that species learns it at the exact current level and the Pokémon does not already know it. Earlier moves of the new form are not backfilled. A pre-evolution move at a lower level than the evolved form's copy is delayed if you evolve first; a move the evolved form never learns is skipped.
+- [engine/pokemon/learn.asm](https://github.com/pret/pokecrystal/blob/96e5274b540c3b7f82be6622c18b6c419ea81f72/engine/pokemon/learn.asm) refuses to forget an HM in the learn prompt. [maps/MoveDeletersHouse.asm](https://github.com/pret/pokecrystal/blob/96e5274b540c3b7f82be6622c18b6c419ea81f72/maps/MoveDeletersHouse.asm) is the deleter in Blackthorn City, with no fee in the script. There is no Move Reminder in this disassembly. The Move Reminder was introduced in FireRed and LeafGreen.
+
+`app/data/evolutions.json` is extracted from [data/pokemon/evos_attacks.asm](https://github.com/pret/pokecrystal/blob/96e5274b540c3b7f82be6622c18b6c419ea81f72/data/pokemon/evos_attacks.asm) by `scripts/build_evolutions.py`. Species ids are that file's constants, which are National Dex numbers. Cyndaquil evolves at 14 and Quilava at 36, matching the asm. Level-up learnsets in `crystal.json` were already checked against the same file (Cyndaquil's Ember at 12 and Flame Wheel at 27; Quilava's Quick Attack at 21 and Flame Wheel at 31).
+
 ## Other sources evaluated (not bundled)
 
 ### Pokémon Showdown

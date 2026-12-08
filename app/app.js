@@ -1,60 +1,23 @@
-/* Crystal Movesets — offline PWA. Move numbers come from bundled PokéAPI data. */
+/* Crystal Movesets — level-up advisor UI. Decisions live in advisor.js. */
 "use strict";
 
-const STORAGE_KEY = "crystal-moveset-party-v1";
+const STORAGE_KEY = "crystal-moveset-party-v2";
+const LEGACY_KEY = "crystal-moveset-party-v1";
 const DATA_URL = "./data/crystal.json";
-
-const UTILITY_KEYS = new Set([
-  "thunder-wave", "toxic", "stun-spore", "sleep-powder", "spore", "hypnosis",
-  "lovely-kiss", "sing", "confuse-ray", "glare", "rest", "sleep-talk",
-  "recover", "soft-boiled", "milk-drink", "morning-sun", "synthesis", "moonlight",
-  "reflect", "light-screen", "protect", "detect", "swords-dance", "agility",
-  "curse", "belly-drum", "spikes", "mean-look", "spider-web", "heal-bell",
-  "aromatherapy", "baton-pass", "encore", "leech-seed", "will-o-wisp",
-]);
-
-const LEVEL_DAMAGE = new Set(["night-shade", "seismic-toss", "psywave"]);
+const EVO_URL = "./data/evolutions.json";
 
 let DATA = null;
+let EVOS = {};
 let MOVES = null;
 let SPECIES = [];
 let SPECIES_BY_ID = new Map();
+let HM_MOVES = new Set();
 let view = "party";
 let detailId = null;
-let party = loadParty();
-
-function loadParty() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
-  } catch {
-    return [];
-  }
-}
-
-function saveParty() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(party));
-}
+let editIndex = null;
+let party = [];
 
 function $(id) { return document.getElementById(id); }
-
-function moveOf(id) {
-  return MOVES[String(id)];
-}
-
-function fmtStat(v, kind) {
-  if (v == null) {
-    if (kind === "accuracy") return "— (never misses or no check)";
-    if (kind === "power") return "—";
-    return "—";
-  }
-  return String(v);
-}
-
-function typeChip(typeKey, name) {
-  const label = name || (typeKey === "unknown" ? "???" : typeKey);
-  return `<span class="chip" data-type="${typeKey}">${esc(label)}</span>`;
-}
 
 function esc(s) {
   return String(s ?? "")
@@ -64,174 +27,68 @@ function esc(s) {
     .replace(/"/g, "&quot;");
 }
 
-function availableMoves(species, level) {
-  const items = [];
-  const seen = new Map();
-
-  function add(moveId, source, extra) {
-    const move = moveOf(moveId);
-    if (!move) return;
-    const prev = seen.get(moveId);
-    const rec = { move, source, ...extra };
-    if (!prev) {
-      seen.set(moveId, rec);
-      items.push(rec);
-    } else if (source === "level-up" && prev.source !== "level-up") {
-      // Prefer showing that it is also (or primarily) a level-up move.
-      prev.source = "level-up";
-      prev.level = extra.level;
-      if (extra.also) prev.also = extra.also.concat(prev.also || []);
-    } else if (prev.source === "level-up") {
-      prev.also = prev.also || [];
-      prev.also.push({ source, ...extra });
-    }
-  }
-
-  for (const e of species.learnset.levelUp) {
-    if (e.level <= level) add(e.move, "level-up", { level: e.level });
-  }
-  for (const e of species.learnset.machine) {
-    const mac = DATA.machines[e.machine] || { code: e.machine, kind: e.kind, availability: "one-time" };
-    add(e.move, mac.kind === "HM" ? "hm" : "tm", { machine: e.machine, machineInfo: mac });
-  }
-  for (const e of species.learnset.tutor) {
-    add(e.move, "tutor", {});
-  }
-  return items;
+function moveOf(id) {
+  return id ? MOVES[String(id)] : null;
 }
 
-function laterLevelUps(species, level) {
-  return species.learnset.levelUp
-    .filter((e) => e.level > level)
-    .map((e) => ({ move: moveOf(e.move), level: e.level, source: "level-up-later" }))
-    .filter((e) => e.move);
+function typeChip(typeKey, name) {
+  const label = name || (typeKey === "unknown" ? "???" : typeKey);
+  return `<span class="chip" data-type="${typeKey}">${esc(label)}</span>`;
 }
 
-function isStab(species, move) {
-  return move.category !== "status" && species.types.includes(move.type);
+function loadRawParty() {
+  try {
+    const current = localStorage.getItem(STORAGE_KEY);
+    if (current) return JSON.parse(current);
+    const legacy = localStorage.getItem(LEGACY_KEY);
+    return legacy ? JSON.parse(legacy) : [];
+  } catch {
+    return [];
+  }
 }
 
-function expectedPower(move) {
-  if (move.variablePower) return 40; // modest placeholder; real Gen II power is DV-based
-  if (LEVEL_DAMAGE.has(move.key)) return 50;
-  if (move.power == null) return 0;
-  const acc = move.accuracy == null ? 100 : move.accuracy;
-  return move.power * (acc / 100);
+function saveParty() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(party));
 }
 
-function coverageScore(species, move, chart) {
-  if (move.category === "status" || !move.type) return 0;
-  const stabTypes = species.types;
-  let bonus = 0;
-  const targets = Object.keys(chart[move.type] || {});
-  for (const t of targets) {
-    const mul = chart[move.type][t] || 100;
-    const stabBest = Math.max(
-      ...stabTypes.map((st) => (chart[st] && chart[st][t]) || 100)
-    );
-    if (mul >= 200 && stabBest < 200) bonus += 2;
-    if (mul >= 200 && stabBest <= 50) bonus += 2;
-  }
-  return bonus;
+function entryById(id) {
+  return party.find((row) => row.id === id);
 }
 
-function recommend(species, level) {
-  const chart = DATA.typeChart;
-  const pool = availableMoves(species, level);
-  const atk = species.baseStats.atk || 0;
-  const spa = species.baseStats.spa || 0;
-  const prefersSpecial = spa >= atk;
-
-  function score(item) {
-    const m = item.move;
-    let s = 0;
-    const reasons = [];
-    if (m.category === "status") {
-      if (UTILITY_KEYS.has(m.key)) {
-        s = 55;
-        reasons.push("utility / status or recovery");
-      } else {
-        s = 20;
-      }
-    } else {
-      let p = expectedPower(m);
-      if (isStab(species, m)) {
-        p *= 1.5;
-        reasons.push("STAB");
-      }
-      // In Gen II, category follows type. Prefer the side this species attacks with.
-      if (m.category === "special" && prefersSpecial) p *= 1.08;
-      if (m.category === "physical" && !prefersSpecial) p *= 1.08;
-      const cov = coverageScore(species, m, chart);
-      if (cov) reasons.push("coverage");
-      s = p + cov * 8;
-      if (item.source === "level-up") s += 3;
-      if (item.source === "hm" && !isStab(species, m) && p < 80) {
-        s -= 15;
-        reasons.push("HM (consider an HM slave)");
-      } else if (item.source === "hm") {
-        reasons.push("HM — reusable, but it occupies a moveslot");
-      }
-      if (item.source === "tutor") reasons.push("Crystal tutor (4000 coins, post-Hall of Fame)");
-      if (m.variablePower) reasons.push("Hidden Power's type and power depend on DVs");
-    }
-    if (item.source === "tm" && item.machineInfo && item.machineInfo.availability === "buyable") {
-      reasons.push(`buyable ${item.machine}`);
-    }
-    return { ...item, score: s, reasons };
-  }
-
-  const ranked = pool.map(score).sort((a, b) => b.score - a.score);
-  const picked = [];
-  const usedTypes = new Set();
-
-  function take(pred, force) {
-    for (const item of ranked) {
-      if (picked.find((p) => p.move.id === item.move.id)) continue;
-      if (!pred(item)) continue;
-      if (!force && item.move.category !== "status" && usedTypes.has(item.move.type) && picked.length < 3) {
-        continue;
-      }
-      picked.push(item);
-      if (item.move.category !== "status") usedTypes.add(item.move.type);
-      return item;
-    }
-    return null;
-  }
-
-  // 1) Best STAB damaging move
-  take((i) => i.move.category !== "status" && isStab(species, i.move), true);
-  // 2) Coverage: damaging, different type, preferably not redundant
-  take((i) => i.move.category !== "status" && !isStab(species, i.move));
-  // 3) Utility, or second STAB if dual-type / leftover
-  const util = take((i) => i.move.category === "status" && UTILITY_KEYS.has(i.move.key));
-  if (!util) take((i) => i.move.category !== "status");
-  // 4) Best remaining, allowing same type if needed
-  take(() => true, true);
-
-  const summary = [];
-  if (picked.some((p) => isStab(species, p.move))) summary.push("Keeps a STAB attack.");
-  if (picked.some((p) => p.move.category !== "status" && !isStab(species, p.move))) {
-    summary.push("Adds a coverage type so you are not stuck on one attacking type.");
-  }
-  if (picked.some((p) => p.move.category === "status")) summary.push("Includes a utility or status move for the playthrough.");
-  if (picked.some((p) => p.source === "hm")) {
-    summary.push("An HM is in the set — if you only need the field effect, teach it to an HM slave instead.");
-  }
-
-  return { picked, summary, ranked };
+function speciesOf(entry) {
+  return SPECIES_BY_ID.get(entry.speciesId);
 }
 
-/* ---------- views ---------- */
+function fmtMove(move) {
+  if (!move) return "Empty";
+  const power = CrystalAdvisor.powerLabel(move);
+  const acc = move.accuracy == null ? "—" : move.accuracy + "%";
+  const pp = move.pp == null ? "—" : move.pp;
+  return `${move.typeName} · ${move.category} · ${power} pow · ${acc} acc · ${pp} PP`;
+}
 
-function setView(name, opts = {}) {
+function moveLine(id) {
+  const move = moveOf(id);
+  return move ? move.name : "Empty";
+}
+
+function record(entry, row) {
+  entry.history = entry.history || [];
+  entry.history.push(Object.assign({ at: new Date().toISOString(), level: entry.level, speciesId: entry.speciesId }, row));
+}
+
+function setView(name, opts) {
+  if (opts && opts.detailId != null) detailId = opts.detailId;
+  const entry = detailId ? entryById(detailId) : null;
+  if (entry && entry.pending && entry.pending.length && (name === "detail" || name === "learn" || name === "evolve")) {
+    name = entry.pending[0].kind === "learn" ? "learn" : "evolve";
+  }
   view = name;
-  if (opts.detailId != null) detailId = opts.detailId;
-  $("view-party").classList.toggle("hidden", name !== "party");
-  $("view-add").classList.toggle("hidden", name !== "add");
-  $("view-detail").classList.toggle("hidden", name !== "detail");
-  $("backBtn").classList.toggle("hidden", name !== "detail");
-  $("tabbar").classList.toggle("hidden", name === "detail");
+  for (const id of ["party", "add", "detail", "learn", "evolve"]) {
+    $("view-" + id).classList.toggle("hidden", name !== id);
+  }
+  $("backBtn").classList.toggle("hidden", name === "party" || name === "add");
+  $("tabbar").classList.toggle("hidden", name === "learn" || name === "evolve");
   document.querySelectorAll(".tab").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.view === name);
   });
@@ -243,76 +100,77 @@ function setView(name, opts = {}) {
     $("screenTitle").textContent = "Add Pokémon";
     $("screenSub").textContent = "Search the Crystal dex";
     renderAdd();
-  } else {
-    const entry = party.find((p) => p.id === detailId);
-    const sp = entry && SPECIES_BY_ID.get(entry.speciesId);
-    $("screenTitle").textContent = entry && sp ? (entry.nickname || sp.name) : "Pokémon";
-    $("screenSub").textContent = entry ? `Lv. ${entry.level} · ${DATA.gameName}` : "";
+  } else if (name === "detail") {
     renderDetail();
+  } else if (name === "learn") {
+    renderLearn();
+  } else if (name === "evolve") {
+    renderEvolve();
   }
 }
 
 function renderParty() {
   const el = $("view-party");
   if (!party.length) {
-    el.innerHTML = `<div class="empty">No Pokémon yet. Add one from the Add tab, set its level, and review the moves it can learn in Crystal.</div>`;
+    el.innerHTML = `<div class="empty">No Pokémon yet. Add one, then raise its level when it does in the game.</div>`;
     return;
   }
-  el.innerHTML = party.map((p) => {
-    const sp = SPECIES_BY_ID.get(p.speciesId);
-    if (!sp) return "";
-    const selected = (p.selectedMoves || []).map((id) => moveOf(id)).filter(Boolean);
-    const movesLine = selected.length
-      ? selected.map((m) => m.name).join(" · ")
-      : "No moves picked yet";
+  el.innerHTML = party.map((row) => {
+    const species = speciesOf(row);
+    if (!species) return "";
+    const moves = (row.moves || []).map(moveLine).join(" · ");
+    const waiting = row.pending && row.pending.length ? `<p class="why">A level-up choice is waiting.</p>` : "";
     return `<article class="card">
       <div class="party-head">
         <div>
-          <strong>${esc(p.nickname || sp.name)}</strong>
-          <div class="muted">Lv. ${p.level}</div>
+          <strong>${esc(row.nickname || species.name)}</strong>
+          <div class="muted">Lv. ${row.level}</div>
         </div>
-        <div class="types">${sp.types.map((t) => typeChip(t)).join("")}</div>
+        <div class="types">${species.types.map((type) => typeChip(type)).join("")}</div>
       </div>
-      <p class="why">${esc(movesLine)}</p>
+      <p class="why">${esc(moves)}</p>
+      ${waiting}
       <div style="display:flex;gap:8px;margin-top:10px">
-        <button class="primary grow" data-open="${p.id}">Moveset</button>
-        <button class="remove" data-remove="${p.id}">Remove</button>
+        <button class="primary grow" data-open="${esc(row.id)}">Level up</button>
+        <button class="remove" data-remove="${esc(row.id)}">Remove</button>
       </div>
     </article>`;
   }).join("");
-  el.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => setView("detail", { detailId: b.dataset.open })));
-  el.querySelectorAll("[data-remove]").forEach((b) => b.addEventListener("click", () => {
-    party = party.filter((p) => p.id !== b.dataset.remove);
-    saveParty();
-    renderParty();
-  }));
+  el.querySelectorAll("[data-open]").forEach((btn) => {
+    btn.addEventListener("click", () => setView("detail", { detailId: btn.dataset.open }));
+  });
+  el.querySelectorAll("[data-remove]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      party = party.filter((row) => row.id !== btn.dataset.remove);
+      saveParty();
+      renderParty();
+    });
+  });
 }
 
 function renderAdd() {
   const el = $("view-add");
   el.innerHTML = `
-    <input class="search" id="search" type="search" placeholder="Name or number (e.g. Typhlosion)" autocomplete="off" enterkeyhint="search">
+    <input class="search" id="search" type="search" placeholder="Name or number" autocomplete="off">
     <div id="results"></div>
   `;
   const search = $("search");
   const results = $("results");
   const paint = () => {
-    const q = search.value.trim().toLowerCase();
-    const list = !q
+    const query = search.value.trim().toLowerCase();
+    const list = !query
       ? SPECIES.slice(0, 20)
-      : SPECIES.filter((s) => s.name.toLowerCase().includes(q) || String(s.id) === q || s.key.includes(q.replace(/\s+/g, "-"))).slice(0, 30);
-    if (!list.length) {
-      results.innerHTML = `<div class="empty">No matches.</div>`;
-      return;
-    }
-    results.innerHTML = list.map((s) => `
-      <button class="row" data-add="${s.id}">
-        <span class="muted">#${String(s.id).padStart(3, "0")}</span>
-        <span class="grow"><strong>${esc(s.name)}</strong></span>
-        <span class="types">${s.types.map((t) => typeChip(t)).join("")}</span>
+      : SPECIES.filter((species) => species.name.toLowerCase().includes(query) || String(species.id) === query || species.key.includes(query.replace(/\s+/g, "-"))).slice(0, 30);
+    results.innerHTML = list.length ? list.map((species) => `
+      <button class="row" data-add="${species.id}">
+        <span class="muted">#${String(species.id).padStart(3, "0")}</span>
+        <span class="grow"><strong>${esc(species.name)}</strong></span>
+        <span class="types">${species.types.map((type) => typeChip(type)).join("")}</span>
       </button>
-    `).join("");
-    results.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => promptAdd(Number(b.dataset.add))));
+    `).join("") : `<div class="empty">No matches.</div>`;
+    results.querySelectorAll("[data-add]").forEach((btn) => {
+      btn.addEventListener("click", () => promptAdd(Number(btn.dataset.add)));
+    });
   };
   search.addEventListener("input", paint);
   paint();
@@ -320,10 +178,10 @@ function renderAdd() {
 }
 
 function promptAdd(speciesId) {
-  const sp = SPECIES_BY_ID.get(speciesId);
-  const level = Number(window.prompt(`Level for ${sp.name}? (1–100)`, "25"));
+  const species = SPECIES_BY_ID.get(speciesId);
+  const level = Number(window.prompt(`Level for ${species.name}? (1–100)`, "5"));
   if (!Number.isFinite(level)) return;
-  const entry = {
+  const entry = CrystalAdvisor.migrateEntry({
     id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
     speciesId,
     nickname: "",
@@ -331,163 +189,321 @@ function promptAdd(speciesId) {
     game: "crystal",
     selectedMoves: [],
     createdAt: new Date().toISOString(),
-  };
+  }, species);
+  const evo = CrystalAdvisor.levelEvolution(speciesId, EVOS);
+  if (evo && entry.level >= evo.level) {
+    entry.pending = [{
+      kind: "evolve",
+      level: entry.level,
+      speciesId,
+      intoId: evo.into,
+      method: "level",
+      evoLevel: evo.level,
+    }];
+  }
   party.push(entry);
   saveParty();
   setView("detail", { detailId: entry.id });
 }
 
-function setLevel(entry, level) {
-  entry.level = Math.min(100, Math.max(1, level));
-  saveParty();
-  renderDetail();
-}
-
-function toggleMove(entry, moveId) {
-  const cur = entry.selectedMoves || [];
-  if (cur.includes(moveId)) {
-    entry.selectedMoves = cur.filter((id) => id !== moveId);
-  } else if (cur.length < 4) {
-    entry.selectedMoves = cur.concat(moveId);
-  } else {
-    return;
+function changeLevel(entry, toLevel) {
+  const next = Math.min(100, Math.max(1, Math.round(toLevel)));
+  if (entry.pending && entry.pending.length) return;
+  if (next === entry.level) return;
+  const species = speciesOf(entry);
+  if (next > entry.level) {
+    entry.pending = CrystalAdvisor.planLevelUp(species, entry.level, next, EVOS);
   }
+  entry.level = next;
   saveParty();
-  renderDetail();
-}
-
-function applyRecommended(entry, rec) {
-  entry.selectedMoves = rec.picked.map((p) => p.move.id);
-  saveParty();
-  renderDetail();
-}
-
-function moveRow(item, entry, opts = {}) {
-  const m = item.move;
-  const picked = (entry.selectedMoves || []).includes(m.id);
-  const badges = [];
-  badges.push(`<span class="chip" data-type="${m.type}">${esc(m.typeName)}</span>`);
-  badges.push(`<span class="chip">${esc(m.category)}</span>`);
-  if (item.source === "level-up") badges.push(`<span class="chip">Lv ${item.level}</span>`);
-  if (item.source === "level-up-later") badges.push(`<span class="chip later">Lv ${item.level}</span>`);
-  if (item.machine) {
-    const buy = item.machineInfo && item.machineInfo.availability === "buyable";
-    const isHm = item.source === "hm" || (item.machine || "").startsWith("HM");
-    badges.push(`<span class="chip ${isHm ? "hm" : buy ? "buyable" : ""}">${esc(item.machine)}${buy ? " buyable" : ""}</span>`);
-  }
-  if (item.source === "tutor") badges.push(`<span class="chip tutor">Tutor</span>`);
-  if (opts.stab) badges.push(`<span class="chip stab">STAB</span>`);
-  const pow = m.variablePower ? "varies" : fmtStat(m.power, "power");
-  const acc = m.accuracy == null ? "—" : m.accuracy;
-  const why = item.reasons && item.reasons.length
-    ? `<div class="why">${esc(item.reasons.join(" · "))}</div>`
-    : "";
-  return `<div class="move ${picked ? "picked" : ""}" data-move="${m.id}">
-    <div class="grow">
-      <div class="name">${esc(m.name)}</div>
-      <div class="meta">${badges.join("")}</div>
-      ${why}
-    </div>
-    <div class="statline">${pow} / ${acc}% / ${m.pp || "—"} PP</div>
-  </div>`;
+  setView(entry.pending && entry.pending.length ? "learn" : "detail", { detailId: entry.id });
 }
 
 function renderDetail() {
+  const entry = entryById(detailId);
   const el = $("view-detail");
-  const entry = party.find((p) => p.id === detailId);
   if (!entry) {
     el.innerHTML = `<div class="empty">That party member is gone.</div>`;
     return;
   }
-  const sp = SPECIES_BY_ID.get(entry.speciesId);
-  const rec = recommend(sp, entry.level);
-  const avail = availableMoves(sp, entry.level);
-  const later = laterLevelUps(sp, entry.level);
-  const eggs = sp.learnset.egg.map((e) => ({ move: moveOf(e.move), source: "egg" })).filter((e) => e.move);
-
-  const groups = {
-    "Level-up (at or below this level)": avail.filter((i) => i.source === "level-up"),
-    "TMs": avail.filter((i) => i.source === "tm"),
-    "HMs": avail.filter((i) => i.source === "hm"),
-    "Move tutor": avail.filter((i) => i.source === "tutor"),
-  };
-
-  const selectedNote = `${(entry.selectedMoves || []).length}/4 selected — tap a move for details, or use the buttons below each row area after opening a move. Tap the name row to select.`;
-
+  const species = speciesOf(entry);
+  $("screenTitle").textContent = entry.nickname || species.name;
+  $("screenSub").textContent = `Lv. ${entry.level} · ${DATA.gameName}`;
+  const evo = CrystalAdvisor.levelEvolution(species.id, EVOS);
+  const canLevelEvolve = evo && entry.level >= evo.level;
+  const manual = CrystalAdvisor.otherEvolutions(species.id, EVOS);
+  const upcoming = CrystalAdvisor.upcomingMoves(species, entry.level, 4);
+  const history = (entry.history || []).slice(-4).reverse();
   el.innerHTML = `
     <div class="card">
       <div class="party-head">
-        <strong>${esc(sp.name)}</strong>
-        <div class="types">${sp.types.map((t) => typeChip(t)).join("")}</div>
+        <strong>${esc(species.name)}</strong>
+        <div class="types">${species.types.map((type) => typeChip(type)).join("")}</div>
       </div>
-      <div class="level-row">
-        <button class="step" data-lvl="-1" aria-label="Lower level">−</button>
-        <input id="lvl" type="number" min="1" max="100" value="${entry.level}">
-        <button class="step" data-lvl="1" aria-label="Raise level">+</button>
-        <span class="muted">Level</span>
-      </div>
-      ${sp.typeNote ? `<p class="muted">${esc(sp.typeNote)}</p>` : ""}
     </div>
-
-    <h2>Recommended playthrough set</h2>
-    <p class="why">${esc(rec.summary.join(" "))} You can ignore this and pick any four moves yourself.</p>
-    ${rec.picked.map((i) => moveRow(i, entry, { stab: isStab(sp, i.move) })).join("")}
-    <button class="primary" id="useRec" style="width:100%;margin:4px 0 8px">Use this set</button>
-
-    <h2>Your four moves</h2>
-    <p class="why">${esc(selectedNote)}</p>
-    ${(entry.selectedMoves || []).length
-      ? (entry.selectedMoves || []).map((id) => {
-          const m = moveOf(id);
-          return m ? moveRow({ move: m, source: "picked" }, entry, { stab: isStab(sp, m) }) : "";
-        }).join("")
-      : `<div class="empty" style="padding:12px">Nothing selected.</div>`}
-
-    ${Object.entries(groups).map(([title, list]) => list.length ? `
-      <h2>${esc(title)}</h2>
-      ${title === "Move tutor" ? `<p class="note">${esc(DATA.tutor.location)}. ${esc(DATA.tutor.npc)} teaches Flamethrower, Thunderbolt, or Ice Beam for ${DATA.tutor.cost} ${DATA.tutor.costUnit} on ${DATA.tutor.days.join(" and ")}, after the Hall of Fame. ${DATA.tutor.limit}</p>` : ""}
-      ${list.map((i) => moveRow(i, entry, { stab: isStab(sp, i.move) })).join("")}
-    ` : "").join("")}
-
-    ${later.length ? `<h2>Later level-up</h2>${later.map((i) => moveRow(i, entry, { stab: isStab(sp, i.move) })).join("")}` : ""}
-    ${eggs.length ? `<h2>Egg moves (breeding only)</h2><p class="why">Not assumed available during a normal playthrough.</p>${eggs.map((i) => moveRow(i, entry, { stab: isStab(sp, i.move) })).join("")}` : ""}
+    <button class="primary plus" id="plus">+1 level</button>
+    <div class="level-row">
+      <button class="step" id="minus" aria-label="Lower level">−</button>
+      <input id="lvl" type="number" min="1" max="100" value="${entry.level}">
+      <button id="setLevel">Set</button>
+      <span class="muted">Level</span>
+    </div>
+    ${canLevelEvolve ? `<button class="primary" id="evolveNow" style="width:100%;margin-bottom:8px">Evolve into ${esc(SPECIES_BY_ID.get(evo.into).name)}</button>` : ""}
+    ${manual.length ? `<button id="manualEvo" style="width:100%;margin-bottom:8px">Evolve another way</button>` : ""}
+    <h2>Current moves</h2>
+    <p class="why">These are the four moves it has now. Tap one to change it.</p>
+    ${(entry.moves || []).map((id, index) => {
+      const move = moveOf(id);
+      return `<button class="move" data-edit="${index}">
+        <div class="grow">
+          <div class="name">${esc(moveLine(id))}</div>
+          <div class="why">${esc(move ? fmtMove(move) : "Empty slot")}</div>
+        </div>
+      </button>`;
+    }).join("")}
+    <h2>Coming up</h2>
+    ${upcoming.length ? upcoming.map((row) => `<p class="why">Lv ${row.level} · ${esc(moveOf(row.moveId).name)}</p>`).join("") : `<p class="why">No further level-up moves.</p>`}
+    ${history.length ? `<h2>Recent choices</h2>${history.map((row) => `<p class="why">${esc(historyText(row))}</p>`).join("")}` : ""}
   `;
-
-  el.querySelector("[data-lvl='-1']").addEventListener("click", () => setLevel(entry, entry.level - 1));
-  el.querySelector("[data-lvl='1']").addEventListener("click", () => setLevel(entry, entry.level + 1));
-  $("lvl").addEventListener("change", (ev) => setLevel(entry, Number(ev.target.value) || entry.level));
-  $("useRec").addEventListener("click", () => applyRecommended(entry, rec));
-  el.querySelectorAll(".move[data-move]").forEach((row) => {
-    row.addEventListener("click", () => openMoveSheet(entry, Number(row.dataset.move), sp));
+  $("plus").addEventListener("click", () => changeLevel(entry, entry.level + 1));
+  $("minus").addEventListener("click", () => changeLevel(entry, entry.level - 1));
+  $("setLevel").addEventListener("click", () => changeLevel(entry, Number($("lvl").value)));
+  const evolveNow = $("evolveNow");
+  if (evolveNow) {
+    evolveNow.addEventListener("click", () => {
+      entry.pending = [{
+        kind: "evolve",
+        level: entry.level,
+        speciesId: species.id,
+        intoId: evo.into,
+        method: "level",
+        evoLevel: evo.level,
+      }];
+      saveParty();
+      setView("evolve", { detailId: entry.id });
+    });
+  }
+  const manualBtn = $("manualEvo");
+  if (manualBtn) manualBtn.addEventListener("click", () => openManualEvolve(entry, manual));
+  el.querySelectorAll("[data-edit]").forEach((btn) => {
+    btn.addEventListener("click", () => openMoveEditor(entry, Number(btn.dataset.edit)));
   });
 }
 
-function openMoveSheet(entry, moveId, species) {
-  const m = moveOf(moveId);
-  const picked = (entry.selectedMoves || []).includes(m.id);
-  const canPick = picked || (entry.selectedMoves || []).length < 4;
-  const machine = Object.values(DATA.machines).find((x) => x.move === m.id);
-  const tutor = DATA.tutor.moveIds.includes(m.id);
-  $("sheetPanel").innerHTML = `
-    <h2>${esc(m.name)}</h2>
-    <div class="types">${typeChip(m.type, m.typeName)} <span class="chip">${esc(m.category)}</span>${isStab(species, m) ? `<span class="chip stab">STAB</span>` : ""}</div>
-    <dl class="kv">
-      <dt>Power</dt><dd>${m.variablePower ? "Variable (Gen II Hidden Power)" : fmtStat(m.power, "power")}</dd>
-      <dt>Accuracy</dt><dd>${fmtStat(m.accuracy, "accuracy")}</dd>
-      <dt>PP</dt><dd>${fmtStat(m.pp)}</dd>
-      ${m.effectChance != null ? `<dt>Effect %</dt><dd>${m.effectChance}</dd>` : ""}
-    </dl>
-    ${m.flavor ? `<p><strong>Crystal text.</strong> ${esc(m.flavor)}</p>` : ""}
-    ${m.shortEffect ? `<p><strong>Effect.</strong> ${esc(m.shortEffect)}</p>` : ""}
-    ${machine ? `<p class="muted">${esc(machine.code)} · ${esc(machine.availability || "")}${machine.where ? " · " + esc(machine.where) : ""}${machine.cost ? " · " + esc(machine.cost) : ""}</p>` : ""}
-    ${tutor ? `<p class="note">Goldenrod Game Corner tutor: 4000 coins, Wednesday or Saturday, after the Hall of Fame.</p>` : ""}
-    <button class="primary" id="sheetPick" ${canPick ? "" : "disabled"} style="width:100%;margin-top:8px">${picked ? "Remove from set" : "Add to set"}</button>
-    <button class="ghost" data-close style="width:100%;margin-top:8px">Close</button>
+function historyText(row) {
+  const move = moveOf(row.moveId);
+  const replaced = moveOf(row.replacedId);
+  if (row.kind === "skipped") return `Lv ${row.level}: skipped ${move ? move.name : "a move"}`;
+  if (row.kind === "replaced") return `Lv ${row.level}: ${move ? move.name : "move"} replaced ${replaced ? replaced.name : "a move"}`;
+  if (row.kind === "learned") return `Lv ${row.level}: learned ${move ? move.name : "a move"}`;
+  if (row.kind === "evolved") return `Lv ${row.level}: evolved into ${SPECIES_BY_ID.get(row.intoId).name}`;
+  if (row.kind === "edited") return `Edited slot to ${move ? move.name : "empty"}`;
+  if (row.kind === "declined-evolution") return `Lv ${row.level}: did not evolve`;
+  return row.kind;
+}
+
+function renderLearn() {
+  const entry = entryById(detailId);
+  const el = $("view-learn");
+  if (!entry || !entry.pending || !entry.pending.length || entry.pending[0].kind !== "learn") {
+    setView("detail");
+    return;
+  }
+  const event = entry.pending[0];
+  const species = SPECIES_BY_ID.get(event.speciesId) || speciesOf(entry);
+  const move = moveOf(event.moveId);
+  const advice = CrystalAdvisor.adviseLearn({
+    species,
+    moves: entry.moves,
+    newMoveId: event.moveId,
+    moveById: MOVES,
+    chart: DATA.typeChart,
+    hmMoveIds: HM_MOVES,
+    upcoming: CrystalAdvisor.upcomingMoves(species, event.level, 4),
+  });
+  const left = entry.pending.length;
+  $("screenTitle").textContent = move.name;
+  $("screenSub").textContent = `Level ${event.level} · ${left} decision${left === 1 ? "" : "s"} left`;
+  const recommended = advice.recommendation;
+  el.innerHTML = `
+    <div class="learn-grid">
+      <div>
+        <div class="card">
+          <div class="party-head">
+            <strong>${esc(move.name)}</strong>
+            <div class="types">${typeChip(move.type, move.typeName)} ${typeChip(move.category)}</div>
+          </div>
+          <p class="why">${esc(fmtMove(move))}</p>
+          ${move.flavor ? `<p class="why">${esc(move.flavor)}</p>` : ""}
+        </div>
+        <p class="reason">${esc(advice.reason)}</p>
+        <p class="warn">${esc(advice.skipWarning)}</p>
+        ${advice.hmNote ? `<p class="warn">${esc(advice.hmNote)}</p>` : ""}
+        <h2>Coming up</h2>
+        ${advice.upcoming.length ? advice.upcoming.map((row) => `<p class="why">Lv ${row.level} · ${esc(moveOf(row.moveId).name)}</p>`).join("") : `<p class="why">Nothing else soon.</p>`}
+      </div>
+      <div>
+        <h2>Keep or replace</h2>
+        ${advice.options.map((option, index) => option.action === "skip" ? "" : optionButton(option, recommended, entry, index)).join("")}
+        <button class="move ${recommended.action === "skip" ? "recommended" : ""}" id="skip">
+          <div class="grow">
+            <div class="name">Skip ${esc(move.name)}</div>
+            <div class="why">Score if you keep the set: ${advice.options[0].score}</div>
+          </div>
+        </button>
+      </div>
+    </div>
   `;
+  el.querySelectorAll("[data-option]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (btn.dataset.hm === "true") return;
+      applyLearn(entry, advice.options[Number(btn.dataset.option)]);
+    });
+  });
+  $("skip").addEventListener("click", () => applyLearn(entry, advice.options[0]));
+}
+
+function optionButton(option, recommended, entry, index) {
+  const current = entry.moves[option.index];
+  const currentMove = moveOf(current);
+  const isRec = recommended.action === option.action && recommended.index === option.index;
+  const label = option.action === "fill" ? "Learn into empty slot" : `Replace ${currentMove ? currentMove.name : "empty"}`;
+  const note = option.hm
+    ? "HM — can't forget it here"
+    : option.onlyAnswer.length
+      ? `Only answer to ${option.onlyAnswer.join(", ")}`
+      : `Set score ${option.score}`;
+  return `<button class="move option ${isRec ? "recommended" : ""}" data-option="${index}" data-hm="${option.hm ? "true" : "false"}" ${option.hm ? "disabled" : ""}>
+    <div class="grow">
+      <div class="name">${esc(label)}${isRec ? " · suggested" : ""}</div>
+      <div class="why">${esc(note)}</div>
+    </div>
+    <div class="score">${option.score}</div>
+  </button>`;
+}
+
+function applyLearn(entry, option) {
+  const event = entry.pending[0];
+  if (option.action === "skip") {
+    record(entry, { kind: "skipped", moveId: event.moveId });
+  } else {
+    const replacedId = entry.moves[option.index];
+    entry.moves[option.index] = event.moveId;
+    record(entry, {
+      kind: replacedId ? "replaced" : "learned",
+      moveId: event.moveId,
+      replacedId: replacedId || null,
+    });
+  }
+  entry.pending.shift();
+  saveParty();
+  setView("detail", { detailId: entry.id });
+}
+
+function renderEvolve() {
+  const entry = entryById(detailId);
+  const el = $("view-evolve");
+  if (!entry || !entry.pending || entry.pending[0].kind !== "evolve") {
+    setView("detail");
+    return;
+  }
+  const event = entry.pending[0];
+  const pre = SPECIES_BY_ID.get(event.speciesId);
+  const next = SPECIES_BY_ID.get(event.intoId);
+  const notes = CrystalAdvisor.evolutionNotes(pre, next, entry.level, MOVES);
+  $("screenTitle").textContent = "Evolve?";
+  $("screenSub").textContent = `${pre.name} → ${next.name}`;
+  el.innerHTML = `
+    <div class="card">
+      <strong>${esc(pre.name)}</strong> can evolve into <strong>${esc(next.name)}</strong>.
+      <p class="why">Crystal offers evolution after the level-up moves for this level. You can refuse it. B cancels evolution in the game, and an Everstone blocks it.</p>
+    </div>
+    ${notes.length ? `<h2>What changes</h2>${notes.map((note) => `<p class="why">${esc(note)}</p>`).join("")}` : `<p class="why">No level-up move is delayed or skipped by evolving now.</p>`}
+    <button class="primary plus" id="doEvolve">Evolve into ${esc(next.name)}</button>
+    <button id="noEvolve" style="width:100%">Not yet</button>
+  `;
+  $("doEvolve").addEventListener("click", () => acceptEvolution(entry, next.id));
+  $("noEvolve").addEventListener("click", () => {
+    record(entry, { kind: "declined-evolution", intoId: next.id });
+    entry.pending.shift();
+    saveParty();
+    setView("detail", { detailId: entry.id });
+  });
+}
+
+function acceptEvolution(entry, intoId) {
+  const from = SPECIES_BY_ID.get(entry.speciesId);
+  entry.pending.shift();
+  entry.speciesId = intoId;
+  record(entry, { kind: "evolved", intoId, fromId: from.id });
+  const next = SPECIES_BY_ID.get(intoId);
+  const extra = CrystalAdvisor.postEvolutionLearns(next, entry.level, entry.moves);
+  entry.pending = extra.concat(entry.pending || []);
+  saveParty();
+  setView("detail", { detailId: entry.id });
+}
+
+function openManualEvolve(entry, rows) {
+  const panel = $("sheetPanel");
+  panel.innerHTML = `<h2>Evolve ${esc(speciesOf(entry).name)}</h2>
+    <p class="why">These are not level-up evolutions. Pick the one you did in the game.</p>
+    ${rows.map((row, index) => {
+      const name = SPECIES_BY_ID.get(row.into).name;
+      return `<button class="move" data-evo="${index}"><div class="grow"><div class="name">${esc(name)}</div><div class="why">${esc(evoLabel(row))}</div></div></button>`;
+    }).join("")}
+    <button class="ghost" data-close style="width:100%">Close</button>`;
   $("sheet").classList.remove("hidden");
-  $("sheetPick").addEventListener("click", () => {
-    toggleMove(entry, m.id);
-    closeSheet();
+  panel.querySelectorAll("[data-evo]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      closeSheet();
+      acceptEvolution(entry, rows[Number(btn.dataset.evo)].into);
+    });
+  });
+}
+
+function evoLabel(row) {
+  if (row.method === "item") return `Use ${row.item}`;
+  if (row.method === "trade") return row.item ? `Trade holding ${row.item}` : "Trade";
+  if (row.method === "happiness") return `Happiness (${row.when})`;
+  if (row.method === "stat") return `Level ${row.level}, ${row.compare}`;
+  return row.method;
+}
+
+function candidateMoves(species, level) {
+  const ids = [];
+  function add(id) {
+    if (id && !ids.includes(id)) ids.push(id);
+  }
+  for (const row of species.learnset.levelUp) {
+    if (row.level <= level) add(row.move);
+  }
+  for (const row of species.learnset.machine) add(row.move);
+  for (const row of species.learnset.tutor) add(row.move);
+  return ids;
+}
+
+function openMoveEditor(entry, index) {
+  editIndex = index;
+  const species = speciesOf(entry);
+  const ids = candidateMoves(species, entry.level);
+  const panel = $("sheetPanel");
+  panel.innerHTML = `<h2>Slot ${index + 1}</h2>
+    <p class="why">Level-up moves at or below this level, plus TMs, HMs, and the Crystal tutor.</p>
+    <button class="move" data-pick="0"><div class="name">Leave empty</div></button>
+    ${ids.map((id) => {
+      const move = moveOf(id);
+      return `<button class="move" data-pick="${id}"><div class="grow"><div class="name">${esc(move.name)}</div><div class="why">${esc(fmtMove(move))}</div></div></button>`;
+    }).join("")}`;
+  $("sheet").classList.remove("hidden");
+  panel.querySelectorAll("[data-pick]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const picked = Number(btn.dataset.pick);
+      entry.moves[index] = picked || null;
+      record(entry, { kind: "edited", moveId: picked || null });
+      saveParty();
+      closeSheet();
+      renderDetail();
+    });
   });
 }
 
@@ -497,30 +513,36 @@ function closeSheet() {
 
 async function boot() {
   try {
-    const res = await fetch(DATA_URL);
-    if (!res.ok) throw new Error(`Could not load ${DATA_URL} (${res.status})`);
-    DATA = await res.json();
+    const [dataRes, evoRes] = await Promise.all([fetch(DATA_URL), fetch(EVO_URL)]);
+    if (!dataRes.ok) throw new Error(`Could not load ${DATA_URL} (${dataRes.status})`);
+    if (!evoRes.ok) throw new Error(`Could not load ${EVO_URL} (${evoRes.status})`);
+    DATA = await dataRes.json();
+    EVOS = (await evoRes.json()).bySpeciesId;
     MOVES = DATA.moves;
     SPECIES = DATA.species;
-    SPECIES_BY_ID = new Map(SPECIES.map((s) => [s.id, s]));
+    SPECIES_BY_ID = new Map(SPECIES.map((species) => [species.id, species]));
+    HM_MOVES = new Set(Object.values(DATA.machines).filter((machine) => machine.kind === "HM").map((machine) => machine.move));
   } catch (err) {
     const box = $("bootError");
     box.classList.remove("hidden");
-    box.textContent = "Failed to load Crystal data. Serve this folder over HTTP (for example: python3 -m http.server) so data/crystal.json can be fetched. " + err.message;
+    box.textContent = "Failed to load Crystal data. Serve this folder over HTTP so the JSON can be fetched. " + err.message;
     return;
   }
-
-  $("backBtn").addEventListener("click", () => setView("party"));
+  party = loadRawParty().map((entry) => CrystalAdvisor.migrateEntry(entry, SPECIES_BY_ID.get(entry.speciesId)));
+  saveParty();
+  $("backBtn").addEventListener("click", () => {
+    const entry = detailId ? entryById(detailId) : null;
+    if (entry && entry.pending && entry.pending.length) return;
+    setView("party");
+  });
   document.querySelectorAll(".tab").forEach((btn) => {
     btn.addEventListener("click", () => setView(btn.dataset.view));
   });
   $("sheet").addEventListener("click", (ev) => {
-    if (ev.target.closest("[data-close]")) closeSheet();
+    if (ev.target.closest("[data-close]") || ev.target.classList.contains("sheet-backdrop")) closeSheet();
   });
   setView("party");
-
   if ("serviceWorker" in navigator) {
-    // Scope stays on this directory: "/" locally, "/crystal-moveset/" on Pages.
     navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
   }
 }
