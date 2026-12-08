@@ -50,8 +50,8 @@
                   "note": ""
                 },
                 {
-                  "item": "CYNDAQUIL",
-                  "name": "Cyndaquil",
+                  "item": "CHIKORITA",
+                  "name": "Chikorita",
                   "kind": "pokemon",
                   "when": "",
                   "note": "level 5, holding Berry"
@@ -62,13 +62,6 @@
                   "kind": "item",
                   "when": "after the Rising Badge",
                   "note": ""
-                },
-                {
-                  "item": "CHIKORITA",
-                  "name": "Chikorita",
-                  "kind": "pokemon",
-                  "when": "",
-                  "note": "level 5, holding Berry"
                 },
                 {
                   "item": "EVERSTONE",
@@ -83,10 +76,17 @@
                   "kind": "pokemon",
                   "when": "",
                   "note": "level 5, holding Berry"
+                },
+                {
+                  "item": "CYNDAQUIL",
+                  "name": "Cyndaquil",
+                  "kind": "pokemon",
+                  "when": "",
+                  "note": "level 5, holding Berry"
                 }
               ],
               "name": "Prof. Elm",
-              "line": "Gives Cyndaquil (level 5, holding Berry), Chikorita (level 5, holding Berry), Totodile (level 5, holding Berry). Later: S.S. Ticket, after the Elite Four. Later: Master Ball, after the Rising Badge. Later: Everstone, after Togepi was shown."
+              "line": "Gives Chikorita (level 5, holding Berry), Totodile (level 5, holding Berry), Cyndaquil (level 5, holding Berry). Later: S.S. Ticket, after the Elite Four. Later: Master Ball, after the Rising Badge. Later: Everstone, after Togepi was shown."
             }
           ],
           "marts": [],
@@ -127,7 +127,7 @@
           "ref": null
         },
         {
-          "text": "Door into Elm's lab. Prof. Elm: Gives Cyndaquil (level 5, holding Berry), Chikorita (level 5, holding Berry), Totodile (level 5, holding Berry). Later: S.S. Ticket, after the Elite Four. Later: Master Ball, after the Rising Badge. Later: Everstone, after Togepi was shown.",
+          "text": "Door into Elm's lab. Prof. Elm: Gives Chikorita (level 5, holding Berry), Totodile (level 5, holding Berry), Cyndaquil (level 5, holding Berry). Later: S.S. Ticket, after the Elite Four. Later: Master Ball, after the Rising Badge. Later: Everstone, after Togepi was shown.",
           "ref": null
         },
         {
@@ -141,9 +141,16 @@
         {
           "text": "Leave toward Route 27.",
           "ref": null
+        },
+        {
+          "text": "Optional detour: Player's house 2F. Come back later with Cut.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
+      "goalReached": true,
+      "goal": "ROUTE_27",
       "walkTools": []
     },
     {
@@ -281,7 +288,7 @@
           "ref": null
         },
         {
-          "text": "Potion (item ball) is here. Detour about 11 steps.",
+          "text": "Potion (item ball) is here. Detour of 11 steps.",
           "ref": {
             "type": "item",
             "item": "POTION",
@@ -289,15 +296,7 @@
           }
         },
         {
-          "text": "Go west one step.",
-          "ref": null
-        },
-        {
-          "text": "Go south 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go west about 4 steps.",
+          "text": "Head south-west.",
           "ref": null
         },
         {
@@ -305,7 +304,15 @@
           "ref": null
         },
         {
-          "text": "Go west about 10 steps.",
+          "text": "Go west about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head south-west.",
+          "ref": null
+        },
+        {
+          "text": "Go west about 9 steps.",
           "ref": null
         },
         {
@@ -333,11 +340,11 @@
           "ref": null
         },
         {
-          "text": "Go north one step.",
+          "text": "Head north-west.",
           "ref": null
         },
         {
-          "text": "Go west 3 steps.",
+          "text": "Go west 2 steps.",
           "ref": null
         },
         {
@@ -349,15 +356,7 @@
           "ref": null
         },
         {
-          "text": "Go north one step.",
-          "ref": null
-        },
-        {
-          "text": "Go west 3 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go south one step.",
+          "text": "Head north-west.",
           "ref": null
         },
         {
@@ -365,7 +364,15 @@
           "ref": null
         },
         {
-          "text": "Go south one step.",
+          "text": "Head south-west.",
+          "ref": null
+        },
+        {
+          "text": "Go west one step.",
+          "ref": null
+        },
+        {
+          "text": "Go south 2 steps.",
           "ref": null
         },
         {
@@ -373,7 +380,7 @@
           "ref": null
         },
         {
-          "text": "Berry (tree) is here. Detour about 4 steps.",
+          "text": "Berry (tree) is here. Detour of 5 steps.",
           "ref": {
             "type": "item",
             "item": "BERRY",
@@ -381,15 +388,30 @@
           }
         },
         {
-          "text": "Go west 3 steps.",
+          "text": "Head south-west.",
+          "ref": null
+        },
+        {
+          "text": "Go south 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go west 2 steps.",
           "ref": null
         },
         {
           "text": "Leave toward Cherrygrove City.",
           "ref": null
+        },
+        {
+          "text": "Optional detour: Route 29 Route 46 gate. It is off the story path, 4 steps from the route.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
+      "goalReached": true,
+      "goal": "CHERRYGROVE_CITY",
       "walkTools": []
     },
     {
@@ -554,7 +576,7 @@
           "ref": null
         },
         {
-          "text": "Rival is on the path, so the battle starts. Rival (you chose Cyndaquil): Totodile Lv5 | Rival (you chose Totodile): Chikorita Lv5 | Rival (you chose Chikorita): Cyndaquil Lv5.",
+          "text": "Rival is here. Rival (you chose Cyndaquil): Totodile Lv5 | Rival (you chose Totodile): Chikorita Lv5 | Rival (you chose Chikorita): Cyndaquil Lv5.",
           "ref": {
             "type": "trainer",
             "class": "RIVAL1",
@@ -574,15 +596,18 @@
           "ref": null
         },
         {
-          "text": "Door into Cherrygrove Mart.",
+          "text": "Leave toward Route 30.",
           "ref": null
         },
         {
-          "text": "Leave toward Route 30.",
-          "ref": null
+          "text": "Optional detour: Cherrygrove Mart. It is off the story path, 13 steps from the route.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
+      "goalReached": true,
+      "goal": "ROUTE_30",
       "walkTools": []
     },
     {
@@ -871,11 +896,11 @@
           "ref": null
         },
         {
-          "text": "Go east one step.",
+          "text": "Head north-east.",
           "ref": null
         },
         {
-          "text": "Go north about 4 steps.",
+          "text": "Go north 3 steps.",
           "ref": null
         },
         {
@@ -883,7 +908,7 @@
           "ref": null
         },
         {
-          "text": "Berry (tree) is here. Detour about 6 steps.",
+          "text": "Berry (tree) is here. Detour of 6 steps.",
           "ref": {
             "type": "item",
             "item": "BERRY",
@@ -899,7 +924,7 @@
           "ref": null
         },
         {
-          "text": "Antidote (item ball) is here. Detour about 4 steps.",
+          "text": "Antidote (item ball) is here. Detour of 4 steps.",
           "ref": {
             "type": "item",
             "item": "ANTIDOTE",
@@ -911,7 +936,7 @@
           "ref": null
         },
         {
-          "text": "Youngster Joey is off the path, about 10 steps aside. Rattata Lv4. He gives his phone number.",
+          "text": "Youngster Joey is off the path, 10 steps aside. Rattata Lv4. He gives his phone number.",
           "ref": {
             "type": "trainer",
             "class": "YOUNGSTER",
@@ -931,7 +956,7 @@
           "ref": null
         },
         {
-          "text": "Youngster Mikey is off the path, about 7 steps aside. Pidgey Lv2, Rattata Lv4.",
+          "text": "Youngster Mikey is off the path, 7 steps aside. Pidgey Lv2, Rattata Lv4.",
           "ref": {
             "type": "trainer",
             "class": "YOUNGSTER",
@@ -943,15 +968,15 @@
           "ref": null
         },
         {
-          "text": "Go east one step.",
+          "text": "Head north-east.",
           "ref": null
         },
         {
-          "text": "Go north about 8 steps.",
+          "text": "Go north about 7 steps.",
           "ref": null
         },
         {
-          "text": "Potion (hidden) is here. Detour about 2 steps.",
+          "text": "Potion (hidden) is here. Detour of 2 steps.",
           "ref": {
             "type": "item",
             "item": "POTION",
@@ -959,7 +984,7 @@
           }
         },
         {
-          "text": "Psncure Berry (tree) is here. Detour about 5 steps.",
+          "text": "Psncure Berry (tree) is here. Detour of 5 steps.",
           "ref": {
             "type": "item",
             "item": "PSNCUREBERRY",
@@ -971,12 +996,13 @@
           "ref": null
         },
         {
-          "text": "Bug Catcher Don is off the path, about 13 steps aside. Caterpie Lv3, Caterpie Lv3.",
+          "text": "Optional detour: Bug Catcher Don is off the path, 13 steps aside. Caterpie Lv3, Caterpie Lv3.",
           "ref": {
             "type": "trainer",
             "class": "BUG_CATCHER",
             "id": "DON"
-          }
+          },
+          "optional": true
         },
         {
           "text": "Leave toward Route 31.",
@@ -984,6 +1010,8 @@
         }
       ],
       "reachedExit": true,
+      "goalReached": true,
+      "goal": "ROUTE_31",
       "walkTools": []
     },
     {
@@ -1249,7 +1277,7 @@
           "ref": null
         },
         {
-          "text": "Bug Catcher Wade is off the path, about 2 steps aside. Caterpie Lv2, Caterpie Lv2, Weedle Lv3, Caterpie Lv2. He gives his phone number.",
+          "text": "Bug Catcher Wade is off the path, 2 steps aside. Caterpie Lv2, Caterpie Lv2, Weedle Lv3, Caterpie Lv2. He gives his phone number.",
           "ref": {
             "type": "trainer",
             "class": "BUG_CATCHER",
@@ -1257,19 +1285,11 @@
           }
         },
         {
-          "text": "Potion (item ball) is here. Detour about 16 steps.",
-          "ref": {
-            "type": "item",
-            "item": "POTION",
-            "map": "ROUTE_31"
-          }
-        },
-        {
           "text": "Go west one step.",
           "ref": null
         },
         {
-          "text": "Poke Ball (item ball) is here. Detour about 3 steps.",
+          "text": "Poke Ball (item ball) is here. Detour of 3 steps.",
           "ref": {
             "type": "item",
             "item": "POKE_BALL",
@@ -1281,7 +1301,7 @@
           "ref": null
         },
         {
-          "text": "Bitter Berry (tree) is here. Detour about 5 steps.",
+          "text": "Bitter Berry (tree) is here. Detour of 5 steps.",
           "ref": {
             "type": "item",
             "item": "BITTER_BERRY",
@@ -1297,11 +1317,27 @@
           "ref": null
         },
         {
+          "text": "Optional detour: Potion (item ball) is here. Detour of 16 steps.",
+          "ref": {
+            "type": "item",
+            "item": "POTION",
+            "map": "ROUTE_31"
+          },
+          "optional": true
+        },
+        {
           "text": "Leave toward Violet City.",
           "ref": null
+        },
+        {
+          "text": "Optional detour: Route 31 Violet gate. It is off the story path, 11 steps from the route.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
+      "goalReached": true,
+      "goal": "VIOLET_CITY",
       "walkTools": []
     },
     {
@@ -1410,47 +1446,64 @@
           "ref": null
         },
         {
-          "text": "Hyper Potion (hidden) is here. Detour about 14 steps.",
+          "text": "Optional detour: Hyper Potion (hidden) is here. Detour of 14 steps.",
           "ref": {
             "type": "item",
             "item": "HYPER_POTION",
             "map": "VIOLET_CITY"
-          }
+          },
+          "optional": true
         },
         {
-          "text": "Door into Violet Kyles house.",
-          "ref": null
-        },
-        {
-          "text": "Rare Candy (item ball) is here. Detour about 21 steps.",
-          "ref": {
-            "type": "item",
-            "item": "RARE_CANDY",
-            "map": "VIOLET_CITY"
-          }
-        },
-        {
-          "text": "Przcure Berry (tree) is here. Detour about 24 steps.",
+          "text": "Optional detour: Przcure Berry (tree) is here. Detour of 24 steps.",
           "ref": {
             "type": "item",
             "item": "PRZCUREBERRY",
             "map": "VIOLET_CITY"
-          }
+          },
+          "optional": true
         },
         {
-          "text": "Pp Up (item ball) is here. Detour about 56 steps.",
+          "text": "Optional detour: Pp Up (item ball) is here. Detour of 56 steps.",
           "ref": {
             "type": "item",
             "item": "PP_UP",
             "map": "VIOLET_CITY"
-          }
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Rare Candy (item ball) is here. Detour of 21 steps.",
+          "ref": {
+            "type": "item",
+            "item": "RARE_CANDY",
+            "map": "VIOLET_CITY"
+          },
+          "optional": true
         },
         {
           "text": "Leave toward Route 32.",
           "ref": null
+        },
+        {
+          "text": "Optional detour: Violet Mart. It is off the story path, 35 steps from the route.",
+          "ref": null,
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Violet Nickname Speech house. It is off the story path, 43 steps from the route.",
+          "ref": null,
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Violet Kyles house. It is off the story path, 17 steps from the route.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
+      "goalReached": true,
+      "goal": "ROUTE_32",
       "walkTools": []
     },
     {
@@ -1774,11 +1827,11 @@
           "ref": null
         },
         {
-          "text": "Go west one step.",
+          "text": "Head north-west.",
           "ref": null
         },
         {
-          "text": "Go north about 5 steps.",
+          "text": "Go north about 4 steps.",
           "ref": null
         },
         {
@@ -1794,7 +1847,7 @@
           "ref": null
         },
         {
-          "text": "X Accuracy (item ball) is here. Detour about 5 steps.",
+          "text": "X Accuracy (item ball) is here. Detour of 5 steps.",
           "ref": {
             "type": "item",
             "item": "X_ACCURACY",
@@ -1806,7 +1859,7 @@
           "ref": null
         },
         {
-          "text": "Sage Nico is beside the path. Bellsprout Lv3, Bellsprout Lv3, Bellsprout Lv3.",
+          "text": "Sage Nico is here. Bellsprout Lv3, Bellsprout Lv3, Bellsprout Lv3.",
           "ref": {
             "type": "trainer",
             "class": "SAGE",
@@ -1822,7 +1875,7 @@
           "ref": null
         },
         {
-          "text": "Parlyz Heal (item ball) is here. Detour about 5 steps.",
+          "text": "Parlyz Heal (item ball) is here. Detour of 5 steps.",
           "ref": {
             "type": "item",
             "item": "PARLYZ_HEAL",
@@ -1838,7 +1891,7 @@
           "ref": null
         },
         {
-          "text": "Sage Chow is on the path, so the battle starts. Bellsprout Lv3, Bellsprout Lv3, Bellsprout Lv3.",
+          "text": "Sage Chow is here. Bellsprout Lv3, Bellsprout Lv3, Bellsprout Lv3.",
           "ref": {
             "type": "trainer",
             "class": "SAGE",
@@ -1866,7 +1919,7 @@
           "ref": null
         },
         {
-          "text": "Sage Edmond is on the path, so the battle starts. Bellsprout Lv3, Bellsprout Lv3, Bellsprout Lv3.",
+          "text": "Sage Edmond is here. Bellsprout Lv3, Bellsprout Lv3, Bellsprout Lv3.",
           "ref": {
             "type": "trainer",
             "class": "SAGE",
@@ -1882,7 +1935,7 @@
           "ref": null
         },
         {
-          "text": "Potion (item ball) is here. Detour about 4 steps.",
+          "text": "Potion (item ball) is here. Detour of 4 steps.",
           "ref": {
             "type": "item",
             "item": "POTION",
@@ -1894,7 +1947,7 @@
           "ref": null
         },
         {
-          "text": "Sage Jin is on the path, so the battle starts. Bellsprout Lv6.",
+          "text": "Sage Jin is here. Bellsprout Lv6.",
           "ref": {
             "type": "trainer",
             "class": "SAGE",
@@ -1906,7 +1959,7 @@
           "ref": null
         },
         {
-          "text": "Sage Neal is on the path, so the battle starts. Bellsprout Lv6.",
+          "text": "Sage Neal is here. Bellsprout Lv6.",
           "ref": {
             "type": "trainer",
             "class": "SAGE",
@@ -1918,11 +1971,7 @@
           "ref": null
         },
         {
-          "text": "Go west 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Sage Troy is on the path, so the battle starts. Bellsprout Lv7, Hoothoot Lv7.",
+          "text": "Sage Troy is off the path, 3 steps aside. Bellsprout Lv7, Hoothoot Lv7.",
           "ref": {
             "type": "trainer",
             "class": "SAGE",
@@ -1930,11 +1979,15 @@
           }
         },
         {
-          "text": "Go north about 7 steps.",
+          "text": "Head north-east.",
           "ref": null
         },
         {
-          "text": "Sage Li is off the path, about 2 steps aside. Bellsprout Lv7, Bellsprout Lv7, Hoothoot Lv10.",
+          "text": "Go north about 6 steps.",
+          "ref": null
+        },
+        {
+          "text": "Sage Li is here. This finishes the step. Bellsprout Lv7, Bellsprout Lv7, Hoothoot Lv10. He gives HM Flash.",
           "ref": {
             "type": "trainer",
             "class": "SAGE",
@@ -1942,7 +1995,7 @@
           }
         },
         {
-          "text": "Escape Rope (item ball) is here. Detour about 7 steps.",
+          "text": "Escape Rope (item ball) is here. Detour of 4 steps.",
           "ref": {
             "type": "item",
             "item": "ESCAPE_ROPE",
@@ -1950,23 +2003,13 @@
           }
         },
         {
-          "text": "Go west one step.",
-          "ref": null
-        },
-        {
-          "text": "Go north one step.",
-          "ref": null
-        },
-        {
-          "text": "Go west 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Stop here. This is as far as the walkable path goes.",
+          "text": "Head back toward Violet City.",
           "ref": null
         }
       ],
       "reachedExit": true,
+      "goalReached": true,
+      "goal": "LI",
       "walkTools": []
     },
     {
@@ -2067,7 +2110,7 @@
           "ref": null
         },
         {
-          "text": "Bird Keeper Abe is on the path, so the battle starts. Spearow Lv9.",
+          "text": "Bird Keeper Abe is here. Spearow Lv9.",
           "ref": {
             "type": "trainer",
             "class": "BIRD_KEEPER",
@@ -2095,7 +2138,7 @@
           "ref": null
         },
         {
-          "text": "Bird Keeper Rod is on the path, so the battle starts. Pidgey Lv7, Pidgey Lv7.",
+          "text": "Bird Keeper Rod is here. Pidgey Lv7, Pidgey Lv7.",
           "ref": {
             "type": "trainer",
             "class": "BIRD_KEEPER",
@@ -2107,11 +2150,7 @@
           "ref": null
         },
         {
-          "text": "Go east one step.",
-          "ref": null
-        },
-        {
-          "text": "Leader Falkner is beside the path. Pidgey Lv7, Pidgeotto Lv9.",
+          "text": "Leader Falkner is here. Pidgey Lv7, Pidgeotto Lv9.",
           "ref": {
             "type": "trainer",
             "class": "FALKNER",
@@ -2119,15 +2158,21 @@
           }
         },
         {
-          "text": "Go east about 4 steps.",
-          "ref": null
+          "text": "Leader Falkner is here. This finishes the step. Pidgey Lv7, Pidgeotto Lv9.",
+          "ref": {
+            "type": "trainer",
+            "class": "FALKNER",
+            "id": "FALKNER1"
+          }
         },
         {
-          "text": "Stop here. This is as far as the walkable path goes.",
+          "text": "Head back toward Violet City.",
           "ref": null
         }
       ],
       "reachedExit": true,
+      "goalReached": true,
+      "goal": "FALKNER1",
       "walkTools": []
     },
     {
@@ -2658,11 +2703,7 @@
           "ref": null
         },
         {
-          "text": "Go east one step.",
-          "ref": null
-        },
-        {
-          "text": "Go south one step.",
+          "text": "Head south-east.",
           "ref": null
         },
         {
@@ -2674,11 +2715,11 @@
           "ref": null
         },
         {
-          "text": "Go west one step.",
+          "text": "Head south-west.",
           "ref": null
         },
         {
-          "text": "Go south 2 steps.",
+          "text": "Go south one step.",
           "ref": null
         },
         {
@@ -2690,7 +2731,7 @@
           "ref": null
         },
         {
-          "text": "Youngster Albert is on the path, so the battle starts. Rattata Lv6, Zubat Lv8.",
+          "text": "Youngster Albert is here. Rattata Lv6, Zubat Lv8.",
           "ref": {
             "type": "trainer",
             "class": "YOUNGSTER",
@@ -2698,11 +2739,11 @@
           }
         },
         {
-          "text": "Go south one step.",
+          "text": "Head south-west.",
           "ref": null
         },
         {
-          "text": "Go west 2 steps.",
+          "text": "Go west one step.",
           "ref": null
         },
         {
@@ -2710,7 +2751,7 @@
           "ref": null
         },
         {
-          "text": "Picnicker Liz is off the path, about 3 steps aside. Nidoran♀ Lv9. He gives his phone number.",
+          "text": "Picnicker Liz is off the path, 3 steps aside. Nidoran♀ Lv9. He gives his phone number.",
           "ref": {
             "type": "trainer",
             "class": "PICNICKER",
@@ -2726,7 +2767,7 @@
           "ref": null
         },
         {
-          "text": "Super Potion (hidden) is here. Detour about 7 steps.",
+          "text": "Super Potion (hidden) is here. Detour of 7 steps.",
           "ref": {
             "type": "item",
             "item": "SUPER_POTION",
@@ -2746,7 +2787,7 @@
           "ref": null
         },
         {
-          "text": "Repel (item ball) is here. Detour about 5 steps.",
+          "text": "Repel (item ball) is here. Detour of 5 steps.",
           "ref": {
             "type": "item",
             "item": "REPEL",
@@ -2758,7 +2799,7 @@
           "ref": null
         },
         {
-          "text": "Camper Roland is on the path, so the battle starts. Nidoran♂ Lv9.",
+          "text": "Camper Roland is here. Nidoran♂ Lv9.",
           "ref": {
             "type": "trainer",
             "class": "CAMPER",
@@ -2770,7 +2811,7 @@
           "ref": null
         },
         {
-          "text": "Fisher Henry is off the path, about 4 steps aside. Poliwag Lv8, Poliwag Lv8.",
+          "text": "Fisher Henry is off the path, 4 steps aside. Poliwag Lv8, Poliwag Lv8.",
           "ref": {
             "type": "trainer",
             "class": "FISHER",
@@ -2778,7 +2819,7 @@
           }
         },
         {
-          "text": "Fisher Justin is off the path, about 7 steps aside. Magikarp Lv5, Magikarp Lv5, Magikarp Lv15, Magikarp Lv5.",
+          "text": "Fisher Justin is off the path, 7 steps aside. Magikarp Lv5, Magikarp Lv5, Magikarp Lv15, Magikarp Lv5.",
           "ref": {
             "type": "trainer",
             "class": "FISHER",
@@ -2794,7 +2835,7 @@
           "ref": null
         },
         {
-          "text": "Great Ball (item ball) is here. Detour about 5 steps.",
+          "text": "Great Ball (item ball) is here. Detour of 5 steps.",
           "ref": {
             "type": "item",
             "item": "GREAT_BALL",
@@ -2806,7 +2847,7 @@
           "ref": null
         },
         {
-          "text": "Fisher Ralph is off the path, about 11 steps aside. Goldeen Lv10. He gives his phone number.",
+          "text": "Fisher Ralph is off the path, 11 steps aside. Goldeen Lv10. He gives his phone number.",
           "ref": {
             "type": "trainer",
             "class": "FISHER",
@@ -2818,7 +2859,7 @@
           "ref": null
         },
         {
-          "text": "Youngster Gordon is off the path, about 3 steps aside. Wooper Lv10.",
+          "text": "Youngster Gordon is off the path, 3 steps aside. Wooper Lv10.",
           "ref": {
             "type": "trainer",
             "class": "YOUNGSTER",
@@ -2830,15 +2871,15 @@
           "ref": null
         },
         {
-          "text": "Go east one step.",
+          "text": "Head south-east.",
           "ref": null
         },
         {
-          "text": "Go south 2 steps.",
+          "text": "Go south one step.",
           "ref": null
         },
         {
-          "text": "Great Ball (hidden) is here. Detour about 10 steps.",
+          "text": "Great Ball (hidden) is here. Detour of 10 steps.",
           "ref": {
             "type": "item",
             "item": "GREAT_BALL",
@@ -2858,7 +2899,7 @@
           "ref": null
         },
         {
-          "text": "Bird Keeper Peter is off the path, about 11 steps aside. Pidgey Lv6, Pidgey Lv6, Spearow Lv8.",
+          "text": "Bird Keeper Peter is off the path, 11 steps aside. Pidgey Lv6, Pidgey Lv6, Spearow Lv8.",
           "ref": {
             "type": "trainer",
             "class": "BIRD_KEEPER",
@@ -2868,9 +2909,21 @@
         {
           "text": "Leave toward Route 33.",
           "ref": null
+        },
+        {
+          "text": "Optional detour: Route 32 Ruins of Alph gate. It is off the story path, 11 steps from the route.",
+          "ref": null,
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Ruins of Alph outside. Come back later with Cut.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
+      "goalReached": true,
+      "goal": "ROUTE_33",
       "walkTools": []
     },
     {
@@ -3597,23 +3650,15 @@
           "ref": null
         },
         {
-          "text": "Go west one step.",
+          "text": "Head south-west.",
           "ref": null
         },
         {
-          "text": "X Attack (item ball) is here. Detour about 13 steps.",
-          "ref": {
-            "type": "item",
-            "item": "X_ATTACK",
-            "map": "UNION_CAVE_1F"
-          }
-        },
-        {
-          "text": "Go south 3 steps.",
+          "text": "Go south 2 steps.",
           "ref": null
         },
         {
-          "text": "Hiker Russell is off the path, about 7 steps aside. Geodude Lv4, Geodude Lv6, Geodude Lv8.",
+          "text": "Hiker Russell is off the path, 7 steps aside. Geodude Lv4, Geodude Lv6, Geodude Lv8.",
           "ref": {
             "type": "trainer",
             "class": "HIKER",
@@ -3621,55 +3666,15 @@
           }
         },
         {
-          "text": "Hiker Daniel is off the path, about 13 steps aside. Onix Lv11.",
-          "ref": {
-            "type": "trainer",
-            "class": "HIKER",
-            "id": "DANIEL"
-          }
-        },
-        {
           "text": "Go east 3 steps.",
           "ref": null
         },
         {
-          "text": "Go south about 16 steps.",
+          "text": "Go south about 13 steps.",
           "ref": null
         },
         {
-          "text": "Go west 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Great Ball (item ball) is here. Detour about 1 steps.",
-          "ref": {
-            "type": "item",
-            "item": "GREAT_BALL",
-            "map": "UNION_CAVE_1F"
-          }
-        },
-        {
-          "text": "Go west 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Firebreather Ray is off the path, about 5 steps aside. Vulpix Lv9.",
-          "ref": {
-            "type": "trainer",
-            "class": "FIREBREATHER",
-            "id": "RAY"
-          }
-        },
-        {
-          "text": "Go west 3 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go north 3 steps.",
-          "ref": null
-        },
-        {
-          "text": "Firebreather Bill is off the path, about 2 steps aside. Koffing Lv6, Koffing Lv6.",
+          "text": "Firebreather Bill is off the path, 5 steps aside. Koffing Lv6, Koffing Lv6.",
           "ref": {
             "type": "trainer",
             "class": "FIREBREATHER",
@@ -3677,191 +3682,39 @@
           }
         },
         {
-          "text": "Go north 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go west about 6 steps.",
-          "ref": null
-        },
-        {
-          "text": "Potion (item ball) is here. Detour about 2 steps.",
-          "ref": {
-            "type": "item",
-            "item": "POTION",
-            "map": "UNION_CAVE_1F"
-          }
-        },
-        {
           "text": "Go south 2 steps.",
           "ref": null
         },
         {
-          "text": "Go west one step.",
-          "ref": null
-        },
-        {
-          "text": "Poké Maniac Larry is off the path, about 3 steps aside. Slowpoke Lv10.",
-          "ref": {
-            "type": "trainer",
-            "class": "POKEMANIAC",
-            "id": "LARRY"
-          }
-        },
-        {
-          "text": "Ladder to Union Cave B1F.",
-          "ref": null
-        },
-        {
-          "text": "TM Swift (item ball) is here. Detour about 8 steps.",
+          "text": "Great Ball (item ball) is here. Detour of 2 steps.",
           "ref": {
             "type": "item",
-            "item": "TM_SWIFT",
-            "map": "UNION_CAVE_B1F"
+            "item": "GREAT_BALL",
+            "map": "UNION_CAVE_1F"
           }
         },
         {
-          "text": "Hiker Phillip is off the path, about 17 steps aside. Geodude Lv23, Geodude Lv23, Graveler Lv23.",
+          "text": "Go south about 6 steps.",
+          "ref": null
+        },
+        {
+          "text": "Firebreather Ray is off the path, 4 steps aside. Vulpix Lv9.",
           "ref": {
             "type": "trainer",
-            "class": "HIKER",
-            "id": "PHILLIP"
+            "class": "FIREBREATHER",
+            "id": "RAY"
           }
         },
         {
-          "text": "Hiker Leonard is off the path, about 21 steps aside. Geodude Lv23, Machop Lv25.",
-          "ref": {
-            "type": "trainer",
-            "class": "HIKER",
-            "id": "LEONARD"
-          }
-        },
-        {
-          "text": "Go south about 9 steps.",
+          "text": "Go south about 6 steps.",
           "ref": null
         },
         {
-          "text": "Go east about 10 steps.",
+          "text": "Go west 3 steps.",
           "ref": null
         },
         {
-          "text": "X Defend (item ball) is here. Detour about 5 steps.",
-          "ref": {
-            "type": "item",
-            "item": "X_DEFEND",
-            "map": "UNION_CAVE_B1F"
-          }
-        },
-        {
-          "text": "Go east 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go south about 4 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go west 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go north one step.",
-          "ref": null
-        },
-        {
-          "text": "Poké Maniac Calvin is beside the path. Kangaskhan Lv26.",
-          "ref": {
-            "type": "trainer",
-            "class": "POKEMANIAC",
-            "id": "CALVIN"
-          }
-        },
-        {
-          "text": "Ladder to Union Cave B2F.",
-          "ref": null
-        },
-        {
-          "text": "Cooltrainer Gwen is off the path, about 10 steps aside. Eevee Lv26, Flareon Lv22, Vaporeon Lv22, Jolteon Lv22.",
-          "ref": {
-            "type": "trainer",
-            "class": "COOLTRAINERF",
-            "id": "GWEN"
-          }
-        },
-        {
-          "text": "Elixer (item ball) is here. Detour about 12 steps.",
-          "ref": {
-            "type": "item",
-            "item": "ELIXER",
-            "map": "UNION_CAVE_B2F"
-          }
-        },
-        {
-          "text": "Hyper Potion (item ball) is here. Detour about 23 steps.",
-          "ref": {
-            "type": "item",
-            "item": "HYPER_POTION",
-            "map": "UNION_CAVE_B2F"
-          }
-        },
-        {
-          "text": "Cooltrainer Nick is off the path, about 26 steps aside. Charmander Lv26, Squirtle Lv26, Bulbasaur Lv26.",
-          "ref": {
-            "type": "trainer",
-            "class": "COOLTRAINERM",
-            "id": "NICK"
-          }
-        },
-        {
-          "text": "Cooltrainer Emma is off the path, about 29 steps aside. Poliwhirl Lv28.",
-          "ref": {
-            "type": "trainer",
-            "class": "COOLTRAINERF",
-            "id": "EMMA"
-          }
-        },
-        {
-          "text": "Ladder to Union Cave B1F.",
-          "ref": null
-        },
-        {
-          "text": "Go south 3 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go west about 12 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go north one step.",
-          "ref": null
-        },
-        {
-          "text": "Poké Maniac Andrew is beside the path. Marowak Lv24, Marowak Lv24.",
-          "ref": {
-            "type": "trainer",
-            "class": "POKEMANIAC",
-            "id": "ANDREW"
-          }
-        },
-        {
-          "text": "Go west 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Ladder to Union Cave 1F.",
-          "ref": null
-        },
-        {
-          "text": "Go south one step.",
-          "ref": null
-        },
-        {
-          "text": "Go east about 9 steps.",
-          "ref": null
-        },
-        {
-          "text": "Awakening (item ball) is here. Detour about 1 steps.",
+          "text": "Awakening (item ball) is here. Detour of 4 steps.",
           "ref": {
             "type": "item",
             "item": "AWAKENING",
@@ -3869,10 +3722,6 @@
           }
         },
         {
-          "text": "Go east 3 steps.",
-          "ref": null
-        },
-        {
           "text": "Go north 2 steps.",
           "ref": null
         },
@@ -3881,19 +3730,59 @@
           "ref": null
         },
         {
-          "text": "Go north one step.",
-          "ref": null
+          "text": "Optional detour: Hiker Daniel is off the path, 13 steps aside. Onix Lv11.",
+          "ref": {
+            "type": "trainer",
+            "class": "HIKER",
+            "id": "DANIEL"
+          },
+          "optional": true
         },
         {
-          "text": "Go east one step.",
-          "ref": null
+          "text": "Optional detour: Poké Maniac Larry is off the path, 15 steps aside. Slowpoke Lv10.",
+          "ref": {
+            "type": "trainer",
+            "class": "POKEMANIAC",
+            "id": "LARRY"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: X Attack (item ball) is here. Detour of 13 steps.",
+          "ref": {
+            "type": "item",
+            "item": "X_ATTACK",
+            "map": "UNION_CAVE_1F"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Potion (item ball) is here. Detour of 15 steps.",
+          "ref": {
+            "type": "item",
+            "item": "POTION",
+            "map": "UNION_CAVE_1F"
+          },
+          "optional": true
         },
         {
           "text": "Leave toward Route 33.",
           "ref": null
+        },
+        {
+          "text": "Optional detour: Union Cave B1F. It is off the story path, 14 steps from the route.",
+          "ref": null,
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Union Cave B2F. Come back later with Surf.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
+      "goalReached": true,
+      "goal": "ROUTE_33",
       "walkTools": []
     },
     {
@@ -4274,19 +4163,7 @@
           "ref": null
         },
         {
-          "text": "Go east one step.",
-          "ref": null
-        },
-        {
-          "text": "White Apricorn (tree) is here. Detour about 8 steps.",
-          "ref": {
-            "type": "item",
-            "item": "WHT_APRICORN",
-            "map": "AZALEA_TOWN"
-          }
-        },
-        {
-          "text": "Go east one step.",
+          "text": "Go east 2 steps.",
           "ref": null
         },
         {
@@ -4294,15 +4171,7 @@
           "ref": null
         },
         {
-          "text": "Go east one step.",
-          "ref": null
-        },
-        {
-          "text": "Door into Azalea Gym.",
-          "ref": null
-        },
-        {
-          "text": "Go east about 5 steps.",
+          "text": "Head north-east.",
           "ref": null
         },
         {
@@ -4310,39 +4179,112 @@
           "ref": null
         },
         {
-          "text": "Go east about 5 steps.",
+          "text": "Door to Azalea Gym.",
           "ref": null
+        },
+        {
+          "text": "Go north about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "Twins Amy & May is here. Spinarak Lv10, Ledyba Lv10.",
+          "ref": {
+            "type": "trainer",
+            "class": "TWINS",
+            "id": "AMYANDMAY1"
+          }
         },
         {
           "text": "Go north one step.",
           "ref": null
         },
         {
-          "text": "Go east one step.",
+          "text": "Twins Amy & May is beside the path. Ledyba Lv10, Spinarak Lv10.",
+          "ref": {
+            "type": "trainer",
+            "class": "TWINS",
+            "id": "AMYANDMAY2"
+          }
+        },
+        {
+          "text": "Go north 2 steps.",
           "ref": null
         },
         {
-          "text": "Door into Azalea Mart.",
+          "text": "Bug Catcher Al is off the path, 4 steps aside. Caterpie Lv12, Weedle Lv12.",
+          "ref": {
+            "type": "trainer",
+            "class": "BUG_CATCHER",
+            "id": "AL"
+          }
+        },
+        {
+          "text": "Go north one step.",
           "ref": null
         },
         {
-          "text": "Go east about 9 steps.",
-          "ref": null
+          "text": "Leader Bugsy is here. Metapod Lv14, Kakuna Lv14, Scyther Lv16.",
+          "ref": {
+            "type": "trainer",
+            "class": "BUGSY",
+            "id": "BUGSY1"
+          }
         },
         {
-          "text": "Full Heal (hidden) is here. Detour about 4 steps.",
+          "text": "Bug Catcher Benny is off the path, 5 steps aside. Weedle Lv7, Kakuna Lv9, Beedrill Lv12.",
+          "ref": {
+            "type": "trainer",
+            "class": "BUG_CATCHER",
+            "id": "BUG_CATCHER_BENNY"
+          }
+        },
+        {
+          "text": "Bug Catcher Josh is off the path, 9 steps aside. Paras Lv13.",
+          "ref": {
+            "type": "trainer",
+            "class": "BUG_CATCHER",
+            "id": "JOSH"
+          }
+        },
+        {
+          "text": "Optional detour: Full Heal (hidden) is here. Detour of 30 steps.",
           "ref": {
             "type": "item",
             "item": "FULL_HEAL",
             "map": "AZALEA_TOWN"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: White Apricorn (tree) is here. Detour of 14 steps.",
+          "ref": {
+            "type": "item",
+            "item": "WHT_APRICORN",
+            "map": "AZALEA_TOWN"
+          },
+          "optional": true
+        },
+        {
+          "text": "Leader Bugsy is here. This finishes the step. Metapod Lv14, Kakuna Lv14, Scyther Lv16.",
+          "ref": {
+            "type": "trainer",
+            "class": "BUGSY",
+            "id": "BUGSY1"
           }
         },
         {
           "text": "Leave toward Route 33.",
           "ref": null
+        },
+        {
+          "text": "Optional detour: Azalea Mart. It is off the story path, 21 steps from the route.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
+      "goalReached": true,
+      "goal": "BUGSY1",
       "walkTools": []
     },
     {
@@ -4635,75 +4577,7 @@
           "ref": null
         },
         {
-          "text": "Rocket Grunt is on the path, so the battle starts. Rattata Lv9, Rattata Lv9.",
-          "ref": {
-            "type": "trainer",
-            "class": "GRUNTM",
-            "id": "GRUNTM_29"
-          }
-        },
-        {
-          "text": "Go north about 4 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go west one step.",
-          "ref": null
-        },
-        {
-          "text": "Go north 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Rocket Grunt is on the path, so the battle starts. Zubat Lv9, Ekans Lv11.",
-          "ref": {
-            "type": "trainer",
-            "class": "GRUNTF",
-            "id": "GRUNTF_1"
-          }
-        },
-        {
-          "text": "Go west 3 steps.",
-          "ref": null
-        },
-        {
-          "text": "Super Potion (item ball) is here. Detour about 2 steps.",
-          "ref": {
-            "type": "item",
-            "item": "SUPER_POTION",
-            "map": "SLOWPOKE_WELL_B1F"
-          }
-        },
-        {
-          "text": "Go south 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go west about 4 steps.",
-          "ref": null
-        },
-        {
-          "text": "Rocket Grunt is on the path, so the battle starts. Rattata Lv7, Zubat Lv9, Zubat Lv9.",
-          "ref": {
-            "type": "trainer",
-            "class": "GRUNTM",
-            "id": "GRUNTM_2"
-          }
-        },
-        {
-          "text": "Door into Slowpoke Well B2F. Slowpoke Well B 2FGym Guide: Gives Kings Rock. TM Rain Dance (ball)",
-          "ref": null
-        },
-        {
-          "text": "Go north about 4 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go west 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Rocket Grunt is beside the path. Koffing Lv14.",
+          "text": "Rocket Grunt is here. Rattata Lv9, Rattata Lv9.",
           "ref": {
             "type": "trainer",
             "class": "GRUNTM",
@@ -4711,43 +4585,62 @@
           }
         },
         {
-          "text": "Go west 2 steps.",
+          "text": "Go north 2 steps.",
           "ref": null
         },
         {
-          "text": "Go south one step.",
+          "text": "Rocket Grunt is here. Koffing Lv14.",
+          "ref": {
+            "type": "trainer",
+            "class": "GRUNTM",
+            "id": "GRUNTM_1"
+          }
+        },
+        {
+          "text": "Rocket Grunt is off the path, 9 steps aside. Zubat Lv9, Ekans Lv11.",
+          "ref": {
+            "type": "trainer",
+            "class": "GRUNTF",
+            "id": "GRUNTF_1"
+          }
+        },
+        {
+          "text": "Super Potion (item ball) is here. Detour of 10 steps.",
+          "ref": {
+            "type": "item",
+            "item": "SUPER_POTION",
+            "map": "SLOWPOKE_WELL_B1F"
+          }
+        },
+        {
+          "text": "Rocket Grunt is off the path, 12 steps aside. Rattata Lv7, Zubat Lv9, Zubat Lv9.",
+          "ref": {
+            "type": "trainer",
+            "class": "GRUNTM",
+            "id": "GRUNTM_2"
+          }
+        },
+        {
+          "text": "Rocket Grunt is here. This finishes the step. Koffing Lv14.",
+          "ref": {
+            "type": "trainer",
+            "class": "GRUNTM",
+            "id": "GRUNTM_1"
+          }
+        },
+        {
+          "text": "Head back toward Azalea Town.",
           "ref": null
         },
         {
-          "text": "Go west one step.",
-          "ref": null
-        },
-        {
-          "text": "Go south 3 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go east one step.",
-          "ref": null
-        },
-        {
-          "text": "Go south 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go west one step.",
-          "ref": null
-        },
-        {
-          "text": "Go south 3 steps.",
-          "ref": null
-        },
-        {
-          "text": "Stop here. This is as far as the walkable path goes.",
-          "ref": null
+          "text": "Optional detour: Slowpoke Well B2F. It is off the story path, 8 steps from the route.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
+      "goalReached": true,
+      "goal": "GRUNTM_1",
       "walkTools": []
     },
     {
@@ -5035,10 +4928,6 @@
       ],
       "walk": [
         {
-          "text": "This route uses Cut, from the tile collision.",
-          "ref": null
-        },
-        {
           "text": "Enter from Azalea Town.",
           "ref": null
         },
@@ -5063,27 +4952,35 @@
           "ref": null
         },
         {
-          "text": "Go east one step.",
+          "text": "Head north-east.",
           "ref": null
-        },
-        {
-          "text": "Go north about 5 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go east about 6 steps.",
-          "ref": null
-        },
-        {
-          "text": "Revive (item ball) is here. Detour about 16 steps.",
-          "ref": {
-            "type": "item",
-            "item": "REVIVE",
-            "map": "ILEX_FOREST"
-          }
         },
         {
           "text": "Go north about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go east 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Ilex Forest Charcoal Master is here. This finishes the step. He gives HM Cut.",
+          "ref": null
+        },
+        {
+          "text": "Go east 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go north 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Cut the tree, then continue.",
+          "ref": null
+        },
+        {
+          "text": "Go north 2 steps.",
           "ref": null
         },
         {
@@ -5095,11 +4992,7 @@
           "ref": null
         },
         {
-          "text": "Go east one step.",
-          "ref": null
-        },
-        {
-          "text": "Go north one step.",
+          "text": "Head north-east.",
           "ref": null
         },
         {
@@ -5111,15 +5004,7 @@
           }
         },
         {
-          "text": "Go east one step.",
-          "ref": null
-        },
-        {
-          "text": "Go north 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go east one step.",
+          "text": "Head north-east.",
           "ref": null
         },
         {
@@ -5127,11 +5012,15 @@
           "ref": null
         },
         {
+          "text": "Head north-east.",
+          "ref": null
+        },
+        {
           "text": "Go east about 5 steps.",
           "ref": null
         },
         {
-          "text": "X Attack (item ball) is here. Detour about 4 steps.",
+          "text": "X Attack (item ball) is here. Detour of 4 steps.",
           "ref": {
             "type": "item",
             "item": "X_ATTACK",
@@ -5155,7 +5044,7 @@
           "ref": null
         },
         {
-          "text": "Antidote (item ball) is here. Detour about 3 steps.",
+          "text": "Antidote (item ball) is here. Detour of 3 steps.",
           "ref": {
             "type": "item",
             "item": "ANTIDOTE",
@@ -5163,11 +5052,7 @@
           }
         },
         {
-          "text": "Go east one step.",
-          "ref": null
-        },
-        {
-          "text": "Go north one step.",
+          "text": "Head north-east.",
           "ref": null
         },
         {
@@ -5175,7 +5060,7 @@
           "ref": null
         },
         {
-          "text": "Super Potion (hidden) is here. Detour about 5 steps.",
+          "text": "Super Potion (hidden) is here. Detour of 5 steps.",
           "ref": {
             "type": "item",
             "item": "SUPER_POTION",
@@ -5187,15 +5072,15 @@
           "ref": null
         },
         {
-          "text": "Go east one step.",
+          "text": "Head north-east.",
           "ref": null
         },
         {
-          "text": "Go north 3 steps.",
+          "text": "Go north 2 steps.",
           "ref": null
         },
         {
-          "text": "Ether (item ball) is here. Detour about 4 steps.",
+          "text": "Ether (item ball) is here. Detour of 4 steps.",
           "ref": {
             "type": "item",
             "item": "ETHER",
@@ -5203,23 +5088,19 @@
           }
         },
         {
-          "text": "Go north one step.",
+          "text": "Head north-west.",
           "ref": null
         },
         {
-          "text": "Go west about 8 steps.",
+          "text": "Go west about 7 steps.",
           "ref": null
         },
         {
-          "text": "Go south one step.",
+          "text": "Head south-west.",
           "ref": null
         },
         {
-          "text": "Go west one step.",
-          "ref": null
-        },
-        {
-          "text": "Bug Catcher Wayne is off the path, about 2 steps aside. Ledyba Lv8, Paras Lv10.",
+          "text": "Bug Catcher Wayne is off the path, 2 steps aside. Ledyba Lv8, Paras Lv10.",
           "ref": {
             "type": "trainer",
             "class": "BUG_CATCHER",
@@ -5251,11 +5132,11 @@
           "ref": null
         },
         {
-          "text": "Go north one step.",
+          "text": "Head north-west.",
           "ref": null
         },
         {
-          "text": "Go west 2 steps.",
+          "text": "Go west one step.",
           "ref": null
         },
         {
@@ -5271,14 +5152,27 @@
           "ref": null
         },
         {
+          "text": "Optional detour: Revive (item ball) is here. Detour of 16 steps.",
+          "ref": {
+            "type": "item",
+            "item": "REVIVE",
+            "map": "ILEX_FOREST"
+          },
+          "optional": true
+        },
+        {
           "text": "Leave toward Route 34.",
+          "ref": null
+        },
+        {
+          "text": "Cut is used after you receive it on this route.",
           "ref": null
         }
       ],
       "reachedExit": true,
-      "walkTools": [
-        "Cut"
-      ]
+      "goalReached": true,
+      "goal": "ROUTE_34",
+      "walkTools": []
     },
     {
       "id": "route-34",
@@ -5716,7 +5610,7 @@
           "ref": null
         },
         {
-          "text": "Camper Todd is off the path, about 8 steps aside. Psyduck Lv14. He gives his phone number.",
+          "text": "Camper Todd is off the path, 8 steps aside. Psyduck Lv14. He gives his phone number.",
           "ref": {
             "type": "trainer",
             "class": "CAMPER",
@@ -5724,103 +5618,117 @@
           }
         },
         {
-          "text": "Officer Keith is off the path, about 16 steps aside. Growlithe Lv17.",
-          "ref": {
-            "type": "trainer",
-            "class": "OFFICER",
-            "id": "KEITH"
-          }
-        },
-        {
-          "text": "Door into Day Care. Day-Care man: Gives an Odd Egg. Day-Care lady: Runs the Day-Care.",
-          "ref": null
-        },
-        {
-          "text": "Super Potion (hidden) is here. Detour about 22 steps.",
-          "ref": {
-            "type": "item",
-            "item": "SUPER_POTION",
-            "map": "ROUTE_34"
-          }
-        },
-        {
-          "text": "Youngster Ian is off the path, about 23 steps aside. Mankey Lv10, Diglett Lv12.",
-          "ref": {
-            "type": "trainer",
-            "class": "YOUNGSTER",
-            "id": "IAN"
-          }
-        },
-        {
-          "text": "Picnicker Gina is off the path, about 30 steps aside. Hoppip Lv9, Hoppip Lv9, Bulbasaur Lv12. He gives his phone number.",
-          "ref": {
-            "type": "trainer",
-            "class": "PICNICKER",
-            "id": "GINA1"
-          }
-        },
-        {
-          "text": "Poké Fan Brandon is off the path, about 32 steps aside. Snubbull Lv13.",
-          "ref": {
-            "type": "trainer",
-            "class": "POKEFANM",
-            "id": "BRANDON"
-          }
-        },
-        {
-          "text": "Youngster Samuel is off the path, about 33 steps aside. Rattata Lv7, Sandshrew Lv10, Spearow Lv8, Spearow Lv8.",
+          "text": "Optional detour: Youngster Samuel is off the path, 33 steps aside. Rattata Lv7, Sandshrew Lv10, Spearow Lv8, Spearow Lv8.",
           "ref": {
             "type": "trainer",
             "class": "YOUNGSTER",
             "id": "SAMUEL"
-          }
+          },
+          "optional": true
         },
         {
-          "text": "Nugget (item ball) is here. Detour about 37 steps.",
+          "text": "Optional detour: Youngster Ian is off the path, 23 steps aside. Mankey Lv10, Diglett Lv12.",
           "ref": {
-            "type": "item",
-            "item": "NUGGET",
-            "map": "ROUTE_34"
-          }
+            "type": "trainer",
+            "class": "YOUNGSTER",
+            "id": "IAN"
+          },
+          "optional": true
         },
         {
-          "text": "Rare Candy (hidden) is here. Detour about 38 steps.",
+          "text": "Optional detour: Picnicker Gina is off the path, 30 steps aside. Hoppip Lv9, Hoppip Lv9, Bulbasaur Lv12. He gives his phone number.",
           "ref": {
-            "type": "item",
-            "item": "RARE_CANDY",
-            "map": "ROUTE_34"
-          }
+            "type": "trainer",
+            "class": "PICNICKER",
+            "id": "GINA1"
+          },
+          "optional": true
         },
         {
-          "text": "Cooltrainer Irene is off the path, about 51 steps aside. Goldeen Lv22, Seaking Lv24.",
+          "text": "Optional detour: Officer Keith is off the path, 16 steps aside. Growlithe Lv17.",
+          "ref": {
+            "type": "trainer",
+            "class": "OFFICER",
+            "id": "KEITH"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Poké Fan Brandon is off the path, 32 steps aside. Snubbull Lv13.",
+          "ref": {
+            "type": "trainer",
+            "class": "POKEFANM",
+            "id": "BRANDON"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Cooltrainer Irene is off the path, 51 steps aside. Goldeen Lv22, Seaking Lv24.",
           "ref": {
             "type": "trainer",
             "class": "COOLTRAINERF",
             "id": "IRENE"
-          }
+          },
+          "optional": true
         },
         {
-          "text": "Cooltrainer Jenn is off the path, about 59 steps aside. Staryu Lv24, Starmie Lv26.",
+          "text": "Optional detour: Cooltrainer Jenn is off the path, 59 steps aside. Staryu Lv24, Starmie Lv26.",
           "ref": {
             "type": "trainer",
             "class": "COOLTRAINERF",
             "id": "JENN"
-          }
+          },
+          "optional": true
         },
         {
-          "text": "Cooltrainer Kate is off the path, about 59 steps aside. Shellder Lv26, Cloyster Lv28.",
+          "text": "Optional detour: Cooltrainer Kate is off the path, 59 steps aside. Shellder Lv26, Cloyster Lv28.",
           "ref": {
             "type": "trainer",
             "class": "COOLTRAINERF",
             "id": "KATE"
-          }
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Rare Candy (hidden) is here. Detour of 38 steps.",
+          "ref": {
+            "type": "item",
+            "item": "RARE_CANDY",
+            "map": "ROUTE_34"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Super Potion (hidden) is here. Detour of 22 steps.",
+          "ref": {
+            "type": "item",
+            "item": "SUPER_POTION",
+            "map": "ROUTE_34"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Nugget (item ball) is here. Detour of 37 steps.",
+          "ref": {
+            "type": "item",
+            "item": "NUGGET",
+            "map": "ROUTE_34"
+          },
+          "optional": true
         },
         {
           "text": "Leave toward Goldenrod City.",
           "ref": null
+        },
+        {
+          "text": "Optional detour: Day Care. It is off the story path, 17 steps from the route.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
+      "goalReached": true,
+      "goal": "GOLDENROD_CITY",
       "walkTools": []
     },
     {
@@ -6157,6 +6065,10 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut.",
+          "ref": null
+        },
+        {
           "text": "Enter from Route 34.",
           "ref": null
         },
@@ -6189,16 +6101,26 @@
           "ref": null
         },
         {
-          "text": "Door into Goldenrod flower shop. Flower Shop Teacher: Later: Squirtbottle, after talked to floria at flower shop.",
+          "text": "Leave toward Route 35.",
           "ref": null
         },
         {
-          "text": "Leave toward Route 35.",
-          "ref": null
+          "text": "Optional detour: Goldenrod flower shop. It is off the story path, 13 steps from the route.",
+          "ref": null,
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Goldenrod Dept. Store 2F. Come back later with Surf.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "ROUTE_35",
+      "walkTools": [
+        "Cut"
+      ]
     },
     {
       "id": "plain",
@@ -6344,6 +6266,10 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut.",
+          "ref": null
+        },
+        {
           "text": "Enter from Goldenrod City.",
           "ref": null
         },
@@ -6352,19 +6278,19 @@
           "ref": null
         },
         {
-          "text": "Go north one step.",
+          "text": "Head north-east.",
           "ref": null
         },
         {
-          "text": "Go east 3 steps.",
+          "text": "Go east 2 steps.",
           "ref": null
         },
         {
-          "text": "Go south one step.",
+          "text": "Head south-east.",
           "ref": null
         },
         {
-          "text": "Go east 3 steps.",
+          "text": "Go east 2 steps.",
           "ref": null
         },
         {
@@ -6380,7 +6306,7 @@
           "ref": null
         },
         {
-          "text": "Beauty Samantha is on the path, so the battle starts. Meowth Lv16, Meowth Lv16.",
+          "text": "Beauty Samantha is here. Meowth Lv16, Meowth Lv16.",
           "ref": {
             "type": "trainer",
             "class": "BEAUTY",
@@ -6400,19 +6326,15 @@
           "ref": null
         },
         {
-          "text": "Go east one step.",
+          "text": "Head south-east.",
           "ref": null
         },
         {
-          "text": "Go south one step.",
+          "text": "Head south-east.",
           "ref": null
         },
         {
-          "text": "Go east one step.",
-          "ref": null
-        },
-        {
-          "text": "Go south 3 steps.",
+          "text": "Go south 2 steps.",
           "ref": null
         },
         {
@@ -6420,15 +6342,15 @@
           "ref": null
         },
         {
-          "text": "Go south one step.",
+          "text": "Head south-west.",
           "ref": null
         },
         {
-          "text": "Go west 2 steps.",
+          "text": "Go west one step.",
           "ref": null
         },
         {
-          "text": "Lass Carrie is on the path, so the battle starts. Snubbull Lv18.",
+          "text": "Lass Carrie is here. Snubbull Lv18.",
           "ref": {
             "type": "trainer",
             "class": "LASS",
@@ -6444,7 +6366,7 @@
           "ref": null
         },
         {
-          "text": "Lass Bridget is on the path, so the battle starts. Jigglypuff Lv15, Jigglypuff Lv15, Jigglypuff Lv15.",
+          "text": "Lass Bridget is here. Jigglypuff Lv15, Jigglypuff Lv15, Jigglypuff Lv15.",
           "ref": {
             "type": "trainer",
             "class": "LASS",
@@ -6452,11 +6374,11 @@
           }
         },
         {
-          "text": "Go north 3 steps.",
+          "text": "Go north 2 steps.",
           "ref": null
         },
         {
-          "text": "Leader Whitney is beside the path. Clefairy Lv18, Miltank Lv20.",
+          "text": "Leader Whitney is here. Clefairy Lv18, Miltank Lv20.",
           "ref": {
             "type": "trainer",
             "class": "WHITNEY",
@@ -6464,7 +6386,7 @@
           }
         },
         {
-          "text": "Beauty Victoria is off the path, about 9 steps aside. Sentret Lv9, Sentret Lv13, Sentret Lv17.",
+          "text": "Beauty Victoria is off the path, 10 steps aside. Sentret Lv9, Sentret Lv13, Sentret Lv17.",
           "ref": {
             "type": "trainer",
             "class": "BEAUTY",
@@ -6472,16 +6394,24 @@
           }
         },
         {
-          "text": "Go east 3 steps.",
-          "ref": null
+          "text": "Leader Whitney is here. This finishes the step. Clefairy Lv18, Miltank Lv20.",
+          "ref": {
+            "type": "trainer",
+            "class": "WHITNEY",
+            "id": "WHITNEY1"
+          }
         },
         {
-          "text": "Stop here. This is as far as the walkable path goes.",
+          "text": "Head back toward Goldenrod City.",
           "ref": null
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "WHITNEY1",
+      "walkTools": [
+        "Cut"
+      ]
     },
     {
       "id": "national-park",
@@ -7160,11 +7090,15 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut.",
+          "ref": null
+        },
+        {
           "text": "Enter from Goldenrod City.",
           "ref": null
         },
         {
-          "text": "Picnicker Kim is beside the path. Vulpix Lv15.",
+          "text": "Picnicker Kim is here. Vulpix Lv15.",
           "ref": {
             "type": "trainer",
             "class": "PICNICKER",
@@ -7172,7 +7106,7 @@
           }
         },
         {
-          "text": "Bird Keeper Bryan is off the path, about 6 steps aside. Pidgey Lv12, Pidgeotto Lv14.",
+          "text": "Bird Keeper Bryan is off the path, 6 steps aside. Pidgey Lv12, Pidgeotto Lv14.",
           "ref": {
             "type": "trainer",
             "class": "BIRD_KEEPER",
@@ -7188,7 +7122,7 @@
           "ref": null
         },
         {
-          "text": "Mystery Berry (tree) is here. Detour about 8 steps.",
+          "text": "Mystery Berry (tree) is here. Detour of 8 steps.",
           "ref": {
             "type": "item",
             "item": "MYSTERYBERRY",
@@ -7200,7 +7134,7 @@
           "ref": null
         },
         {
-          "text": "TM Rollout (item ball) is here. Detour about 6 steps.",
+          "text": "TM Rollout (item ball) is here. Detour of 6 steps.",
           "ref": {
             "type": "item",
             "item": "TM_ROLLOUT",
@@ -7248,7 +7182,7 @@
           "ref": null
         },
         {
-          "text": "Juggler Irwin is beside the path. Voltorb Lv2, Voltorb Lv6, Voltorb Lv10, Voltorb Lv14. He gives his phone number.",
+          "text": "Juggler Irwin is here. Voltorb Lv2, Voltorb Lv6, Voltorb Lv10, Voltorb Lv14. He gives his phone number.",
           "ref": {
             "type": "trainer",
             "class": "JUGGLER",
@@ -7256,7 +7190,7 @@
           }
         },
         {
-          "text": "Firebreather Walt is off the path, about 3 steps aside. Magmar Lv11, Magmar Lv13.",
+          "text": "Firebreather Walt is off the path, 3 steps aside. Magmar Lv11, Magmar Lv13.",
           "ref": {
             "type": "trainer",
             "class": "FIREBREATHER",
@@ -7268,7 +7202,7 @@
           "ref": null
         },
         {
-          "text": "Officer Dirk is off the path, about 3 steps aside. Growlithe Lv14, Growlithe Lv14.",
+          "text": "Officer Dirk is off the path, 3 steps aside. Growlithe Lv14, Growlithe Lv14.",
           "ref": {
             "type": "trainer",
             "class": "OFFICER",
@@ -7280,20 +7214,35 @@
           "ref": null
         },
         {
-          "text": "Bug Catcher Arnie is off the path, about 13 steps aside. Venonat Lv15. He gives his phone number.",
+          "text": "Optional detour: Bug Catcher Arnie is off the path, 13 steps aside. Venonat Lv15. He gives his phone number.",
           "ref": {
             "type": "trainer",
             "class": "BUG_CATCHER",
             "id": "ARNIE1"
-          }
+          },
+          "optional": true
         },
         {
           "text": "Leave toward Route 36.",
           "ref": null
+        },
+        {
+          "text": "Optional detour: Route 35 Goldenrod gate. It is off the story path, 8 steps from the route.",
+          "ref": null,
+          "optional": true
+        },
+        {
+          "text": "Optional detour: National Park. Come back later with Surf.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "ROUTE_36",
+      "walkTools": [
+        "Cut"
+      ]
     },
     {
       "id": "route-36",
@@ -7570,11 +7519,15 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut.",
+          "ref": null
+        },
+        {
           "text": "Enter from Route 35.",
           "ref": null
         },
         {
-          "text": "Schoolboy Alan is off the path, about 9 steps aside. Tangela Lv16. He gives his phone number.",
+          "text": "Schoolboy Alan is off the path, 9 steps aside. Tangela Lv16. He gives his phone number.",
           "ref": {
             "type": "trainer",
             "class": "SCHOOLBOY",
@@ -7582,36 +7535,44 @@
           }
         },
         {
-          "text": "Door into Route 36 Ruins of Alph gate.",
-          "ref": null
-        },
-        {
-          "text": "Door into Route 36 National Park gate. Route 36Officer Script Contest: Later: Sun Stone, after contest officer has sun stone and after daily bug contest. Later: Everstone, after contest officer has everstone and after daily bug contest. Later: Gold Berry, after contest officer has gold berry and after daily bug contest. Later: Berry, after contest officer has berry and after daily bug contest. Route 36National Park Gate Officer: Later: Sun Stone, after contest officer has sun stone and after daily bug contest. Later: Everstone, after contest officer has everstone and after daily bug contest. Later: Gold Berry, after contest officer has gold berry and after daily bug contest. Later: Berry, after contest officer has berry and after daily bug contest.",
-          "ref": null
-        },
-        {
-          "text": "Psychic Mark is off the path, about 19 steps aside. Abra Lv13, Abra Lv13, Kadabra Lv15.",
+          "text": "Optional detour: Psychic Mark is off the path, 19 steps aside. Abra Lv13, Abra Lv13, Kadabra Lv15.",
           "ref": {
             "type": "trainer",
             "class": "PSYCHIC_T",
             "id": "MARK"
-          }
+          },
+          "optional": true
         },
         {
-          "text": "Ice Berry (tree) is here. Detour about 19 steps.",
+          "text": "Optional detour: Ice Berry (tree) is here. Detour of 19 steps.",
           "ref": {
             "type": "item",
             "item": "ICE_BERRY",
             "map": "ROUTE_36"
-          }
+          },
+          "optional": true
         },
         {
           "text": "Leave toward Route 37.",
           "ref": null
+        },
+        {
+          "text": "Optional detour: Route 36 National Park gate. It is off the story path, 18 steps from the route.",
+          "ref": null,
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Route 36 Ruins of Alph gate. It is off the story path, 16 steps from the route.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "ROUTE_37",
+      "walkTools": [
+        "Cut"
+      ]
     },
     {
       "id": "ecruteak",
@@ -8110,11 +8071,23 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut, Rock Smash.",
+          "ref": null
+        },
+        {
           "text": "Enter from Route 37.",
           "ref": null
         },
         {
+          "text": "Go north one step.",
+          "ref": null
+        },
+        {
           "text": "Door into Ecruteak Pokémon Center 1F.",
+          "ref": null
+        },
+        {
+          "text": "Go north about 6 steps.",
           "ref": null
         },
         {
@@ -8126,7 +8099,11 @@
           "ref": null
         },
         {
-          "text": "Hyper Potion (hidden) is here. Detour about 19 steps.",
+          "text": "Go north about 7 steps.",
+          "ref": null
+        },
+        {
+          "text": "Hyper Potion (hidden) is here. Detour of 5 steps.",
           "ref": {
             "type": "item",
             "item": "HYPER_POTION",
@@ -8134,20 +8111,95 @@
           }
         },
         {
-          "text": "Go west about 9 steps.",
+          "text": "Go north 2 steps.",
           "ref": null
         },
         {
-          "text": "Door into Burned Tower 1F. Ether (hidden) Ultra Ball (hidden) HP Up (ball)",
+          "text": "Go west about 15 steps.",
           "ref": null
+        },
+        {
+          "text": "Go north 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go east 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go north 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head north-west.",
+          "ref": null
+        },
+        {
+          "text": "Go north one step.",
+          "ref": null
+        },
+        {
+          "text": "Door to Burned Tower 1F.",
+          "ref": null
+        },
+        {
+          "text": "Ultra Ball (hidden) is here. Detour of 8 steps.",
+          "ref": {
+            "type": "item",
+            "item": "ULTRA_BALL",
+            "map": "BURNED_TOWER_1F"
+          }
+        },
+        {
+          "text": "Rival is here. Rival (you chose Cyndaquil): Haunter Lv20, Magnemite Lv18, Zubat Lv20, Croconaw Lv22 | Rival (you chose Totodile): Haunter Lv20, Magnemite Lv18, Zubat Lv20, Bayleef Lv22 | Rival (you chose Chikorita): Haunter Lv20, Magnemite Lv18, Zubat Lv20, Quilava Lv22.",
+          "ref": {
+            "type": "trainer",
+            "class": "RIVAL1",
+            "id": "RIVAL1_3_TOTODILE"
+          }
+        },
+        {
+          "text": "Ether (hidden) is here. Detour of 9 steps.",
+          "ref": {
+            "type": "item",
+            "item": "ETHER",
+            "map": "BURNED_TOWER_1F"
+          }
+        },
+        {
+          "text": "Exit to Ecruteak City.",
+          "ref": null
+        },
+        {
+          "text": "Optional detour: HP Up (item ball) is here. Detour of 18 steps.",
+          "ref": {
+            "type": "item",
+            "item": "HP_UP",
+            "map": "BURNED_TOWER_1F"
+          },
+          "optional": true
         },
         {
           "text": "Leave toward Route 38.",
           "ref": null
+        },
+        {
+          "text": "Surf is used after you receive it on this route.",
+          "ref": null
+        },
+        {
+          "text": "Optional detour: Burned Tower B1F. It is off the story path, 7 steps from the route.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "ROUTE_38",
+      "walkTools": [
+        "Cut",
+        "Rock Smash"
+      ]
     },
     {
       "id": "fog",
@@ -8313,6 +8365,10 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut, Rock Smash, Surf.",
+          "ref": null
+        },
+        {
           "text": "Enter from Ecruteak City.",
           "ref": null
         },
@@ -8321,7 +8377,7 @@
           "ref": null
         },
         {
-          "text": "Sage Ping is off the path, about 2 steps aside. Gastly Lv16, Gastly Lv16, Gastly Lv16, Gastly Lv16, Gastly Lv16.",
+          "text": "Sage Ping is off the path, 2 steps aside. Gastly Lv16, Gastly Lv16, Gastly Lv16, Gastly Lv16, Gastly Lv16.",
           "ref": {
             "type": "trainer",
             "class": "SAGE",
@@ -8329,47 +8385,7 @@
           }
         },
         {
-          "text": "Go north one step.",
-          "ref": null
-        },
-        {
-          "text": "Sage Jeffrey is off the path, about 3 steps aside. Haunter Lv22.",
-          "ref": {
-            "type": "trainer",
-            "class": "SAGE",
-            "id": "JEFFREY"
-          }
-        },
-        {
-          "text": "Go north 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go east 3 steps.",
-          "ref": null
-        },
-        {
-          "text": "Leader Morty is beside the path. Gastly Lv21, Haunter Lv21, Gengar Lv25, Haunter Lv23.",
-          "ref": {
-            "type": "trainer",
-            "class": "MORTY",
-            "id": "MORTY1"
-          }
-        },
-        {
-          "text": "Go east 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Medium Martha is off the path, about 3 steps aside. Gastly Lv18, Haunter Lv20, Gastly Lv20.",
-          "ref": {
-            "type": "trainer",
-            "class": "MEDIUM",
-            "id": "MARTHA"
-          }
-        },
-        {
-          "text": "Medium Grace is off the path, about 7 steps aside. Haunter Lv20, Haunter Lv20.",
+          "text": "Medium Grace is off the path, 8 steps aside. Haunter Lv20, Haunter Lv20.",
           "ref": {
             "type": "trainer",
             "class": "MEDIUM",
@@ -8381,16 +8397,62 @@
           "ref": null
         },
         {
-          "text": "Go east one step.",
+          "text": "Sage Jeffrey is off the path, 3 steps aside. Haunter Lv22.",
+          "ref": {
+            "type": "trainer",
+            "class": "SAGE",
+            "id": "JEFFREY"
+          }
+        },
+        {
+          "text": "Medium Martha is off the path, 6 steps aside. Gastly Lv18, Haunter Lv20, Gastly Lv20.",
+          "ref": {
+            "type": "trainer",
+            "class": "MEDIUM",
+            "id": "MARTHA"
+          }
+        },
+        {
+          "text": "Go north 2 steps.",
           "ref": null
         },
         {
-          "text": "Stop here. This is as far as the walkable path goes.",
+          "text": "Go east 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go north one step.",
+          "ref": null
+        },
+        {
+          "text": "Leader Morty is here. Gastly Lv21, Haunter Lv21, Gengar Lv25, Haunter Lv23.",
+          "ref": {
+            "type": "trainer",
+            "class": "MORTY",
+            "id": "MORTY1"
+          }
+        },
+        {
+          "text": "Leader Morty is here. This finishes the step. Gastly Lv21, Haunter Lv21, Gengar Lv25, Haunter Lv23.",
+          "ref": {
+            "type": "trainer",
+            "class": "MORTY",
+            "id": "MORTY1"
+          }
+        },
+        {
+          "text": "Head back toward Ecruteak City.",
           "ref": null
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "MORTY1",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Surf"
+      ]
     },
     {
       "id": "route-38",
@@ -8952,6 +9014,10 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut, Rock Smash, Surf.",
+          "ref": null
+        },
+        {
           "text": "Enter from Ecruteak City.",
           "ref": null
         },
@@ -8972,7 +9038,7 @@
           "ref": null
         },
         {
-          "text": "Beauty Valerie is off the path, about 3 steps aside. Hoppip Lv17, Skiploom Lv17.",
+          "text": "Beauty Valerie is off the path, 3 steps aside. Hoppip Lv17, Skiploom Lv17.",
           "ref": {
             "type": "trainer",
             "class": "BEAUTY",
@@ -8984,15 +9050,15 @@
           "ref": null
         },
         {
-          "text": "Go north one step.",
+          "text": "Head north-west.",
           "ref": null
         },
         {
-          "text": "Go west 2 steps.",
+          "text": "Go west one step.",
           "ref": null
         },
         {
-          "text": "Lass Dana is off the path, about 2 steps aside. Flaaffy Lv18, Psyduck Lv18. He gives his phone number.",
+          "text": "Lass Dana is off the path, 2 steps aside. Flaaffy Lv18, Psyduck Lv18. He gives his phone number.",
           "ref": {
             "type": "trainer",
             "class": "LASS",
@@ -9004,7 +9070,7 @@
           "ref": null
         },
         {
-          "text": "Berry (tree) is here. Detour about 5 steps.",
+          "text": "Berry (tree) is here. Detour of 5 steps.",
           "ref": {
             "type": "item",
             "item": "BERRY",
@@ -9012,7 +9078,7 @@
           }
         },
         {
-          "text": "Bird Keeper Toby is off the path, about 10 steps aside. Doduo Lv15, Doduo Lv16, Doduo Lv17.",
+          "text": "Bird Keeper Toby is off the path, 10 steps aside. Doduo Lv15, Doduo Lv16, Doduo Lv17.",
           "ref": {
             "type": "trainer",
             "class": "BIRD_KEEPER",
@@ -9024,7 +9090,7 @@
           "ref": null
         },
         {
-          "text": "Schoolboy Chad is off the path, about 5 steps aside. Mr. Mime Lv19. He gives his phone number.",
+          "text": "Schoolboy Chad is off the path, 5 steps aside. Mr. Mime Lv19. He gives his phone number.",
           "ref": {
             "type": "trainer",
             "class": "SCHOOLBOY",
@@ -9036,7 +9102,7 @@
           "ref": null
         },
         {
-          "text": "Beauty Olivia is beside the path. Corsola Lv19.",
+          "text": "Beauty Olivia is here. Corsola Lv19.",
           "ref": {
             "type": "trainer",
             "class": "BEAUTY",
@@ -9052,7 +9118,7 @@
           "ref": null
         },
         {
-          "text": "Mint Berry (tree) is here. Detour about 5 steps.",
+          "text": "Mint Berry (tree) is here. Detour of 5 steps.",
           "ref": {
             "type": "item",
             "item": "MINT_BERRY",
@@ -9061,10 +9127,6 @@
         },
         {
           "text": "Door into Route 39 Farmhouse. Pokefan M_Dairy Farmer: Later: Moomoo Milk, after healed moomoo. Pokefan F_Snore Farmer: Later: TM Snore, after healed moomoo.",
-          "ref": null
-        },
-        {
-          "text": "Door into Route 39 Barn.",
           "ref": null
         },
         {
@@ -9084,7 +9146,7 @@
           "ref": null
         },
         {
-          "text": "Nugget (hidden) is here. Detour about 7 steps.",
+          "text": "Nugget (hidden) is here. Detour of 7 steps.",
           "ref": {
             "type": "item",
             "item": "NUGGET",
@@ -9096,7 +9158,7 @@
           "ref": null
         },
         {
-          "text": "Poké Fan Ruth is on the path, so the battle starts. Pikachu Lv17.",
+          "text": "Poké Fan Ruth is here. Pikachu Lv17.",
           "ref": {
             "type": "trainer",
             "class": "POKEFANF",
@@ -9112,7 +9174,7 @@
           "ref": null
         },
         {
-          "text": "Poké Fan Derek is on the path, so the battle starts. Pikachu Lv17. He gives his phone number.",
+          "text": "Poké Fan Derek is here. Pikachu Lv17. He gives his phone number.",
           "ref": {
             "type": "trainer",
             "class": "POKEFANM",
@@ -9120,15 +9182,11 @@
           }
         },
         {
-          "text": "Go south one step.",
+          "text": "Head south-west.",
           "ref": null
         },
         {
-          "text": "Go west one step.",
-          "ref": null
-        },
-        {
-          "text": "Poké Fan Jaime is off the path, about 5 steps aside. Meowth Lv16.",
+          "text": "Poké Fan Jaime is off the path, 5 steps aside. Meowth Lv16.",
           "ref": {
             "type": "trainer",
             "class": "POKEFANF",
@@ -9140,7 +9198,7 @@
           "ref": null
         },
         {
-          "text": "Sailor Eugene is off the path, about 7 steps aside. Poliwhirl Lv17, Raticate Lv17, Krabby Lv19.",
+          "text": "Sailor Eugene is off the path, 7 steps aside. Poliwhirl Lv17, Raticate Lv17, Krabby Lv19.",
           "ref": {
             "type": "trainer",
             "class": "SAILOR",
@@ -9150,10 +9208,21 @@
         {
           "text": "Leave toward Olivine City.",
           "ref": null
+        },
+        {
+          "text": "Optional detour: Route 39 Barn. It is off the story path, 13 steps from the route.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "OLIVINE_CITY",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Surf"
+      ]
     },
     {
       "id": "olivine",
@@ -9555,35 +9624,23 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut, Rock Smash, Surf.",
+          "ref": null
+        },
+        {
           "text": "Enter from Route 39.",
           "ref": null
         },
         {
-          "text": "Go south 3 steps.",
+          "text": "Go south about 4 steps.",
           "ref": null
         },
         {
-          "text": "Door into Olivine Lighthouse 1F.",
+          "text": "Go west about 11 steps.",
           "ref": null
         },
         {
-          "text": "Go west one step.",
-          "ref": null
-        },
-        {
-          "text": "Door into Olivine Mart.",
-          "ref": null
-        },
-        {
-          "text": "Go west about 6 steps.",
-          "ref": null
-        },
-        {
-          "text": "Door into Olivine Pokémon Center 1F.",
-          "ref": null
-        },
-        {
-          "text": "Go west about 4 steps.",
+          "text": "Go south about 4 steps.",
           "ref": null
         },
         {
@@ -9591,12 +9648,100 @@
           "ref": null
         },
         {
+          "text": "Go east about 7 steps.",
+          "ref": null
+        },
+        {
+          "text": "Door into Olivine Mart.",
+          "ref": null
+        },
+        {
+          "text": "Go south about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "Door into Olivine Pokémon Center 1F.",
+          "ref": null
+        },
+        {
+          "text": "Go south 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go east 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go south 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go east about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go south 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go east about 7 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go north one step.",
+          "ref": null
+        },
+        {
+          "text": "Door to Olivine Lighthouse 1F.",
+          "ref": null
+        },
+        {
+          "text": "Exit to Olivine City.",
+          "ref": null
+        },
+        {
+          "text": "Head south-west.",
+          "ref": null
+        },
+        {
+          "text": "Go west one step.",
+          "ref": null
+        },
+        {
+          "text": "Go north 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go west about 18 steps.",
+          "ref": null
+        },
+        {
           "text": "Leave toward Route 40.",
           "ref": null
+        },
+        {
+          "text": "Strength is used after you receive it on this route.",
+          "ref": null
+        },
+        {
+          "text": "Optional detour: Olivine Lighthouse 2F. It is off the story path, 13 steps from the route.",
+          "ref": null,
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Olivine Lighthouse 3F. Come back later with Strength.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "ROUTE_40",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Surf"
+      ]
     },
     {
       "id": "cianwood",
@@ -9747,15 +9892,11 @@
       ],
       "walk": [
         {
-          "text": "Enter from Route 41.",
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf.",
           "ref": null
         },
         {
-          "text": "Door into Cianwood Pokémon Center 1F.",
-          "ref": null
-        },
-        {
-          "text": "Go west about 6 steps.",
+          "text": "Enter from Cianwood Gym.",
           "ref": null
         },
         {
@@ -9763,7 +9904,15 @@
           "ref": null
         },
         {
-          "text": "Go west 2 steps.",
+          "text": "Go south 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go east one step.",
+          "ref": null
+        },
+        {
+          "text": "Cianwood City Chucks Wife is here. This finishes the step. He gives HM Fly.",
           "ref": null
         },
         {
@@ -9771,48 +9920,52 @@
           "ref": null
         },
         {
-          "text": "Go west about 4 steps.",
-          "ref": null
-        },
-        {
-          "text": "Rival is on the path, so the battle starts. Mysticalman Eusine: Drowzee Lv23, Haunter Lv23, Electrode Lv25.",
-          "ref": {
-            "type": "trainer",
-            "class": "MYSTICALMAN",
-            "id": "EUSINE"
-          }
-        },
-        {
-          "text": "Go west 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Door into Cianwood Photo Studio.",
-          "ref": null
-        },
-        {
-          "text": "Max Ether (hidden) is here. Detour about 7 steps.",
-          "ref": {
-            "type": "item",
-            "item": "MAX_ETHER",
-            "map": "CIANWOOD_CITY"
-          }
-        },
-        {
-          "text": "Revive (hidden) is here. Detour about 18 steps.",
+          "text": "Optional detour: Revive (hidden) is here. Detour of 28 steps.",
           "ref": {
             "type": "item",
             "item": "REVIVE",
             "map": "CIANWOOD_CITY"
-          }
+          },
+          "optional": true
         },
         {
-          "text": "Stop here. This is as far as the walkable path goes.",
-          "ref": null
+          "text": "Optional detour: Max Ether (hidden) is here. Detour of 17 steps.",
+          "ref": {
+            "type": "item",
+            "item": "MAX_ETHER",
+            "map": "CIANWOOD_CITY"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Rival is here. Mysticalman Eusine: Drowzee Lv23, Haunter Lv23, Electrode Lv25.",
+          "ref": {
+            "type": "trainer",
+            "class": "MYSTICALMAN",
+            "id": "EUSINE"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Cianwood Pokémon Center 1F. It is off the story path, 15 steps from the route.",
+          "ref": null,
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Cianwood Photo Studio. It is off the story path, 13 steps from the route.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "the next area",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf"
+      ]
     },
     {
       "id": "storm",
@@ -9948,6 +10101,10 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf.",
+          "ref": null
+        },
+        {
           "text": "Enter from Cianwood City.",
           "ref": null
         },
@@ -9956,7 +10113,7 @@
           "ref": null
         },
         {
-          "text": "Blackbelt Yoshi is on the path, so the battle starts. Hitmonlee Lv27.",
+          "text": "Blackbelt Yoshi is here. Hitmonlee Lv27.",
           "ref": {
             "type": "trainer",
             "class": "BLACKBELT_T",
@@ -9964,7 +10121,7 @@
           }
         },
         {
-          "text": "Blackbelt Lao is on the path, so the battle starts. Hitmonchan Lv27.",
+          "text": "Blackbelt Lao is here. Hitmonchan Lv27.",
           "ref": {
             "type": "trainer",
             "class": "BLACKBELT_T",
@@ -9976,7 +10133,7 @@
           "ref": null
         },
         {
-          "text": "Blackbelt Nob is on the path, so the battle starts. Machop Lv25, Machoke Lv25.",
+          "text": "Blackbelt Nob is here. Machop Lv25, Machoke Lv25.",
           "ref": {
             "type": "trainer",
             "class": "BLACKBELT_T",
@@ -9988,7 +10145,7 @@
           "ref": null
         },
         {
-          "text": "Blackbelt Lung is on the path, so the battle starts. Mankey Lv23, Mankey Lv23, Primeape Lv25.",
+          "text": "Blackbelt Lung is here. Mankey Lv23, Mankey Lv23, Primeape Lv25.",
           "ref": {
             "type": "trainer",
             "class": "BLACKBELT_T",
@@ -9996,19 +10153,7 @@
           }
         },
         {
-          "text": "Go north one step.",
-          "ref": null
-        },
-        {
-          "text": "Leader Chuck is off the path, about 3 steps aside. Primeape Lv27, Poliwrath Lv30.",
-          "ref": {
-            "type": "trainer",
-            "class": "CHUCK",
-            "id": "CHUCK1"
-          }
-        },
-        {
-          "text": "Go east 2 steps.",
+          "text": "Head north-west.",
           "ref": null
         },
         {
@@ -10020,20 +10165,39 @@
           "ref": null
         },
         {
-          "text": "Go north one step.",
+          "text": "Leader Chuck is here. Primeape Lv27, Poliwrath Lv30.",
+          "ref": {
+            "type": "trainer",
+            "class": "CHUCK",
+            "id": "CHUCK1"
+          }
+        },
+        {
+          "text": "Leader Chuck is here. This finishes the step. Primeape Lv27, Poliwrath Lv30.",
+          "ref": {
+            "type": "trainer",
+            "class": "CHUCK",
+            "id": "CHUCK1"
+          }
+        },
+        {
+          "text": "Head back toward Cianwood City.",
           "ref": null
         },
         {
-          "text": "Go east one step.",
-          "ref": null
-        },
-        {
-          "text": "Stop here. This is as far as the walkable path goes.",
+          "text": "Strength boulders are on this route. The push order is not in the map data, so a boulder tile is called out when the path crosses one.",
           "ref": null
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "CHUCK1",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf"
+      ]
     },
     {
       "id": "mineral",
@@ -10091,6 +10255,10 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf.",
+          "ref": null
+        },
+        {
           "text": "Enter from Olivine City.",
           "ref": null
         },
@@ -10099,7 +10267,7 @@
           "ref": null
         },
         {
-          "text": "Leader Jasmine is beside the path. Magnemite Lv30, Magnemite Lv30, Steelix Lv35.",
+          "text": "Leader Jasmine is here. Magnemite Lv30, Magnemite Lv30, Steelix Lv35.",
           "ref": {
             "type": "trainer",
             "class": "JASMINE",
@@ -10107,20 +10275,27 @@
           }
         },
         {
-          "text": "Go north one step.",
-          "ref": null
+          "text": "Leader Jasmine is here. This finishes the step. Magnemite Lv30, Magnemite Lv30, Steelix Lv35.",
+          "ref": {
+            "type": "trainer",
+            "class": "JASMINE",
+            "id": "JASMINE1"
+          }
         },
         {
-          "text": "Go east 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Stop here. This is as far as the walkable path goes.",
+          "text": "Head back toward Olivine City.",
           "ref": null
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "JASMINE1",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf"
+      ]
     },
     {
       "id": "route-42",
@@ -11019,11 +11194,15 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut, Rock Smash.",
+          "ref": null
+        },
+        {
           "text": "Enter from Ecruteak City.",
           "ref": null
         },
         {
-          "text": "Ultra Ball (item ball) is here. Detour about 2 steps.",
+          "text": "Ultra Ball (item ball) is here. Detour of 2 steps.",
           "ref": {
             "type": "item",
             "item": "ULTRA_BALL",
@@ -11035,23 +11214,7 @@
           "ref": null
         },
         {
-          "text": "Go north one step.",
-          "ref": null
-        },
-        {
-          "text": "Door into Mt. Mortar 1F outside. Ether (ball) Revive (ball) Hyper Potion (hidden)",
-          "ref": null
-        },
-        {
-          "text": "Go north 3 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go east about 6 steps.",
-          "ref": null
-        },
-        {
-          "text": "Max Potion (hidden) is here. Detour about 9 steps.",
+          "text": "Max Potion (hidden) is here. Detour of 11 steps.",
           "ref": {
             "type": "item",
             "item": "MAX_POTION",
@@ -11059,11 +11222,27 @@
           }
         },
         {
-          "text": "Go east about 5 steps.",
+          "text": "Go north one step.",
           "ref": null
         },
         {
-          "text": "Go south about 4 steps.",
+          "text": "Door to Mt. Mortar 1F outside.",
+          "ref": null
+        },
+        {
+          "text": "Head south-west.",
+          "ref": null
+        },
+        {
+          "text": "Go south one step.",
+          "ref": null
+        },
+        {
+          "text": "Go east about 16 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head north-east.",
           "ref": null
         },
         {
@@ -11071,63 +11250,35 @@
           "ref": null
         },
         {
-          "text": "Pink Apricorn (tree) is here. Detour about 10 steps.",
+          "text": "Hyper Potion (hidden) is here. Detour of 12 steps.",
           "ref": {
             "type": "item",
-            "item": "PNK_APRICORN",
-            "map": "ROUTE_42"
+            "item": "HYPER_POTION",
+            "map": "MOUNT_MORTAR_1F_OUTSIDE"
           }
+        },
+        {
+          "text": "Go east about 10 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head north-east.",
+          "ref": null
         },
         {
           "text": "Go east one step.",
           "ref": null
         },
         {
-          "text": "Green Apricorn (tree) is here. Detour about 10 steps.",
-          "ref": {
-            "type": "item",
-            "item": "GRN_APRICORN",
-            "map": "ROUTE_42"
-          }
-        },
-        {
-          "text": "Go east one step.",
+          "text": "Exit to Route 42.",
           "ref": null
         },
         {
-          "text": "Yellow Apricorn (tree) is here. Detour about 10 steps.",
-          "ref": {
-            "type": "item",
-            "item": "YLW_APRICORN",
-            "map": "ROUTE_42"
-          }
-        },
-        {
-          "text": "Go east one step.",
+          "text": "Go south one step.",
           "ref": null
         },
         {
-          "text": "Go north 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go east 3 steps.",
-          "ref": null
-        },
-        {
-          "text": "Super Potion (item ball) is here. Detour about 4 steps.",
-          "ref": {
-            "type": "item",
-            "item": "SUPER_POTION",
-            "map": "ROUTE_42"
-          }
-        },
-        {
-          "text": "Go east about 7 steps.",
-          "ref": null
-        },
-        {
-          "text": "Fisher Tully is off the path, about 6 steps aside. Qwilfish Lv18. He gives his phone number.",
+          "text": "Fisher Tully is off the path, 8 steps aside. Qwilfish Lv18. He gives his phone number.",
           "ref": {
             "type": "trainer",
             "class": "FISHER",
@@ -11135,11 +11286,11 @@
           }
         },
         {
-          "text": "Go east about 7 steps.",
+          "text": "Go east one step.",
           "ref": null
         },
         {
-          "text": "Poké Maniac Shane is off the path, about 4 steps aside. Nidorina Lv16, Nidorino Lv16.",
+          "text": "Poké Maniac Shane is here. Nidorina Lv16, Nidorino Lv16.",
           "ref": {
             "type": "trainer",
             "class": "POKEMANIAC",
@@ -11147,11 +11298,11 @@
           }
         },
         {
-          "text": "Go east one step.",
+          "text": "Go east 3 steps.",
           "ref": null
         },
         {
-          "text": "Hiker Benjamin is off the path, about 8 steps aside. Diglett Lv14, Geodude Lv14, Dugtrio Lv16.",
+          "text": "Hiker Benjamin is off the path, 2 steps aside. Diglett Lv14, Geodude Lv14, Dugtrio Lv16.",
           "ref": {
             "type": "trainer",
             "class": "HIKER",
@@ -11159,20 +11310,81 @@
           }
         },
         {
-          "text": "Go north 2 steps.",
-          "ref": null
+          "text": "Optional detour: Pink Apricorn (tree) is here. Detour of 27 steps.",
+          "ref": {
+            "type": "item",
+            "item": "PNK_APRICORN",
+            "map": "ROUTE_42"
+          },
+          "optional": true
         },
         {
-          "text": "Go east 2 steps.",
-          "ref": null
+          "text": "Optional detour: Green Apricorn (tree) is here. Detour of 26 steps.",
+          "ref": {
+            "type": "item",
+            "item": "GRN_APRICORN",
+            "map": "ROUTE_42"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Yellow Apricorn (tree) is here. Detour of 25 steps.",
+          "ref": {
+            "type": "item",
+            "item": "YLW_APRICORN",
+            "map": "ROUTE_42"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Super Potion (item ball) is here. Detour of 13 steps.",
+          "ref": {
+            "type": "item",
+            "item": "SUPER_POTION",
+            "map": "ROUTE_42"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Ether (item ball) is here. Detour of 20 steps.",
+          "ref": {
+            "type": "item",
+            "item": "ETHER",
+            "map": "MOUNT_MORTAR_1F_OUTSIDE"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Revive (item ball) is here. Detour of 16 steps.",
+          "ref": {
+            "type": "item",
+            "item": "REVIVE",
+            "map": "MOUNT_MORTAR_1F_OUTSIDE"
+          },
+          "optional": true
         },
         {
           "text": "Leave toward Mahogany Town.",
           "ref": null
+        },
+        {
+          "text": "Optional detour: Mt. Mortar 2F inside. It is off the story path, 30 steps from the route.",
+          "ref": null,
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Mt. Mortar 1F inside. It is off the story path, 14 steps from the route.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "MAHOGANY_TOWN",
+      "walkTools": [
+        "Cut",
+        "Rock Smash"
+      ]
     },
     {
       "id": "mahogany",
@@ -11263,6 +11475,10 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf.",
+          "ref": null
+        },
+        {
           "text": "Enter from Route 42.",
           "ref": null
         },
@@ -11271,20 +11487,34 @@
           "ref": null
         },
         {
-          "text": "Door into Mahogany Mart 1F.",
-          "ref": null
-        },
-        {
-          "text": "Door into Mahogany Pokémon Center 1F.",
-          "ref": null
-        },
-        {
           "text": "Leave toward Route 43.",
           "ref": null
+        },
+        {
+          "text": "Optional detour: Mahogany Mart 1F. It is off the story path, 14 steps from the route.",
+          "ref": null,
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Mahogany Pokémon Center 1F. It is off the story path, 24 steps from the route.",
+          "ref": null,
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Route 43 Mahogany gate. It is off the story path, 6 steps from the route.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "ROUTE_43",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf"
+      ]
     },
     {
       "id": "lake",
@@ -11773,6 +12003,10 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf.",
+          "ref": null
+        },
+        {
           "text": "Enter from Mahogany Town.",
           "ref": null
         },
@@ -11785,7 +12019,7 @@
           "ref": null
         },
         {
-          "text": "Camper Spencer is off the path, about 5 steps aside. Sandshrew Lv17, Sandslash Lv17, Zubat Lv19.",
+          "text": "Camper Spencer is off the path, 5 steps aside. Sandshrew Lv17, Sandslash Lv17, Zubat Lv19.",
           "ref": {
             "type": "trainer",
             "class": "CAMPER",
@@ -11797,7 +12031,7 @@
           "ref": null
         },
         {
-          "text": "Max Ether (item ball) is here. Detour about 4 steps.",
+          "text": "Max Ether (item ball) is here. Detour of 4 steps.",
           "ref": {
             "type": "item",
             "item": "MAX_ETHER",
@@ -11809,7 +12043,7 @@
           "ref": null
         },
         {
-          "text": "Bitter Berry (tree) is here. Detour about 7 steps.",
+          "text": "Bitter Berry (tree) is here. Detour of 7 steps.",
           "ref": {
             "type": "item",
             "item": "BITTER_BERRY",
@@ -11829,11 +12063,7 @@
           }
         },
         {
-          "text": "Go north one step.",
-          "ref": null
-        },
-        {
-          "text": "Go east 2 steps.",
+          "text": "Head north-west.",
           "ref": null
         },
         {
@@ -11841,11 +12071,7 @@
           "ref": null
         },
         {
-          "text": "Go east 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Poké Maniac Brent is beside the path. Lickitung Lv19. He gives his phone number.",
+          "text": "Poké Maniac Brent is off the path, 6 steps aside. Lickitung Lv19. He gives his phone number.",
           "ref": {
             "type": "trainer",
             "class": "POKEMANIAC",
@@ -11857,7 +12083,7 @@
           "ref": null
         },
         {
-          "text": "Fisher Marvin is off the path, about 8 steps aside. Magikarp Lv10, Gyarados Lv10, Magikarp Lv15, Gyarados Lv15.",
+          "text": "Fisher Marvin is here. Magikarp Lv10, Gyarados Lv10, Magikarp Lv15, Gyarados Lv15.",
           "ref": {
             "type": "trainer",
             "class": "FISHER",
@@ -11865,7 +12091,11 @@
           }
         },
         {
-          "text": "Go east 2 steps.",
+          "text": "Go north about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head north-east.",
           "ref": null
         },
         {
@@ -11873,15 +12103,7 @@
           "ref": null
         },
         {
-          "text": "Go east 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go north about 5 steps.",
-          "ref": null
-        },
-        {
-          "text": "Poké Maniac Ron is off the path, about 4 steps aside. Nidoking Lv19.",
+          "text": "Poké Maniac Ron is off the path, 8 steps aside. Nidoking Lv19.",
           "ref": {
             "type": "trainer",
             "class": "POKEMANIAC",
@@ -11889,7 +12111,7 @@
           }
         },
         {
-          "text": "Poké Maniac Ben is off the path, about 7 steps aside. Slowbro Lv19.",
+          "text": "Poké Maniac Ben is off the path, 9 steps aside. Slowbro Lv19.",
           "ref": {
             "type": "trainer",
             "class": "POKEMANIAC",
@@ -11902,7 +12124,14 @@
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "LAKE_OF_RAGE",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf"
+      ]
     },
     {
       "id": "rocket-hq",
@@ -12372,11 +12601,15 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf.",
+          "ref": null
+        },
+        {
           "text": "Enter from Mahogany Mart 1F.",
           "ref": null
         },
         {
-          "text": "Hyper Potion (item ball) is here. Detour about 4 steps.",
+          "text": "Hyper Potion (item ball) is here. Detour of 4 steps.",
           "ref": {
             "type": "item",
             "item": "HYPER_POTION",
@@ -12388,19 +12621,11 @@
           "ref": null
         },
         {
-          "text": "Guard Spec (item ball) is here. Detour about 14 steps.",
-          "ref": {
-            "type": "item",
-            "item": "GUARD_SPEC",
-            "map": "TEAM_ROCKET_BASE_B1F"
-          }
-        },
-        {
           "text": "Go south one step.",
           "ref": null
         },
         {
-          "text": "Nugget (item ball) is here. Detour about 9 steps.",
+          "text": "Nugget (item ball) is here. Detour of 9 steps.",
           "ref": {
             "type": "item",
             "item": "NUGGET",
@@ -12408,23 +12633,15 @@
           }
         },
         {
-          "text": "Go north one step.",
+          "text": "Head north-west.",
           "ref": null
         },
         {
-          "text": "Scientist Jed is off the path, about 15 steps aside. Magnemite Lv20, Magnemite Lv20, Magnemite Lv20.",
-          "ref": {
-            "type": "trainer",
-            "class": "SCIENTIST",
-            "id": "JED"
-          }
-        },
-        {
-          "text": "Go west 2 steps.",
+          "text": "Go west one step.",
           "ref": null
         },
         {
-          "text": "Revive (hidden) is here. Detour about 3 steps.",
+          "text": "Revive (hidden) is here. Detour of 3 steps.",
           "ref": {
             "type": "item",
             "item": "REVIVE",
@@ -12432,7 +12649,7 @@
           }
         },
         {
-          "text": "Rocket Grunt is off the path, about 11 steps aside. Rattata Lv16, Rattata Lv16, Rattata Lv16, Rattata Lv16.",
+          "text": "Rocket Grunt is off the path, 11 steps aside. Rattata Lv16, Rattata Lv16, Rattata Lv16, Rattata Lv16.",
           "ref": {
             "type": "trainer",
             "class": "GRUNTM",
@@ -12444,7 +12661,11 @@
           "ref": null
         },
         {
-          "text": "TM Thief (item ball) is here. Detour about 4 steps.",
+          "text": "Go north one step.",
+          "ref": null
+        },
+        {
+          "text": "TM Thief (item ball) is here. Detour of 3 steps.",
           "ref": {
             "type": "item",
             "item": "TM_THIEF",
@@ -12452,127 +12673,15 @@
           }
         },
         {
-          "text": "Go east about 14 steps.",
-          "ref": null
-        },
-        {
-          "text": "Rocket Grunt is on the path, so the battle starts. Venonat Lv18, Venonat Lv18.",
-          "ref": {
-            "type": "trainer",
-            "class": "GRUNTM",
-            "id": "GRUNTM_19"
-          }
-        },
-        {
-          "text": "Go south 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go east about 7 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go north 2 steps.",
-          "ref": null
-        },
-        {
           "text": "Go east one step.",
           "ref": null
         },
         {
-          "text": "Rocket Grunt is on the path, so the battle starts. Golbat Lv18.",
-          "ref": {
-            "type": "trainer",
-            "class": "GRUNTM",
-            "id": "GRUNTM_17"
-          }
-        },
-        {
-          "text": "Go east 2 steps.",
+          "text": "Rocket Electrode 3 is here. This finishes the step. He gives HM Whirlpool.",
           "ref": null
         },
         {
-          "text": "Ladder to Team Rocket Base B3F.",
-          "ref": null
-        },
-        {
-          "text": "Go east one step.",
-          "ref": null
-        },
-        {
-          "text": "Go north 3 steps.",
-          "ref": null
-        },
-        {
-          "text": "Scientist Ross is off the path, about 5 steps aside. Koffing Lv22, Koffing Lv22.",
-          "ref": {
-            "type": "trainer",
-            "class": "SCIENTIST",
-            "id": "ROSS"
-          }
-        },
-        {
-          "text": "Go north 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Full Heal (item ball) is here.",
-          "ref": {
-            "type": "item",
-            "item": "FULL_HEAL",
-            "map": "TEAM_ROCKET_BASE_B3F"
-          }
-        },
-        {
-          "text": "Go north 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Rocket Grunt is off the path, about 7 steps aside. Ekans Lv18, Gloom Lv18.",
-          "ref": {
-            "type": "trainer",
-            "class": "GRUNTF",
-            "id": "GRUNTF_5"
-          }
-        },
-        {
-          "text": "Go north about 5 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go west one step.",
-          "ref": null
-        },
-        {
-          "text": "Ice Heal (item ball) is here. Detour about 10 steps.",
-          "ref": {
-            "type": "item",
-            "item": "ICE_HEAL",
-            "map": "TEAM_ROCKET_BASE_B3F"
-          }
-        },
-        {
-          "text": "Ladder to Team Rocket Base B2F.",
-          "ref": null
-        },
-        {
-          "text": "Full Heal (hidden) is here. Detour about 6 steps.",
-          "ref": {
-            "type": "item",
-            "item": "FULL_HEAL",
-            "map": "TEAM_ROCKET_BASE_B2F"
-          }
-        },
-        {
-          "text": "Go north one step.",
-          "ref": null
-        },
-        {
-          "text": "Go west about 22 steps.",
-          "ref": null
-        },
-        {
-          "text": "Rocket Grunt is beside the path. Rattata Lv17, Zubat Lv17, Rattata Lv17.",
+          "text": "Rocket Grunt is off the path, 12 steps aside. Rattata Lv17, Zubat Lv17, Rattata Lv17.",
           "ref": {
             "type": "trainer",
             "class": "GRUNTM",
@@ -12580,80 +12689,73 @@
           }
         },
         {
-          "text": "Go south one step.",
-          "ref": null
-        },
-        {
-          "text": "Go west 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Ladder to Team Rocket Base B3F.",
-          "ref": null
-        },
-        {
-          "text": "Go south about 8 steps.",
-          "ref": null
-        },
-        {
-          "text": "X Special (item ball) is here. Detour about 2 steps.",
-          "ref": {
-            "type": "item",
-            "item": "X_SPECIAL",
-            "map": "TEAM_ROCKET_BASE_B3F"
-          }
-        },
-        {
-          "text": "Protein (item ball) is here. Detour about 4 steps.",
-          "ref": {
-            "type": "item",
-            "item": "PROTEIN",
-            "map": "TEAM_ROCKET_BASE_B3F"
-          }
-        },
-        {
-          "text": "Go east 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Rocket Grunt is off the path, about 4 steps aside. Raticate Lv19.",
-          "ref": {
-            "type": "trainer",
-            "class": "GRUNTM",
-            "id": "GRUNTM_28"
-          }
-        },
-        {
-          "text": "Go east about 6 steps.",
-          "ref": null
-        },
-        {
-          "text": "Scientist Mitch is off the path, about 5 steps aside. Ditto Lv24.",
+          "text": "Optional detour: Scientist Jed is off the path, 15 steps aside. Magnemite Lv20, Magnemite Lv20, Magnemite Lv20.",
           "ref": {
             "type": "trainer",
             "class": "SCIENTIST",
-            "id": "MITCH"
-          }
+            "id": "JED"
+          },
+          "optional": true
         },
         {
-          "text": "Go east 3 steps.",
-          "ref": null
-        },
-        {
-          "text": "Ultra Ball (item ball) is here.",
+          "text": "Optional detour: Guard Spec (item ball) is here. Detour of 14 steps.",
           "ref": {
             "type": "item",
-            "item": "ULTRA_BALL",
-            "map": "TEAM_ROCKET_BASE_B3F"
-          }
+            "item": "GUARD_SPEC",
+            "map": "TEAM_ROCKET_BASE_B1F"
+          },
+          "optional": true
         },
         {
-          "text": "Stop here. This is as far as the walkable path goes.",
+          "text": "Optional detour: Rocket Grunt is off the path, 21 steps aside. Golbat Lv18.",
+          "ref": {
+            "type": "trainer",
+            "class": "GRUNTM",
+            "id": "GRUNTM_17"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Rocket Grunt is off the path, 18 steps aside. Venonat Lv18, Venonat Lv18.",
+          "ref": {
+            "type": "trainer",
+            "class": "GRUNTM",
+            "id": "GRUNTM_19"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Full Heal (hidden) is here. Detour of 28 steps.",
+          "ref": {
+            "type": "item",
+            "item": "FULL_HEAL",
+            "map": "TEAM_ROCKET_BASE_B2F"
+          },
+          "optional": true
+        },
+        {
+          "text": "Lance is here. This finishes the step. He gives HM Whirlpool.",
           "ref": null
+        },
+        {
+          "text": "Head back toward Mahogany Mart 1F.",
+          "ref": null
+        },
+        {
+          "text": "Optional detour: Team Rocket Base B3F. It is off the story path, 11 steps from the route.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "LANCE",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf"
+      ]
     },
     {
       "id": "radio-tower",
@@ -13512,7 +13614,7 @@
           "ref": null
         },
         {
-          "text": "Go north 3 steps.",
+          "text": "Go north about 4 steps.",
           "ref": null
         },
         {
@@ -13520,7 +13622,7 @@
           "ref": null
         },
         {
-          "text": "Rocket Grunt is on the path, so the battle starts. Raticate Lv24, Raticate Lv24.",
+          "text": "Rocket Grunt is here. Raticate Lv24, Raticate Lv24.",
           "ref": {
             "type": "trainer",
             "class": "GRUNTM",
@@ -13528,160 +13630,54 @@
           }
         },
         {
-          "text": "Door into Radio Tower 2F. Buena: Later: Blue Card, if you have the Blue Card.",
+          "text": "Go east 2 steps.",
           "ref": null
-        },
-        {
-          "text": "Go south about 4 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go east 3 steps.",
-          "ref": null
-        },
-        {
-          "text": "Leave toward Goldenrod Underground.",
-          "ref": null
-        },
-        {
-          "text": "Another entrance, from Goldenrod Underground.",
-          "ref": null
-        },
-        {
-          "text": "Go south one step.",
-          "ref": null
-        },
-        {
-          "text": "Go west about 4 steps.",
-          "ref": null
-        },
-        {
-          "text": "Rocket Grunt is off the path, about 8 steps aside. Gloom Lv25, Gloom Lv25.",
-          "ref": {
-            "type": "trainer",
-            "class": "GRUNTF",
-            "id": "GRUNTF_3"
-          }
-        },
-        {
-          "text": "Go west 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Rocket Grunt is on the path, so the battle starts. Rattata Lv27.",
-          "ref": {
-            "type": "trainer",
-            "class": "GRUNTM",
-            "id": "GRUNTM_13"
-          }
-        },
-        {
-          "text": "Go west 3 steps.",
-          "ref": null
-        },
-        {
-          "text": "Full Heal (item ball) is here. Detour about 5 steps.",
-          "ref": {
-            "type": "item",
-            "item": "FULL_HEAL",
-            "map": "GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES"
-          }
-        },
-        {
-          "text": "Go west 3 steps.",
-          "ref": null
-        },
-        {
-          "text": "Rocket Grunt is on the path, so the battle starts. Muk Lv23, Koffing Lv23, Rattata Lv25.",
-          "ref": {
-            "type": "trainer",
-            "class": "GRUNTM",
-            "id": "GRUNTM_11"
-          }
-        },
-        {
-          "text": "Go west 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Burglar Duncan is off the path, about 8 steps aside. Koffing Lv23, Magmar Lv25, Koffing Lv23.",
-          "ref": {
-            "type": "trainer",
-            "class": "BURGLAR",
-            "id": "DUNCAN"
-          }
-        },
-        {
-          "text": "Go west one step.",
-          "ref": null
-        },
-        {
-          "text": "Max Potion (hidden) is here. Detour about 5 steps.",
-          "ref": {
-            "type": "item",
-            "item": "MAX_POTION",
-            "map": "GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES"
-          }
-        },
-        {
-          "text": "Go west 3 steps.",
-          "ref": null
-        },
-        {
-          "text": "Burglar Eddie is off the path, about 5 steps aside. Growlithe Lv26, Koffing Lv24.",
-          "ref": {
-            "type": "trainer",
-            "class": "BURGLAR",
-            "id": "EDDIE"
-          }
         },
         {
           "text": "Go north 2 steps.",
           "ref": null
         },
         {
-          "text": "Go west 2 steps.",
+          "text": "Door into Radio Tower 2F. Buena: Later: Blue Card, if you have the Blue Card.",
           "ref": null
         },
         {
-          "text": "Rocket Grunt is beside the path. Koffing Lv24, Muk Lv24.",
+          "text": "Go east one step.",
+          "ref": null
+        },
+        {
+          "text": "Rocket Executive is here. This finishes the step. Houndour Lv33, Koffing Lv33, Houndoom Lv35.",
           "ref": {
             "type": "trainer",
-            "class": "GRUNTM",
-            "id": "GRUNTM_25"
+            "class": "EXECUTIVEM",
+            "id": "EXECUTIVEM_1"
           }
         },
         {
-          "text": "Go west 2 steps.",
+          "text": "A gym or cave puzzle blocks the last tiles. The push order is not in the map data.",
           "ref": null
         },
         {
-          "text": "Revive (hidden) is here. Detour about 6 steps.",
-          "ref": {
-            "type": "item",
-            "item": "REVIVE",
-            "map": "GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES"
-          }
+          "text": "Optional detour: Radio Tower 2F. It is off the story path, one step from the route.",
+          "ref": null,
+          "optional": true
         },
         {
-          "text": "Smoke Ball (item ball) is here. Detour about 10 steps.",
-          "ref": {
-            "type": "item",
-            "item": "SMOKE_BALL",
-            "map": "GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES"
-          }
-        },
-        {
-          "text": "Go west one step.",
-          "ref": null
-        },
-        {
-          "text": "Stop here. This is as far as the walkable path goes.",
-          "ref": null
+          "text": "Optional detour: Radio Tower 3F. Come back later with Waterfall.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "EXECUTIVEM_1",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf",
+        "Whirlpool"
+      ]
     },
     {
       "id": "glacier",
@@ -13849,11 +13845,15 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf, Whirlpool.",
+          "ref": null
+        },
+        {
           "text": "Enter from Mahogany Town.",
           "ref": null
         },
         {
-          "text": "Boarder Ronald is off the path, about 4 steps aside. Seel Lv24, Dewgong Lv25, Seel Lv24.",
+          "text": "Boarder Ronald is off the path, 4 steps aside. Seel Lv24, Dewgong Lv25, Seel Lv24.",
           "ref": {
             "type": "trainer",
             "class": "BOARDER",
@@ -13861,7 +13861,7 @@
           }
         },
         {
-          "text": "Skier Clarissa is off the path, about 5 steps aside. Dewgong Lv28.",
+          "text": "Skier Clarissa is off the path, 5 steps aside. Dewgong Lv28.",
           "ref": {
             "type": "trainer",
             "class": "SKIER",
@@ -13869,19 +13869,15 @@
           }
         },
         {
-          "text": "Go north about 4 steps.",
+          "text": "Go north 3 steps.",
           "ref": null
         },
         {
-          "text": "Skier Roxanne is on the path, so the battle starts. Jynx Lv28.",
-          "ref": {
-            "type": "trainer",
-            "class": "SKIER",
-            "id": "ROXANNE"
-          }
+          "text": "Head north-east.",
+          "ref": null
         },
         {
-          "text": "Boarder Brad is off the path, about 3 steps aside. Swinub Lv26, Swinub Lv26.",
+          "text": "Boarder Brad is here. Swinub Lv26, Swinub Lv26.",
           "ref": {
             "type": "trainer",
             "class": "BOARDER",
@@ -13893,7 +13889,7 @@
           "ref": null
         },
         {
-          "text": "Leader Pryce is off the path, about 2 steps aside. Seel Lv27, Dewgong Lv29, Piloswine Lv31.",
+          "text": "Leader Pryce is here. Seel Lv27, Dewgong Lv29, Piloswine Lv31.",
           "ref": {
             "type": "trainer",
             "class": "PRYCE",
@@ -13901,7 +13897,15 @@
           }
         },
         {
-          "text": "Boarder Douglas is off the path, about 4 steps aside. Shellder Lv24, Cloyster Lv25, Shellder Lv24.",
+          "text": "Skier Roxanne is off the path, 3 steps aside. Jynx Lv28.",
+          "ref": {
+            "type": "trainer",
+            "class": "SKIER",
+            "id": "ROXANNE"
+          }
+        },
+        {
+          "text": "Boarder Douglas is off the path, 3 steps aside. Shellder Lv24, Cloyster Lv25, Shellder Lv24.",
           "ref": {
             "type": "trainer",
             "class": "BOARDER",
@@ -13909,24 +13913,28 @@
           }
         },
         {
-          "text": "Go east one step.",
-          "ref": null
+          "text": "Leader Pryce is here. This finishes the step. Seel Lv27, Dewgong Lv29, Piloswine Lv31.",
+          "ref": {
+            "type": "trainer",
+            "class": "PRYCE",
+            "id": "PRYCE1"
+          }
         },
         {
-          "text": "Go south 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go east one step.",
-          "ref": null
-        },
-        {
-          "text": "Stop here. This is as far as the walkable path goes.",
+          "text": "Head back toward Mahogany Town.",
           "ref": null
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "PRYCE1",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf",
+        "Whirlpool"
+      ]
     },
     {
       "id": "ice-path",
@@ -14464,6 +14472,10 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf, Whirlpool.",
+          "ref": null
+        },
+        {
           "text": "Enter from Route 44.",
           "ref": null
         },
@@ -14476,11 +14488,7 @@
           "ref": null
         },
         {
-          "text": "Go south one step.",
-          "ref": null
-        },
-        {
-          "text": "Go east one step.",
+          "text": "Head south-east.",
           "ref": null
         },
         {
@@ -14500,11 +14508,7 @@
           "ref": null
         },
         {
-          "text": "Go north one step.",
-          "ref": null
-        },
-        {
-          "text": "Pp Up (item ball) is here.",
+          "text": "Pp Up (item ball) is here. One step aside.",
           "ref": {
             "type": "item",
             "item": "PP_UP",
@@ -14512,292 +14516,69 @@
           }
         },
         {
-          "text": "Go north 3 steps.",
+          "text": "Go east 2 steps.",
           "ref": null
         },
         {
-          "text": "HM Waterfall (item ball) is here. Detour about 8 steps.",
+          "text": "Head north-east.",
+          "ref": null
+        },
+        {
+          "text": "Go east one step.",
+          "ref": null
+        },
+        {
+          "text": "Go south about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "Optional detour: HM Waterfall (item ball) is here. Detour of 17 steps.",
           "ref": {
             "type": "item",
             "item": "HM_WATERFALL",
             "map": "ICE_PATH_1F"
-          }
+          },
+          "optional": true
         },
         {
-          "text": "Go east one step.",
-          "ref": null
-        },
-        {
-          "text": "Go north one step.",
-          "ref": null
-        },
-        {
-          "text": "Go east 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Protein (item ball) is here. Detour about 4 steps.",
+          "text": "Optional detour: Protein (item ball) is here. Detour of 14 steps.",
           "ref": {
             "type": "item",
             "item": "PROTEIN",
             "map": "ICE_PATH_1F"
-          }
+          },
+          "optional": true
         },
         {
-          "text": "Go east 2 steps.",
+          "text": "Leave toward Blackthorn City.",
           "ref": null
         },
         {
-          "text": "Ladder to Ice Path B1F.",
-          "ref": null
+          "text": "Optional detour: Ice Path B1F. It is off the story path, 19 steps from the route.",
+          "ref": null,
+          "optional": true
         },
         {
-          "text": "Go south about 5 steps.",
-          "ref": null
+          "text": "Optional detour: Ice Path B2F Mahogany side. Come back later with Waterfall.",
+          "ref": null,
+          "optional": true
         },
         {
-          "text": "Iron (item ball) is here. Detour about 5 steps.",
-          "ref": {
-            "type": "item",
-            "item": "IRON",
-            "map": "ICE_PATH_B1F"
-          }
-        },
-        {
-          "text": "Go east about 7 steps.",
-          "ref": null
-        },
-        {
-          "text": "Max Potion (hidden) is here. Detour about 1 steps.",
-          "ref": {
-            "type": "item",
-            "item": "MAX_POTION",
-            "map": "ICE_PATH_B1F"
-          }
-        },
-        {
-          "text": "Go north one step.",
-          "ref": null
-        },
-        {
-          "text": "Go east one step.",
-          "ref": null
-        },
-        {
-          "text": "Go north 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go west about 5 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go south one step.",
-          "ref": null
-        },
-        {
-          "text": "Go west one step.",
-          "ref": null
-        },
-        {
-          "text": "Ladder to Ice Path B2F Blackthorn side.",
-          "ref": null
-        },
-        {
-          "text": "TM Rest (item ball) is here. Detour about 6 steps.",
-          "ref": {
-            "type": "item",
-            "item": "TM_REST",
-            "map": "ICE_PATH_B2F_BLACKTHORN_SIDE"
-          }
-        },
-        {
-          "text": "Go north 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Ice Heal (hidden) is here. Detour about 4 steps.",
-          "ref": {
-            "type": "item",
-            "item": "ICE_HEAL",
-            "map": "ICE_PATH_B2F_BLACKTHORN_SIDE"
-          }
-        },
-        {
-          "text": "Go north about 4 steps.",
-          "ref": null
-        },
-        {
-          "text": "Ladder to Ice Path B3F.",
-          "ref": null
-        },
-        {
-          "text": "Go north 3 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go west 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go north one step.",
-          "ref": null
-        },
-        {
-          "text": "Go west about 6 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go south 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go west one step.",
-          "ref": null
-        },
-        {
-          "text": "Go south 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go west one step.",
-          "ref": null
-        },
-        {
-          "text": "Nevermeltice (item ball) is here. Detour about 2 steps.",
-          "ref": {
-            "type": "item",
-            "item": "NEVERMELTICE",
-            "map": "ICE_PATH_B3F"
-          }
-        },
-        {
-          "text": "Go west 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Ladder to Ice Path B2F Mahogany side.",
-          "ref": null
-        },
-        {
-          "text": "Full Heal (item ball) is here. Detour about 3 steps.",
-          "ref": {
-            "type": "item",
-            "item": "FULL_HEAL",
-            "map": "ICE_PATH_B2F_MAHOGANY_SIDE"
-          }
-        },
-        {
-          "text": "Carbos (hidden) is here. Detour about 15 steps.",
-          "ref": {
-            "type": "item",
-            "item": "CARBOS",
-            "map": "ICE_PATH_B2F_MAHOGANY_SIDE"
-          }
-        },
-        {
-          "text": "Max Potion (item ball) is here. Detour about 18 steps.",
-          "ref": {
-            "type": "item",
-            "item": "MAX_POTION",
-            "map": "ICE_PATH_B2F_MAHOGANY_SIDE"
-          }
-        },
-        {
-          "text": "Go east one step.",
-          "ref": null
-        },
-        {
-          "text": "Go north one step.",
-          "ref": null
-        },
-        {
-          "text": "Go west one step.",
-          "ref": null
-        },
-        {
-          "text": "Go north 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go west one step.",
-          "ref": null
-        },
-        {
-          "text": "Ladder to Ice Path B1F.",
-          "ref": null
-        },
-        {
-          "text": "Go north 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go west 3 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go south one step.",
-          "ref": null
-        },
-        {
-          "text": "Go west 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go south 3 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go west one step.",
-          "ref": null
-        },
-        {
-          "text": "Go south 3 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go east one step.",
-          "ref": null
-        },
-        {
-          "text": "Go south about 5 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go east 3 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go north 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go east 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go north 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go west one step.",
-          "ref": null
-        },
-        {
-          "text": "Go north 3 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go east one step.",
-          "ref": null
-        },
-        {
-          "text": "Stop here. This is as far as the walkable path goes.",
-          "ref": null
+          "text": "Optional detour: Ice Path B2F Blackthorn side. Come back later with Waterfall.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "BLACKTHORN_CITY",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf",
+        "Whirlpool"
+      ]
     },
     {
       "id": "blackthorn",
@@ -15013,11 +14794,15 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf, Waterfall, Whirlpool.",
+          "ref": null
+        },
+        {
           "text": "Enter from Route 45.",
           "ref": null
         },
         {
-          "text": "Go west one step.",
+          "text": "Go north one step.",
           "ref": null
         },
         {
@@ -15025,15 +14810,67 @@
           "ref": null
         },
         {
-          "text": "Go west one step.",
+          "text": "Door into Blackthorn Mart.",
           "ref": null
         },
         {
-          "text": "Door into Dragons Den 1F.",
+          "text": "Go east 2 steps.",
           "ref": null
         },
         {
-          "text": "Go west 3 steps.",
+          "text": "Go north about 6 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go east about 8 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go north 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head north-east.",
+          "ref": null
+        },
+        {
+          "text": "Go north 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go east about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head south-east.",
+          "ref": null
+        },
+        {
+          "text": "Go east one step.",
+          "ref": null
+        },
+        {
+          "text": "Go north about 12 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go west about 7 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go south about 6 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go west about 5 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go north about 14 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go west about 7 steps.",
           "ref": null
         },
         {
@@ -15041,11 +14878,23 @@
           "ref": null
         },
         {
-          "text": "Go west 2 steps.",
+          "text": "Door to Dragons Den 1F.",
           "ref": null
         },
         {
-          "text": "Door into Blackthorn Mart.",
+          "text": "Exit to Blackthorn City.",
+          "ref": null
+        },
+        {
+          "text": "Head north-west.",
+          "ref": null
+        },
+        {
+          "text": "Go west 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go south about 4 steps.",
           "ref": null
         },
         {
@@ -15053,16 +14902,39 @@
           "ref": null
         },
         {
-          "text": "Door into Move Deleter's house.",
+          "text": "Go south 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go west one step.",
           "ref": null
         },
         {
           "text": "Leave toward Route 44.",
           "ref": null
+        },
+        {
+          "text": "Optional detour: Move Deleter's house. It is off the story path, 13 steps from the route.",
+          "ref": null,
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Dragons Den B1F. It is off the story path, 12 steps from the route.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "ROUTE_44",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf",
+        "Waterfall",
+        "Whirlpool"
+      ]
     },
     {
       "id": "rising",
@@ -15243,11 +15115,11 @@
           "ref": null
         },
         {
-          "text": "Go north one step.",
+          "text": "Head north-west.",
           "ref": null
         },
         {
-          "text": "Go west 2 steps.",
+          "text": "Go west one step.",
           "ref": null
         },
         {
@@ -15259,7 +15131,7 @@
           "ref": null
         },
         {
-          "text": "Cooltrainer Paul is beside the path. Dratini Lv34, Dratini Lv34, Dratini Lv34.",
+          "text": "Cooltrainer Paul is here. Dratini Lv34, Dratini Lv34, Dratini Lv34.",
           "ref": {
             "type": "trainer",
             "class": "COOLTRAINERM",
@@ -15271,15 +15143,7 @@
           "ref": null
         },
         {
-          "text": "Cooltrainer Mike is off the path, about 6 steps aside. Dragonair Lv37.",
-          "ref": {
-            "type": "trainer",
-            "class": "COOLTRAINERM",
-            "id": "MIKE"
-          }
-        },
-        {
-          "text": "Leader Clair is off the path, about 8 steps aside. Dragonair Lv37, Dragonair Lv37, Dragonair Lv37, Kingdra Lv40.",
+          "text": "Leader Clair is here. Dragonair Lv37, Dragonair Lv37, Dragonair Lv37, Kingdra Lv40.",
           "ref": {
             "type": "trainer",
             "class": "CLAIR",
@@ -15287,11 +15151,11 @@
           }
         },
         {
-          "text": "Cooltrainer Lola is off the path, about 13 steps aside. Dratini Lv34, Dragonair Lv36.",
+          "text": "Cooltrainer Mike is off the path, 6 steps aside. Dragonair Lv37.",
           "ref": {
             "type": "trainer",
-            "class": "COOLTRAINERF",
-            "id": "LOLA"
+            "class": "COOLTRAINERM",
+            "id": "MIKE"
           }
         },
         {
@@ -15299,7 +15163,19 @@
           "ref": null
         },
         {
-          "text": "Cooltrainer Fran is off the path, about 7 steps aside. Seadra Lv37.",
+          "text": "Go south 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go east 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go south 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Cooltrainer Fran is here. Seadra Lv37.",
           "ref": {
             "type": "trainer",
             "class": "COOLTRAINERF",
@@ -15307,23 +15183,23 @@
           }
         },
         {
-          "text": "Go north about 4 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go east one step.",
-          "ref": null
-        },
-        {
-          "text": "Go north 2 steps.",
-          "ref": null
-        },
-        {
           "text": "Go east 3 steps.",
           "ref": null
         },
         {
-          "text": "Cooltrainer Cody is on the path, so the battle starts. Horsea Lv34, Seadra Lv36.",
+          "text": "Go north about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head north-west.",
+          "ref": null
+        },
+        {
+          "text": "Go north about 5 steps.",
+          "ref": null
+        },
+        {
+          "text": "Cooltrainer Cody is here. Horsea Lv34, Seadra Lv36.",
           "ref": {
             "type": "trainer",
             "class": "COOLTRAINERM",
@@ -15331,20 +15207,42 @@
           }
         },
         {
-          "text": "Go south about 4 steps.",
+          "text": "Go west about 5 steps.",
           "ref": null
         },
         {
-          "text": "Go east about 4 steps.",
-          "ref": null
+          "text": "Optional detour: Cooltrainer Lola is off the path, 13 steps aside. Dratini Lv34, Dragonair Lv36.",
+          "ref": {
+            "type": "trainer",
+            "class": "COOLTRAINERF",
+            "id": "LOLA"
+          },
+          "optional": true
         },
         {
-          "text": "Stop here. This is as far as the walkable path goes.",
+          "text": "Leader Clair is here. This finishes the step. Dragonair Lv37, Dragonair Lv37, Dragonair Lv37, Kingdra Lv40.",
+          "ref": {
+            "type": "trainer",
+            "class": "CLAIR",
+            "id": "CLAIR1"
+          }
+        },
+        {
+          "text": "A gym or cave puzzle blocks the last tiles. The push order is not in the map data.",
           "ref": null
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "CLAIR1",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf",
+        "Waterfall",
+        "Whirlpool"
+      ]
     },
     {
       "id": "route-26",
@@ -16064,63 +15962,63 @@
       ],
       "walk": [
         {
-          "text": "Enter from Victory Road gate.",
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf, Waterfall, Whirlpool.",
           "ref": null
         },
         {
-          "text": "Go south 3 steps.",
+          "text": "Enter from New Bark Town.",
           "ref": null
         },
         {
-          "text": "Cooltrainer Beth is on the path, so the battle starts. Rapidash Lv36. He gives his phone number.",
-          "ref": {
-            "type": "trainer",
-            "class": "COOLTRAINERF",
-            "id": "BETH1"
-          }
-        },
-        {
-          "text": "Go south one step.",
+          "text": "Go east about 12 steps.",
           "ref": null
         },
         {
-          "text": "Go east about 5 steps.",
+          "text": "Head south-east.",
           "ref": null
         },
         {
-          "text": "Go south about 6 steps.",
+          "text": "Go east 3 steps.",
           "ref": null
         },
         {
-          "text": "Max Elixer (item ball) is here. Detour about 3 steps.",
-          "ref": {
-            "type": "item",
-            "item": "MAX_ELIXER",
-            "map": "ROUTE_26"
-          }
+          "text": "Go north about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go east about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go north one step.",
+          "ref": null
+        },
+        {
+          "text": "Door to Tohjo Falls.",
+          "ref": null
+        },
+        {
+          "text": "Exit to Route 27.",
+          "ref": null
+        },
+        {
+          "text": "Head north-east.",
+          "ref": null
+        },
+        {
+          "text": "Go east about 6 steps.",
+          "ref": null
+        },
+        {
+          "text": "Door into the sandstorm house on Route 27. Sandstorm House Woman: Gives TM Sandstorm.",
+          "ref": null
+        },
+        {
+          "text": "Go east 3 steps.",
+          "ref": null
         },
         {
           "text": "Go south 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go east 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go south about 7 steps.",
-          "ref": null
-        },
-        {
-          "text": "Cooltrainer Jake is beside the path. Parasect Lv33, Golduck Lv35.",
-          "ref": {
-            "type": "trainer",
-            "class": "COOLTRAINERM",
-            "id": "JAKE"
-          }
-        },
-        {
-          "text": "Go south one step.",
           "ref": null
         },
         {
@@ -16128,108 +16026,134 @@
           "ref": null
         },
         {
-          "text": "Go south one step.",
-          "ref": null
-        },
-        {
-          "text": "Go east 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go north about 25 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go west about 12 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go south one step.",
-          "ref": null
-        },
-        {
-          "text": "Go west one step.",
-          "ref": null
-        },
-        {
-          "text": "Go south about 4 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go west 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go south about 32 steps.",
-          "ref": null
-        },
-        {
-          "text": "Cooltrainer Gaven is off the path, about 7 steps aside. Victreebel Lv32, Kingler Lv32, Flareon Lv32. He gives his phone number.",
-          "ref": {
-            "type": "trainer",
-            "class": "COOLTRAINERM",
-            "id": "GAVEN3"
-          }
-        },
-        {
-          "text": "Go south about 16 steps.",
-          "ref": null
-        },
-        {
-          "text": "Ice Berry (tree) is here. Detour about 12 steps.",
-          "ref": {
-            "type": "item",
-            "item": "ICE_BERRY",
-            "map": "ROUTE_26"
-          }
-        },
-        {
-          "text": "Go south 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Cooltrainer Joyce is off the path, about 8 steps aside. Pikachu Lv36, Blastoise Lv32.",
+          "text": "Cooltrainer Megan is here. Bulbasaur Lv32, Ivysaur Lv32, Venusaur Lv32.",
           "ref": {
             "type": "trainer",
             "class": "COOLTRAINERF",
-            "id": "JOYCE"
+            "id": "MEGAN"
           }
         },
         {
-          "text": "Go south about 4 steps.",
+          "text": "Go east 3 steps.",
           "ref": null
         },
         {
-          "text": "Go west 2 steps.",
+          "text": "Head north-east.",
           "ref": null
         },
         {
-          "text": "Go south about 12 steps.",
+          "text": "Go east about 7 steps.",
           "ref": null
         },
         {
-          "text": "Psychic Richard is off the path, about 20 steps aside. Espeon Lv36.",
+          "text": "Cooltrainer Blake is here. Magneton Lv33, Quagsire Lv31, Exeggcute Lv31.",
+          "ref": {
+            "type": "trainer",
+            "class": "COOLTRAINERM",
+            "id": "BLAKE"
+          }
+        },
+        {
+          "text": "Head south-east.",
+          "ref": null
+        },
+        {
+          "text": "Go east about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "Rare Candy (item ball) is here. Detour of 6 steps.",
+          "ref": {
+            "type": "item",
+            "item": "RARE_CANDY",
+            "map": "ROUTE_27"
+          }
+        },
+        {
+          "text": "Go east about 5 steps.",
+          "ref": null
+        },
+        {
+          "text": "Bird Keeper Jose is off the path, 7 steps aside. Farfetch’d Lv34. He gives his phone number.",
+          "ref": {
+            "type": "trainer",
+            "class": "BIRD_KEEPER",
+            "id": "JOSE2"
+          }
+        },
+        {
+          "text": "Go east one step.",
+          "ref": null
+        },
+        {
+          "text": "Cooltrainer Brian is here. Sandslash Lv35.",
+          "ref": {
+            "type": "trainer",
+            "class": "COOLTRAINERM",
+            "id": "BRIAN"
+          }
+        },
+        {
+          "text": "Go east one step.",
+          "ref": null
+        },
+        {
+          "text": "TM Solarbeam (item ball) is here. Detour of 6 steps.",
+          "ref": {
+            "type": "item",
+            "item": "TM_SOLARBEAM",
+            "map": "ROUTE_27"
+          }
+        },
+        {
+          "text": "Go east about 5 steps.",
+          "ref": null
+        },
+        {
+          "text": "Psychic Gilbert is beside the path. Starmie Lv30, Exeggcute Lv30, Girafarig Lv34.",
           "ref": {
             "type": "trainer",
             "class": "PSYCHIC_T",
-            "id": "RICHARD"
+            "id": "GILBERT"
           }
         },
         {
-          "text": "Fisher Scott is off the path, about 30 steps aside. Qwilfish Lv30, Qwilfish Lv30, Seaking Lv34.",
+          "text": "Go east about 5 steps.",
+          "ref": null
+        },
+        {
+          "text": "Cooltrainer Reena is off the path, 6 steps aside. Starmie Lv31, Nidoqueen Lv33, Starmie Lv31. He gives his phone number.",
           "ref": {
             "type": "trainer",
-            "class": "FISHER",
-            "id": "SCOTT"
+            "class": "COOLTRAINERF",
+            "id": "REENA1"
           }
         },
         {
-          "text": "Stop here. This is as far as the walkable path goes.",
+          "text": "Optional detour: Moon Stone (item ball) is here. Detour of 20 steps.",
+          "ref": {
+            "type": "item",
+            "item": "MOON_STONE",
+            "map": "TOHJO_FALLS"
+          },
+          "optional": true
+        },
+        {
+          "text": "Leave toward Route 26.",
           "ref": null
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "ROUTE_26",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf",
+        "Waterfall",
+        "Whirlpool"
+      ]
     },
     {
       "id": "victory-road",
@@ -16540,6 +16464,10 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf, Waterfall, Whirlpool.",
+          "ref": null
+        },
+        {
           "text": "Enter from Route 26.",
           "ref": null
         },
@@ -16548,11 +16476,11 @@
           "ref": null
         },
         {
-          "text": "Go east one step.",
+          "text": "Head north-east.",
           "ref": null
         },
         {
-          "text": "Go north about 14 steps.",
+          "text": "Go north about 13 steps.",
           "ref": null
         },
         {
@@ -16560,58 +16488,10 @@
           "ref": null
         },
         {
-          "text": "Full Heal (hidden) is here. Detour about 8 steps.",
+          "text": "Full Heal (hidden) is here. Detour of 8 steps.",
           "ref": {
             "type": "item",
             "item": "FULL_HEAL",
-            "map": "VICTORY_ROAD"
-          }
-        },
-        {
-          "text": "Max Revive (item ball) is here. Detour about 22 steps.",
-          "ref": {
-            "type": "item",
-            "item": "MAX_REVIVE",
-            "map": "VICTORY_ROAD"
-          }
-        },
-        {
-          "text": "Full Heal (item ball) is here. Detour about 25 steps.",
-          "ref": {
-            "type": "item",
-            "item": "FULL_HEAL",
-            "map": "VICTORY_ROAD"
-          }
-        },
-        {
-          "text": "HP Up (item ball) is here. Detour about 31 steps.",
-          "ref": {
-            "type": "item",
-            "item": "HP_UP",
-            "map": "VICTORY_ROAD"
-          }
-        },
-        {
-          "text": "Max Potion (hidden) is here. Detour about 44 steps.",
-          "ref": {
-            "type": "item",
-            "item": "MAX_POTION",
-            "map": "VICTORY_ROAD"
-          }
-        },
-        {
-          "text": "TM Earthquake (item ball) is here. Detour about 45 steps.",
-          "ref": {
-            "type": "item",
-            "item": "TM_EARTHQUAKE",
-            "map": "VICTORY_ROAD"
-          }
-        },
-        {
-          "text": "Full Restore (item ball) is here. Detour about 47 steps.",
-          "ref": {
-            "type": "item",
-            "item": "FULL_RESTORE",
             "map": "VICTORY_ROAD"
           }
         },
@@ -16636,12 +16516,75 @@
           "ref": null
         },
         {
+          "text": "Optional detour: Max Potion (hidden) is here. Detour of 44 steps.",
+          "ref": {
+            "type": "item",
+            "item": "MAX_POTION",
+            "map": "VICTORY_ROAD"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: TM Earthquake (item ball) is here. Detour of 45 steps.",
+          "ref": {
+            "type": "item",
+            "item": "TM_EARTHQUAKE",
+            "map": "VICTORY_ROAD"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Max Revive (item ball) is here. Detour of 22 steps.",
+          "ref": {
+            "type": "item",
+            "item": "MAX_REVIVE",
+            "map": "VICTORY_ROAD"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Full Restore (item ball) is here. Detour of 47 steps.",
+          "ref": {
+            "type": "item",
+            "item": "FULL_RESTORE",
+            "map": "VICTORY_ROAD"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Full Heal (item ball) is here. Detour of 25 steps.",
+          "ref": {
+            "type": "item",
+            "item": "FULL_HEAL",
+            "map": "VICTORY_ROAD"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: HP Up (item ball) is here. Detour of 31 steps.",
+          "ref": {
+            "type": "item",
+            "item": "HP_UP",
+            "map": "VICTORY_ROAD"
+          },
+          "optional": true
+        },
+        {
           "text": "Leave toward Route 23.",
           "ref": null
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "ROUTE_23",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf",
+        "Waterfall",
+        "Whirlpool"
+      ]
     },
     {
       "id": "indigo",
@@ -17072,7 +17015,7 @@
           "ref": null
         },
         {
-          "text": "Elite Four Will is beside the path. Xatu Lv40, Jynx Lv41, Exeggutor Lv41, Slowbro Lv41, Xatu Lv42.",
+          "text": "Elite Four Will is here. Xatu Lv40, Jynx Lv41, Exeggutor Lv41, Slowbro Lv41, Xatu Lv42.",
           "ref": {
             "type": "trainer",
             "class": "WILL",
@@ -17096,12 +17039,34 @@
           "ref": null
         },
         {
-          "text": "Stop here. This is as far as the walkable path goes.",
+          "text": "Champion Lance is here. This finishes the step. Gyarados Lv44, Dragonite Lv47, Dragonite Lv47, Aerodactyl Lv46, Charizard Lv46, Dragonite Lv50.",
+          "ref": {
+            "type": "trainer",
+            "class": "CHAMPION",
+            "id": "LANCE"
+          }
+        },
+        {
+          "text": "A gym or cave puzzle blocks the last tiles. The push order is not in the map data.",
           "ref": null
+        },
+        {
+          "text": "Optional detour: Brunos room. It is off the story path.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "LANCE",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf",
+        "Waterfall",
+        "Whirlpool"
+      ]
     },
     {
       "id": "kanto-arrival",
@@ -17228,11 +17193,11 @@
       ],
       "walk": [
         {
-          "text": "Enter from Route 6.",
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf, Waterfall, Whirlpool.",
           "ref": null
         },
         {
-          "text": "Door into Vermilion Mart.",
+          "text": "Enter from Route 6.",
           "ref": null
         },
         {
@@ -17240,11 +17205,19 @@
           "ref": null
         },
         {
+          "text": "Go south about 4 steps.",
+          "ref": null
+        },
+        {
           "text": "Door into Pokémon Fan Club. Pokemon Fan Club Chairman: Gives Rare Candy. Pokemon Fan Club Clefairy Guy: Later: Lost Item, after met copycat found out about lost item.",
           "ref": null
         },
         {
-          "text": "Full Heal (hidden) is here. Detour about 27 steps.",
+          "text": "Go south one step.",
+          "ref": null
+        },
+        {
+          "text": "Full Heal (hidden) is here. Detour of 10 steps.",
           "ref": {
             "type": "item",
             "item": "FULL_HEAL",
@@ -17252,7 +17225,15 @@
           }
         },
         {
-          "text": "Go east about 8 steps.",
+          "text": "Go east about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "Door into Vermilion Mart.",
+          "ref": null
+        },
+        {
+          "text": "Go east about 9 steps.",
           "ref": null
         },
         {
@@ -17261,7 +17242,16 @@
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "ROUTE_11",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf",
+        "Waterfall",
+        "Whirlpool"
+      ]
     },
     {
       "id": "lavender",
@@ -17305,6 +17295,10 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf, Waterfall, Whirlpool.",
+          "ref": null
+        },
+        {
           "text": "Enter from Route 12.",
           "ref": null
         },
@@ -17326,7 +17320,16 @@
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "ROUTE_10_SOUTH",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf",
+        "Waterfall",
+        "Whirlpool"
+      ]
     },
     {
       "id": "celadon",
@@ -17527,6 +17530,10 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf, Waterfall, Whirlpool.",
+          "ref": null
+        },
+        {
           "text": "Enter from Route 16.",
           "ref": null
         },
@@ -17563,20 +17570,35 @@
           "ref": null
         },
         {
-          "text": "Pp Up (hidden) is here. Detour about 18 steps.",
+          "text": "Optional detour: Pp Up (hidden) is here. Detour of 18 steps.",
           "ref": {
             "type": "item",
             "item": "PP_UP",
             "map": "CELADON_CITY"
-          }
+          },
+          "optional": true
         },
         {
           "text": "Leave toward Route 7.",
           "ref": null
+        },
+        {
+          "text": "Optional detour: Celadon Dept. Store 2F. It is off the story path.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "ROUTE_7",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf",
+        "Waterfall",
+        "Whirlpool"
+      ]
     },
     {
       "id": "saffron",
@@ -17649,15 +17671,15 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf, Waterfall, Whirlpool.",
+          "ref": null
+        },
+        {
           "text": "Enter from Route 6.",
           "ref": null
         },
         {
           "text": "Door into Mr. Psychics house. Mr Psychic: Gives TM Psychic M.",
-          "ref": null
-        },
-        {
-          "text": "Door into Saffron Pokémon Center 1F.",
           "ref": null
         },
         {
@@ -17687,10 +17709,24 @@
         {
           "text": "Leave toward Route 5.",
           "ref": null
+        },
+        {
+          "text": "Optional detour: Saffron Pokémon Center 1F. It is off the story path, 18 steps from the route.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "ROUTE_5",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf",
+        "Waterfall",
+        "Whirlpool"
+      ]
     },
     {
       "id": "boulder",
@@ -18058,15 +18094,15 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf, Waterfall, Whirlpool.",
+          "ref": null
+        },
+        {
           "text": "Enter from Route 2.",
           "ref": null
         },
         {
-          "text": "Door into Pewter Gym.",
-          "ref": null
-        },
-        {
-          "text": "Go east 3 steps.",
+          "text": "Go north about 9 steps.",
           "ref": null
         },
         {
@@ -18074,23 +18110,85 @@
           "ref": null
         },
         {
-          "text": "Go east about 7 steps.",
+          "text": "Go north about 4 steps.",
           "ref": null
         },
         {
-          "text": "Mint Berry (tree) is here. Detour about 27 steps.",
+          "text": "Go west about 9 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go south 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head south-west.",
+          "ref": null
+        },
+        {
+          "text": "Go south one step.",
+          "ref": null
+        },
+        {
+          "text": "Go east about 6 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go north one step.",
+          "ref": null
+        },
+        {
+          "text": "Door to Pewter Gym.",
+          "ref": null
+        },
+        {
+          "text": "Go north about 8 steps.",
+          "ref": null
+        },
+        {
+          "text": "Camper Jerry is here. Sandslash Lv37.",
           "ref": {
-            "type": "item",
-            "item": "MINT_BERRY",
-            "map": "PEWTER_CITY"
+            "type": "trainer",
+            "class": "CAMPER",
+            "id": "JERRY"
           }
         },
         {
-          "text": "Ice Berry (tree) is here. Detour about 29 steps.",
+          "text": "Go north about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "Leader Brock is here. Graveler Lv41, Rhyhorn Lv41, Omastar Lv42, Onix Lv44, Kabutops Lv42.",
+          "ref": {
+            "type": "trainer",
+            "class": "BROCK",
+            "id": "BROCK1"
+          }
+        },
+        {
+          "text": "Optional detour: Ice Berry (tree) is here. Detour of 22 steps.",
           "ref": {
             "type": "item",
             "item": "ICE_BERRY",
             "map": "PEWTER_CITY"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Mint Berry (tree) is here. Detour of 20 steps.",
+          "ref": {
+            "type": "item",
+            "item": "MINT_BERRY",
+            "map": "PEWTER_CITY"
+          },
+          "optional": true
+        },
+        {
+          "text": "Leader Brock is here. This finishes the step. Graveler Lv41, Rhyhorn Lv41, Omastar Lv42, Onix Lv44, Kabutops Lv42.",
+          "ref": {
+            "type": "trainer",
+            "class": "BROCK",
+            "id": "BROCK1"
           }
         },
         {
@@ -18099,7 +18197,16 @@
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "BROCK1",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf",
+        "Waterfall",
+        "Whirlpool"
+      ]
     },
     {
       "id": "cascade",
@@ -18288,7 +18395,15 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf, Waterfall, Whirlpool.",
+          "ref": null
+        },
+        {
           "text": "Enter from Route 5.",
+          "ref": null
+        },
+        {
+          "text": "Go north 2 steps.",
           "ref": null
         },
         {
@@ -18304,47 +18419,35 @@
           "ref": null
         },
         {
-          "text": "Go east about 9 steps.",
+          "text": "Go east about 5 steps.",
           "ref": null
         },
         {
-          "text": "Go north about 7 steps.",
+          "text": "Go north one step.",
           "ref": null
         },
         {
-          "text": "Door into Cerulean Gym. Machine Part (hidden)",
+          "text": "Door to Cerulean Gym.",
           "ref": null
         },
         {
-          "text": "Go north about 7 steps.",
+          "text": "Go north about 6 steps.",
           "ref": null
         },
         {
-          "text": "Go west one step.",
-          "ref": null
-        },
-        {
-          "text": "Go north about 4 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go west 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go north 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go west about 4 steps.",
-          "ref": null
-        },
-        {
-          "text": "Berserk Gene (hidden) is here. Detour about 27 steps.",
+          "text": "Swimmer♀ Briana is off the path, 3 steps aside. Seaking Lv35, Seaking Lv35.",
           "ref": {
-            "type": "item",
-            "item": "BERSERK_GENE",
-            "map": "CERULEAN_CITY"
+            "type": "trainer",
+            "class": "SWIMMERF",
+            "id": "BRIANA"
+          }
+        },
+        {
+          "text": "Swimmer♂ Parker is off the path, 4 steps aside. Horsea Lv32, Horsea Lv32, Seadra Lv35.",
+          "ref": {
+            "type": "trainer",
+            "class": "SWIMMERM",
+            "id": "PARKER"
           }
         },
         {
@@ -18352,12 +18455,70 @@
           "ref": null
         },
         {
+          "text": "Machine Part (hidden) is here. One step aside.",
+          "ref": {
+            "type": "item",
+            "item": "MACHINE_PART",
+            "map": "CERULEAN_GYM"
+          }
+        },
+        {
+          "text": "Go north 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Swimmer♀ Diana is here. Golduck Lv37.",
+          "ref": {
+            "type": "trainer",
+            "class": "SWIMMERF",
+            "id": "DIANA"
+          }
+        },
+        {
+          "text": "Go north 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Leader Misty is here. Golduck Lv42, Quagsire Lv42, Lapras Lv44, Starmie Lv47.",
+          "ref": {
+            "type": "trainer",
+            "class": "MISTY",
+            "id": "MISTY1"
+          }
+        },
+        {
+          "text": "Optional detour: Berserk Gene (hidden) is here. Detour of 29 steps.",
+          "ref": {
+            "type": "item",
+            "item": "BERSERK_GENE",
+            "map": "CERULEAN_CITY"
+          },
+          "optional": true
+        },
+        {
+          "text": "Leader Misty is here. This finishes the step. Golduck Lv42, Quagsire Lv42, Lapras Lv44, Starmie Lv47.",
+          "ref": {
+            "type": "trainer",
+            "class": "MISTY",
+            "id": "MISTY1"
+          }
+        },
+        {
           "text": "Leave toward Route 24.",
           "ref": null
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "MISTY1",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf",
+        "Waterfall",
+        "Whirlpool"
+      ]
     },
     {
       "id": "thunder",
@@ -18501,6 +18662,10 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf, Waterfall, Whirlpool.",
+          "ref": null
+        },
+        {
           "text": "Enter from Vermilion City.",
           "ref": null
         },
@@ -18509,7 +18674,7 @@
           "ref": null
         },
         {
-          "text": "Guitarist Vincent is on the path, so the battle starts. Magnemite Lv27, Voltorb Lv33, Magnemite Lv32, Magnemite Lv32.",
+          "text": "Guitarist Vincent is here. Magnemite Lv27, Voltorb Lv33, Magnemite Lv32, Magnemite Lv32.",
           "ref": {
             "type": "trainer",
             "class": "GUITARIST",
@@ -18517,7 +18682,7 @@
           }
         },
         {
-          "text": "Juggler Horton is on the path, so the battle starts. Electrode Lv33, Electrode Lv33, Electrode Lv33, Electrode Lv33.",
+          "text": "Juggler Horton is here. Electrode Lv33, Electrode Lv33, Electrode Lv33, Electrode Lv33.",
           "ref": {
             "type": "trainer",
             "class": "JUGGLER",
@@ -18529,7 +18694,7 @@
           "ref": null
         },
         {
-          "text": "Gentleman Gregory is on the path, so the battle starts. Pikachu Lv37, Flaaffy Lv33.",
+          "text": "Gentleman Gregory is here. Pikachu Lv37, Flaaffy Lv33.",
           "ref": {
             "type": "trainer",
             "class": "GENTLEMAN",
@@ -18541,7 +18706,7 @@
           "ref": null
         },
         {
-          "text": "Leader Lt.surge is beside the path. Raichu Lv44, Electrode Lv40, Magneton Lv40, Electrode Lv40, Electabuzz Lv46.",
+          "text": "Leader Lt.surge is here. Raichu Lv44, Electrode Lv40, Magneton Lv40, Electrode Lv40, Electabuzz Lv46.",
           "ref": {
             "type": "trainer",
             "class": "LT_SURGE",
@@ -18549,20 +18714,29 @@
           }
         },
         {
-          "text": "Go north one step.",
-          "ref": null
+          "text": "Leader Lt.surge is here. This finishes the step. Raichu Lv44, Electrode Lv40, Magneton Lv40, Electrode Lv40, Electabuzz Lv46.",
+          "ref": {
+            "type": "trainer",
+            "class": "LT_SURGE",
+            "id": "LT_SURGE1"
+          }
         },
         {
-          "text": "Go east 3 steps.",
-          "ref": null
-        },
-        {
-          "text": "Stop here. This is as far as the walkable path goes.",
+          "text": "Head back toward Vermilion City.",
           "ref": null
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "LT_SURGE1",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf",
+        "Waterfall",
+        "Whirlpool"
+      ]
     },
     {
       "id": "rainbow",
@@ -18738,6 +18912,10 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf, Waterfall, Whirlpool.",
+          "ref": null
+        },
+        {
           "text": "Enter from Celadon City.",
           "ref": null
         },
@@ -18746,7 +18924,7 @@
           "ref": null
         },
         {
-          "text": "Twins Jo & Zoe is on the path, so the battle starts. Victreebel Lv35, Vileplume Lv35.",
+          "text": "Twins Jo & Zoe is here. Victreebel Lv35, Vileplume Lv35.",
           "ref": {
             "type": "trainer",
             "class": "TWINS",
@@ -18770,7 +18948,7 @@
           "ref": null
         },
         {
-          "text": "Picnicker Tanya is on the path, so the battle starts. Exeggutor Lv37.",
+          "text": "Picnicker Tanya is here. Exeggutor Lv37.",
           "ref": {
             "type": "trainer",
             "class": "PICNICKER",
@@ -18778,7 +18956,7 @@
           }
         },
         {
-          "text": "Lass Michelle is off the path, about 3 steps aside. Skiploom Lv32, Hoppip Lv33, Jumpluff Lv34.",
+          "text": "Lass Michelle is off the path, 3 steps aside. Skiploom Lv32, Hoppip Lv33, Jumpluff Lv34.",
           "ref": {
             "type": "trainer",
             "class": "LASS",
@@ -18790,7 +18968,7 @@
           "ref": null
         },
         {
-          "text": "Beauty Julia is on the path, so the battle starts. Paras Lv32, Exeggcute Lv32, Parasect Lv35.",
+          "text": "Beauty Julia is here. Paras Lv32, Exeggcute Lv32, Parasect Lv35.",
           "ref": {
             "type": "trainer",
             "class": "BEAUTY",
@@ -18802,11 +18980,7 @@
           "ref": null
         },
         {
-          "text": "Go east one step.",
-          "ref": null
-        },
-        {
-          "text": "Leader Erika is beside the path. Tangela Lv42, Jumpluff Lv41, Victreebel Lv46, Bellossom Lv46.",
+          "text": "Leader Erika is here. Tangela Lv42, Jumpluff Lv41, Victreebel Lv46, Bellossom Lv46.",
           "ref": {
             "type": "trainer",
             "class": "ERIKA",
@@ -18814,16 +18988,29 @@
           }
         },
         {
-          "text": "Go east 2 steps.",
-          "ref": null
+          "text": "Leader Erika is here. This finishes the step. Tangela Lv42, Jumpluff Lv41, Victreebel Lv46, Bellossom Lv46.",
+          "ref": {
+            "type": "trainer",
+            "class": "ERIKA",
+            "id": "ERIKA1"
+          }
         },
         {
-          "text": "Stop here. This is as far as the walkable path goes.",
+          "text": "Head back toward Celadon City.",
           "ref": null
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "ERIKA1",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf",
+        "Waterfall",
+        "Whirlpool"
+      ]
     },
     {
       "id": "soul",
@@ -19022,36 +19209,127 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf, Waterfall, Whirlpool.",
+          "ref": null
+        },
+        {
           "text": "Enter from Route 19.",
           "ref": null
         },
         {
-          "text": "Go west about 7 steps.",
+          "text": "Go west about 8 steps.",
           "ref": null
         },
         {
-          "text": "Door into Fuchsia Gym.",
+          "text": "Go north one step.",
           "ref": null
         },
         {
-          "text": "Door into Fuchsia Mart.",
+          "text": "Door to Fuchsia Gym.",
           "ref": null
         },
         {
-          "text": "Burnt Berry (tree) is here. Detour about 28 steps.",
+          "text": "Go north 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head north-east.",
+          "ref": null
+        },
+        {
+          "text": "Go north 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Lass Linda is here. Bulbasaur Lv30, Ivysaur Lv32, Venusaur Lv34.",
+          "ref": {
+            "type": "trainer",
+            "class": "LASS",
+            "id": "LINDA"
+          }
+        },
+        {
+          "text": "Go north 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Lass Alice is off the path, 2 steps aside. Gloom Lv30, Arbok Lv34, Gloom Lv30.",
+          "ref": {
+            "type": "trainer",
+            "class": "LASS",
+            "id": "ALICE"
+          }
+        },
+        {
+          "text": "Picnicker Cindy is off the path, 9 steps aside. Nidoqueen Lv36.",
+          "ref": {
+            "type": "trainer",
+            "class": "PICNICKER",
+            "id": "CINDY"
+          }
+        },
+        {
+          "text": "Go west one step.",
+          "ref": null
+        },
+        {
+          "text": "Camper Barry is off the path, 7 steps aside. Nidoking Lv36.",
+          "ref": {
+            "type": "trainer",
+            "class": "CAMPER",
+            "id": "BARRY"
+          }
+        },
+        {
+          "text": "Go west 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Leader Janine is here. Crobat Lv36, Weezing Lv36, Weezing Lv36, Ariados Lv33, Venomoth Lv39.",
+          "ref": {
+            "type": "trainer",
+            "class": "JANINE",
+            "id": "JANINE1"
+          }
+        },
+        {
+          "text": "Optional detour: Burnt Berry (tree) is here. Detour of 26 steps.",
           "ref": {
             "type": "item",
             "item": "BURNT_BERRY",
             "map": "FUCHSIA_CITY"
+          },
+          "optional": true
+        },
+        {
+          "text": "Leader Janine is here. This finishes the step. Crobat Lv36, Weezing Lv36, Weezing Lv36, Ariados Lv33, Venomoth Lv39.",
+          "ref": {
+            "type": "trainer",
+            "class": "JANINE",
+            "id": "JANINE1"
           }
         },
         {
           "text": "Leave toward Route 18.",
           "ref": null
+        },
+        {
+          "text": "Optional detour: Fuchsia Mart. It is off the story path, 17 steps from the route.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "JANINE1",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf",
+        "Waterfall",
+        "Whirlpool"
+      ]
     },
     {
       "id": "marsh",
@@ -19187,6 +19465,10 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf, Waterfall, Whirlpool.",
+          "ref": null
+        },
+        {
           "text": "Enter from Saffron City.",
           "ref": null
         },
@@ -19195,7 +19477,7 @@
           "ref": null
         },
         {
-          "text": "Psychic Franklin is off the path, about 5 steps aside. Kadabra Lv37.",
+          "text": "Psychic Franklin is off the path, 5 steps aside. Kadabra Lv37.",
           "ref": {
             "type": "trainer",
             "class": "PSYCHIC_T",
@@ -19203,11 +19485,7 @@
           }
         },
         {
-          "text": "Go east one step.",
-          "ref": null
-        },
-        {
-          "text": "Go north one step.",
+          "text": "Head north-east.",
           "ref": null
         },
         {
@@ -19223,7 +19501,7 @@
           "ref": null
         },
         {
-          "text": "Medium Rebecca is off the path, about 2 steps aside. Drowzee Lv35, Hypno Lv35.",
+          "text": "Medium Rebecca is off the path, 2 steps aside. Drowzee Lv35, Hypno Lv35.",
           "ref": {
             "type": "trainer",
             "class": "MEDIUM",
@@ -19235,7 +19513,7 @@
           "ref": null
         },
         {
-          "text": "Psychic Jared is off the path, about 7 steps aside. Mr. Mime Lv32, Exeggcute Lv32, Exeggcute Lv35.",
+          "text": "Psychic Jared is off the path, 7 steps aside. Mr. Mime Lv32, Exeggcute Lv32, Exeggcute Lv35.",
           "ref": {
             "type": "trainer",
             "class": "PSYCHIC_T",
@@ -19255,11 +19533,11 @@
           "ref": null
         },
         {
-          "text": "Go north one step.",
+          "text": "Head north-west.",
           "ref": null
         },
         {
-          "text": "Go west 2 steps.",
+          "text": "Go west one step.",
           "ref": null
         },
         {
@@ -19279,15 +19557,11 @@
           "ref": null
         },
         {
-          "text": "Go north 2 steps.",
+          "text": "Head north-west.",
           "ref": null
         },
         {
-          "text": "Go west 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Leader Sabrina is beside the path. Espeon Lv46, Mr. Mime Lv46, Alakazam Lv48.",
+          "text": "Leader Sabrina is here. Espeon Lv46, Mr. Mime Lv46, Alakazam Lv48.",
           "ref": {
             "type": "trainer",
             "class": "SABRINA",
@@ -19295,16 +19569,29 @@
           }
         },
         {
-          "text": "Go west 2 steps.",
-          "ref": null
+          "text": "Leader Sabrina is here. This finishes the step. Espeon Lv46, Mr. Mime Lv46, Alakazam Lv48.",
+          "ref": {
+            "type": "trainer",
+            "class": "SABRINA",
+            "id": "SABRINA1"
+          }
         },
         {
-          "text": "Stop here. This is as far as the walkable path goes.",
+          "text": "Head back toward Saffron City.",
           "ref": null
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "SABRINA1",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf",
+        "Waterfall",
+        "Whirlpool"
+      ]
     },
     {
       "id": "volcano",
@@ -19393,20 +19680,36 @@
       ],
       "walk": [
         {
-          "text": "Enter from Route 21.",
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf, Waterfall, Whirlpool.",
           "ref": null
         },
         {
-          "text": "Rare Candy (hidden) is here. Detour about 4 steps.",
+          "text": "Enter from Route 20.",
+          "ref": null
+        },
+        {
+          "text": "Leader Blaine is here. Magcargo Lv45, Magmar Lv45, Rapidash Lv50.",
           "ref": {
-            "type": "item",
-            "item": "RARE_CANDY",
-            "map": "CINNABAR_ISLAND"
+            "type": "trainer",
+            "class": "BLAINE",
+            "id": "BLAINE1"
           }
         },
         {
-          "text": "Door into Cinnabar Pokémon Center 1F.",
-          "ref": null
+          "text": "Leader Blaine is here.",
+          "ref": {
+            "type": "trainer",
+            "class": "BLAINE",
+            "id": "BLAINE1"
+          }
+        },
+        {
+          "text": "Leader Blaine is here. This finishes the step. Magcargo Lv45, Magmar Lv45, Rapidash Lv50.",
+          "ref": {
+            "type": "trainer",
+            "class": "BLAINE",
+            "id": "BLAINE1"
+          }
         },
         {
           "text": "Leave toward Route 20.",
@@ -19414,7 +19717,16 @@
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "BLAINE1",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf",
+        "Waterfall",
+        "Whirlpool"
+      ]
     },
     {
       "id": "earth",
@@ -19542,11 +19854,15 @@
           "ref": null
         },
         {
-          "text": "Go north about 7 steps.",
+          "text": "Go north about 9 steps.",
           "ref": null
         },
         {
-          "text": "Door into Viridian Mart.",
+          "text": "Go east about 16 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head north-east.",
           "ref": null
         },
         {
@@ -19554,16 +19870,58 @@
           "ref": null
         },
         {
+          "text": "Go east about 7 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go north 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go east about 10 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go south about 4 steps.",
+          "ref": null
+        },
+        {
           "text": "Door into Viridian Gym.",
           "ref": null
         },
         {
-          "text": "Leave toward Route 2.",
+          "text": "Go east one step.",
           "ref": null
+        },
+        {
+          "text": "Leader Blue is here. This finishes the step. Pidgeot Lv56, Alakazam Lv54, Rhydon Lv56, Gyarados Lv58, Exeggutor Lv58, Arcanine Lv58.",
+          "ref": {
+            "type": "trainer",
+            "class": "BLUE",
+            "id": "BLUE1"
+          }
+        },
+        {
+          "text": "A gym or cave puzzle blocks the last tiles. The push order is not in the map data.",
+          "ref": null
+        },
+        {
+          "text": "Optional detour: Viridian Mart. It is off the story path, 15 steps from the route.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "BLUE1",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf",
+        "Waterfall",
+        "Whirlpool"
+      ]
     },
     {
       "id": "mt-silver",
@@ -20269,6 +20627,10 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf, Waterfall, Whirlpool.",
+          "ref": null
+        },
+        {
           "text": "The map palette is dark, so Flash is needed to see.",
           "ref": null
         },
@@ -20277,11 +20639,19 @@
           "ref": null
         },
         {
-          "text": "Go west about 10 steps.",
+          "text": "Go west about 5 steps.",
           "ref": null
         },
         {
-          "text": "Go north 3 steps.",
+          "text": "Go north about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go west about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go north about 4 steps.",
           "ref": null
         },
         {
@@ -20289,15 +20659,63 @@
           "ref": null
         },
         {
-          "text": "Door into Silver Cave room 1. Max Elixer (ball) Protein (ball) Escape Rope (ball) Ultra Ball (ball)",
+          "text": "Go north about 12 steps.",
           "ref": null
         },
         {
-          "text": "Go west about 9 steps.",
+          "text": "Head north-west.",
           "ref": null
         },
         {
-          "text": "Full Restore (hidden) is here. Detour about 6 steps.",
+          "text": "Door to Silver Cave room 1.",
+          "ref": null
+        },
+        {
+          "text": "Escape Rope (item ball) is here. Detour of 7 steps.",
+          "ref": {
+            "type": "item",
+            "item": "ESCAPE_ROPE",
+            "map": "SILVER_CAVE_ROOM_1"
+          }
+        },
+        {
+          "text": "Protein (item ball) is here. Detour of 10 steps.",
+          "ref": {
+            "type": "item",
+            "item": "PROTEIN",
+            "map": "SILVER_CAVE_ROOM_1"
+          }
+        },
+        {
+          "text": "Exit to Silver Cave outside.",
+          "ref": null
+        },
+        {
+          "text": "Head north-west.",
+          "ref": null
+        },
+        {
+          "text": "Go west 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go south about 6 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go west 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go south about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go west 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Full Restore (hidden) is here. Detour of 5 steps.",
           "ref": {
             "type": "item",
             "item": "FULL_RESTORE",
@@ -20305,12 +20723,68 @@
           }
         },
         {
-          "text": "Stop here. This is as far as the walkable path goes.",
-          "ref": null
+          "text": "Optional detour: Dire Hit (hidden) is here. Detour of 17 steps.",
+          "ref": {
+            "type": "item",
+            "item": "DIRE_HIT",
+            "map": "SILVER_CAVE_ROOM_1"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Ultra Ball (hidden) is here. Detour of 29 steps.",
+          "ref": {
+            "type": "item",
+            "item": "ULTRA_BALL",
+            "map": "SILVER_CAVE_ROOM_1"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Max Elixer (item ball) is here. Detour of 29 steps.",
+          "ref": {
+            "type": "item",
+            "item": "MAX_ELIXER",
+            "map": "SILVER_CAVE_ROOM_1"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Ultra Ball (item ball) is here. Detour of 17 steps.",
+          "ref": {
+            "type": "item",
+            "item": "ULTRA_BALL",
+            "map": "SILVER_CAVE_ROOM_1"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Silver Cave room 2. It is off the story path, 38 steps from the route.",
+          "ref": null,
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Silver Cave room 3. It is off the story path.",
+          "ref": null,
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Silver Cave Item rooms. It is off the story path.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
-      "walkTools": []
+      "goalReached": true,
+      "goal": "the next area",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf",
+        "Waterfall",
+        "Whirlpool"
+      ]
     }
   ]
 }

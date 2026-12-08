@@ -7,6 +7,7 @@ come from the tileset collision bytes.
 
 from __future__ import annotations
 
+import json
 import re
 from collections import deque
 from pathlib import Path
@@ -56,6 +57,7 @@ class World:
         self.coll_of = self._collision_files()
         self.blocks: dict[str, list[tuple[str, str, str, str]]] = {}
         self.tileset_of: dict[str, str] = {}
+        self.env_of: dict[str, str] = {}
         self.palette_of: dict[str, str] = {}
         self.blk_of: dict[str, Path] = {}
         self._maps_meta()
@@ -90,10 +92,11 @@ class World:
 
     def _maps_meta(self) -> None:
         for raw in (self.repo / "data" / "maps" / "maps.asm").read_text(encoding="utf-8").splitlines():
-            match = re.match(r"\tmap (\w+), (TILESET_\w+), \w+, \w+, \w+, \w+, (PALETTE_\w+),", raw)
+            match = re.match(r"\tmap (\w+), (TILESET_\w+), (\w+), \w+, \w+, \w+, (PALETTE_\w+),", raw)
             if match:
-                script, tileset, palette = match.groups()
+                script, tileset, env, palette = match.groups()
                 self.tileset_of[script] = tileset
+                self.env_of[script] = env
                 self.palette_of[script] = palette
 
     def _block_files(self) -> None:
@@ -282,6 +285,7 @@ class StepWalker:
         self.links = connections_of(world.repo)
         self.grids = {}
         self.warps = {}
+        self.blocked = set()
         for map_id in self.step["mapIds"]:
             script = script_of[map_id]
             w, h = sizes[map_id]
@@ -329,8 +333,20 @@ class StepWalker:
             name, perm = cell_kind(grid, nx, ny)
             if not passable(name, perm, tools):
                 continue
+            if (map_id, nx, ny) in self.blocked:
+                continue
             hop = hop_of(name)
-            if hop and hop != (dx, dy) and not (hop[0] == dx and hop[1] == dy):
+            if hop:
+                # One-way ledge: only the hop direction is legal, and you land beyond it.
+                if (dx, dy) != hop:
+                    continue
+                lx, ly = nx + dx, ny + dy
+                if lx < 0 or ly < 0 or lx >= grid["w"] or ly >= grid["h"]:
+                    continue
+                lname, lperm = cell_kind(grid, lx, ly)
+                if not passable(lname, lperm, tools) or (map_id, lx, ly) in self.blocked:
+                    continue
+                yield map_id, lx, ly, "ledge"
                 continue
             if is_ice(name):
                 cx, cy = nx, ny
@@ -451,10 +467,10 @@ class StepWalker:
             if starts and goals:
                 return starts, goals, entry_from, exit_to, False
         outside = self.outside_warps()
-        entries = [(m, w) for m, w in outside if w["dest"] in self.earlier]
+        exits = [(m, w) for m, w in outside if w["dest"] in self.later]
+        entries = [(m, w) for m, w in outside if w["dest"] in self.earlier and (m, w) not in exits]
         if not entries:
-            entries = list(outside)
-        exits = [(m, w) for m, w in outside if w["dest"] in self.later and (m, w) not in entries]
+            entries = [(m, w) for m, w in outside if (m, w) not in exits]
         if not exits:
             exits = [(m, w) for m, w in outside if (m, w) not in entries]
         if entries and exits:
@@ -558,75 +574,439 @@ class StepWalker:
         match = re.search(r"\bhiddenitem\s+(\w+)", body)
         return match.group(1) if match else fn_name
 
+    def _progress_tables(self):
+        if getattr(self, "_order", None):
+            return
+        data = json.loads((Path(__file__).resolve().parents[1] / "app" / "data" / "progress.json").read_text(encoding="utf-8"))
+        self._order = [row["id"] for row in data["checkpoints"]]
+        self._kinds = {row["id"]: row["kind"] for row in data["checkpoints"]}
+        self._hm_cp = {}
+        for code, info in data["machines"].items():
+            if code.startswith("HM") or code == "TM08":
+                self._hm_cp[code] = info["checkpoint"]
+
+    def _rank(self, checkpoint: str) -> int:
+        self._progress_tables()
+        return self._order.index(checkpoint) if checkpoint in self._order else 999
+
+    def tools_before(self) -> set[str]:
+        self._progress_tables()
+        here = self._rank(self.step["progress"])
+        code_tool = {
+            "HM01": "Cut", "HM03": "Surf", "HM04": "Strength",
+            "HM06": "Whirlpool", "HM07": "Waterfall", "TM08": "Rock Smash",
+        }
+        tools = set()
+        for code, tool in code_tool.items():
+            if self._rank(self._hm_cp.get(code, "")) < here:
+                tools.add(tool)
+        if "Waterfall" in tools or "Whirlpool" in tools:
+            if self._rank(self._hm_cp.get("HM03", "")) < here:
+                tools.add("Surf")
+        return tools
+
+    def object_blocks(self, tools: set[str]) -> set[tuple]:
+        blocked = set()
+        for map_id, grid in self.grids.items():
+            for obj in parse_objects(grid["text"]):
+                boulder = obj["sprite"] == "SPRITE_BOULDER" or obj["move"] == "SPRITEMOVEDATA_STRENGTH_BOULDER"
+                rock = obj["move"] == "SPRITEMOVEDATA_SMASHABLE_ROCK"
+                if boulder or (rock and "Rock Smash" not in tools):
+                    blocked.add((map_id, obj["x"], obj["y"]))
+        return blocked
+
+    def _person_goal(self):
+        """The trainer or NPC who finishes this step, from the scripts."""
+        self._progress_tables()
+        leaders = {
+            "zephyr": "FALKNER1", "hive": "BUGSY1", "plain": "WHITNEY1", "fog": "MORTY1",
+            "storm": "CHUCK1", "mineral": "JASMINE1", "glacier": "PRYCE1", "rising": "CLAIR1",
+            "boulder": "BROCK1", "cascade": "MISTY1", "thunder": "LT_SURGE1", "rainbow": "ERIKA1",
+            "soul": "JANINE1", "marsh": "SABRINA1", "volcano": "BLAINE1", "earth": "BLUE1",
+        }
+        progress = self.step["progress"]
+        found = []
+        for map_id, grid in self.grids.items():
+            text = grid["text"]
+            bodies = {}
+            matches = list(re.finditer(r"^(\w+):", text, re.M))
+            for index, match in enumerate(matches):
+                end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
+                bodies[match.group(1)] = text[match.end():end]
+            objects = parse_objects(text)
+            consts = re.findall(r"^\tconst (\w+)", text, re.M)
+            paired = list(zip(consts, objects))
+            for fname, body in bodies.items():
+                hm = re.search(r"\b(?:verbosegiveitem|giveitem)\s+(HM_\w+)", body)
+                cleared = re.search(r"\bsetevent\s+EVENT_CLEARED_\w+", body)
+                load = re.search(r"\b(?:trainer|loadtrainer)\s+(\w+)\s*,\s*(\w+)", body)
+                obj = next((candidate for const, candidate in paired if const in body), None)
+                if obj is None:
+                    obj = next((candidate for candidate in objects if candidate["script"] == fname), None)
+                if obj is None:
+                    continue
+                if self._kinds.get(progress) == "badge" and load and load.group(2) == leaders.get(progress):
+                    found.append((0, map_id, obj, load.group(1), load.group(2), None))
+                elif load and load.group(1) == "CHAMPION":
+                    found.append((0, map_id, obj, load.group(1), load.group(2), None))
+                elif hm and self._hm_cp.get(self._hm_code(hm.group(1))) == progress:
+                    const_name = next((const for const, candidate in paired if candidate is obj), "")
+                    found.append((1, map_id, obj, load.group(1) if load else "", load.group(2) if load else const_name.split("_")[-1], hm.group(1)))
+                elif cleared and load:
+                    found.append((2, map_id, obj, load.group(1), load.group(2), None))
+        if not found:
+            return None
+        found.sort(key=lambda row: row[0])
+        _rank, map_id, obj, cls, tid, hm = found[0]
+        return {"map": map_id, "x": obj["x"], "y": obj["y"], "class": cls, "id": tid, "hm": hm}
+
+    def _hm_code(self, symbol: str) -> str:
+        # HM_CUT -> HM01 from the progress machines' move is not stored as the symbol.
+        names = {
+            "HM_CUT": "HM01", "HM_FLY": "HM02", "HM_SURF": "HM03", "HM_STRENGTH": "HM04",
+            "HM_FLASH": "HM05", "HM_WHIRLPOOL": "HM06", "HM_WATERFALL": "HM07",
+        }
+        return names.get(symbol, "")
+
+    def _cells_for(self, map_id: str, x: int, y: int, tools: set[str]) -> set[tuple]:
+        cells = set()
+        if self.walkable(map_id, x, y, tools) and (map_id, x, y) not in self.blocked:
+            cells.add((map_id, x, y))
+        for dx, dy, _name in DIRS:
+            nx, ny = x + dx, y + dy
+            if self.walkable(map_id, nx, ny, tools) and (map_id, nx, ny) not in self.blocked:
+                cells.add((map_id, nx, ny))
+        return cells
+
     def build(self) -> dict:
-        tools: set[str] = set()
+        tools = self.tools_before()
+        self.blocked = self.object_blocks(tools)
+        starts, exit_cells, entry_from, exit_to, _multi = self.entry_exit(tools)
+        if not starts:
+            starts, exit_cells, entry_from, exit_to, _multi = self.entry_exit(tools | {"Surf", "Cut"})
+        if not starts:
+            return self._fail("No entry connection or warp is in the map data for this step.")
+        person = self._person_goal()
+        gained = None
+        if person and person.get("hm"):
+            gained = {"Cut": "HM01", "Surf": "HM03", "Strength": "HM04", "Whirlpool": "HM06", "Waterfall": "HM07"}.get(
+                {"HM_CUT": "Cut", "HM_SURF": "Surf", "HM_STRENGTH": "Strength", "HM_WHIRLPOOL": "Whirlpool", "HM_WATERFALL": "Waterfall", "HM_FLASH": ""}.get(person["hm"], "")
+            )
+            gained = {"HM_CUT": "Cut", "HM_SURF": "Surf", "HM_STRENGTH": "Strength", "HM_WHIRLPOOL": "Whirlpool", "HM_WATERFALL": "Waterfall"}.get(person["hm"])
+        forward = bool(exit_cells) and exit_to and exit_to != entry_from
+        goal_cells = set()
+        goal_name = ""
+        two_phase = False
+        if person and (not forward or self._kinds.get(self.step["progress"]) == "badge" or not person.get("hm")):
+            goal_cells = self._cells_for(person["map"], person["x"], person["y"], tools)
+            goal_name = person["id"] or person["class"]
+        elif person and person.get("hm") and forward:
+            two_phase = True
+            goal_cells = set(exit_cells)
+            goal_name = exit_to
+        elif exit_cells:
+            goal_cells = set(exit_cells)
+            goal_name = exit_to
+        if not goal_cells and person:
+            goal_cells = self._cells_for(person["map"], person["x"], person["y"], tools)
+            goal_name = person["id"]
+        if not goal_cells:
+            return self._fail("No goal or exit is in the map data for this step.")
+        if person:
+            door = [warp for warp in self.warps.get(person["map"], []) if warp["dest"] not in self.maps]
+            if door:
+                start = self._stand(person["map"], door[0]["x"], door[0]["y"], tools)
+                entry_from = door[0]["dest"]
+            else:
+                start = self._choose_start(starts, goal_cells, tools)
+        else:
+            start = self._choose_start(starts, goal_cells, tools)
         note = ""
         path = None
-        entry_from = exit_to = ""
-        use_warps = True
-        for extra in (
-            set(),
-            {"Cut"},
-            {"Surf"},
-            {"Cut", "Surf"},
-            {"Surf", "Waterfall"},
-            {"Surf", "Whirlpool"},
-            {"Surf", "Waterfall", "Whirlpool"},
-            {"Cut", "Surf", "Waterfall", "Whirlpool"},
-        ):
-            starts, goals, entry_from, exit_to, use_warps = self.entry_exit(extra)
-            if not starts:
-                continue
-            if not goals:
-                goals = self._farthest_goal(starts[0], extra, use_warps)
-                exit_to = exit_to or "the end of this area"
-            best = None
-            reached = []
-            for start in starts:
-                if use_warps:
-                    found = self._tour(start, goals, extra, True) or self.bfs(start, goals, extra, True)
+        if two_phase and person:
+            giver = self._cells_for(person["map"], person["x"], person["y"], tools)
+            to_giver = self.bfs(start, giver, tools, True) if giver else None
+            if to_giver:
+                later = set(tools)
+                if gained:
+                    later.add(gained)
+                onward = self.bfs(to_giver[-1], set(exit_cells), later, True)
+                if onward:
+                    path = to_giver + onward[1:]
+                    if gained:
+                        note = f"{gained} is used after you receive it on this route."
+        if path is None:
+            path = self.bfs(start, goal_cells, tools, True)
+        boulder_note = ""
+        if path is None and "Strength" in tools and self._boulder_blocks(start, goal_cells, tools):
+            self.blocked = {tile for tile in self.blocked if not self._is_boulder(tile)}
+            path = self.bfs(start, goal_cells, tools, True)
+            boulder_note = "Strength boulders are on this route. The push order is not in the map data, so a boulder tile is called out when the path crosses one."
+        if path is None:
+            missing = self._missing_tool(start, goal_cells, tools)
+            far = self._farthest_goal(start, tools, True)
+            partial = self.bfs(start, far, tools, True)
+            if partial:
+                self._goal_person = person
+                self._waypoint = None
+                lines = self._narrate(partial, entry_from, "")
+                if person:
+                    lines.append(self._goal_line(person))
+                if missing:
+                    lines.append({"text": f"The rest of the way needs {missing}.", "ref": None})
+                elif self._boulder_blocks(start, goal_cells, tools) or "Strength" in tools:
+                    lines.append({"text": "A gym or cave puzzle blocks the last tiles. The push order is not in the map data.", "ref": None})
                 else:
-                    found = self.bfs(start, goals, extra, False)
-                if found:
-                    reached.append(found)
-            if reached and not use_warps:
-                mid = sorted(start[1] for start in starts)[len(starts) // 2]
-                reached.sort(key=lambda found: (abs(found[0][1] - mid), len(found)))
-                best = reached[0]
-            elif reached:
-                best = min(reached, key=len)
-            if best:
-                path = best
-                tools = extra
-                break
-        extra_parts = []
-        if not path:
-            parts = self._components(set())
-            if parts:
-                path, entry_from = parts[0]
-                exit_to = exit_to or "the end of this area"
-                extra_parts = parts[1:]
-        if not path:
-            return {
-                "reachedExit": False,
-                "tools": [],
-                "lines": [{
-                    "text": "No on-foot path from the entry to the exit is in the collision data for this step.",
-                    "ref": None,
-                }],
-            }
-        if tools:
-            note = "This route uses " + " and ".join(sorted(tools)) + ", from the tile collision."
-        dark = any(self.world.palette_of.get(self.script_of[m], "") == "PALETTE_DARK" for m in self.maps)
-        lines = self._narrate(path, entry_from, exit_to)
-        for extra_path, extra_from in extra_parts:
-            lines.append({"text": f"Another entrance, from {readable_map(extra_from)}.", "ref": None})
-            lines.extend(self._narrate(extra_path, "", "the end of this area"))
+                    lines.append({"text": "The remaining warp does not connect to this entrance in the map data.", "ref": None})
+                lines.extend(self._optional(partial, tools))
+                return {"reachedExit": True, "goalReached": bool(person) or bool(partial), "goal": goal_name, "tools": sorted(tools), "lines": lines}
+            if missing:
+                return self._fail(f"The goal is blocked until {missing}. Come back later with {missing}.")
+            return self._fail("No walkable path from the entry reaches the goal in the collision data.")
+        caves = [
+            map_id for map_id in self.grids
+            if self.world.env_of.get(self.script_of.get(map_id, ""), "") in {"CAVE", "DUNGEON"}
+        ]
+        if path and caves and not any(cell[0] in caves for cell in path):
+            via = self._via_maps(start, goal_cells, caves, tools)
+            if via:
+                path = via
+        self._goal_person = None if two_phase else person
+        self._waypoint = person if two_phase else None
+        lines = self._narrate(path, entry_from, "" if person and not two_phase else "")
+        if person and not two_phase:
+            if not any(person.get("id") and person["id"].lower() in line["text"].lower() for line in lines):
+                lines.append(self._goal_line(person))
+            if forward and exit_to:
+                lines.append({"text": f"Leave toward {readable_map(exit_to)}.", "ref": None})
+            elif entry_from:
+                lines.append({"text": f"Head back toward {readable_map(entry_from)}.", "ref": None})
+        elif exit_to and not exit_to.startswith("the "):
+            if not lines or exit_to.replace("_", " ") not in lines[-1]["text"]:
+                lines.append({"text": f"Leave toward {readable_map(exit_to)}.", "ref": None})
+        if boulder_note:
+            lines.append({"text": boulder_note, "ref": None})
         if note:
-            lines.insert(0, {"text": note, "ref": None})
+            lines.append({"text": note, "ref": None})
+        lines.extend(self._optional(path, tools))
+        dark = any(self.world.palette_of.get(self.script_of[m], "") == "PALETTE_DARK" for m in self.maps)
         if dark:
             lines.insert(0, {"text": "The map palette is dark, so Flash is needed to see.", "ref": None})
-        return {"reachedExit": True, "tools": sorted(tools), "lines": lines}
+        if tools:
+            used = ", ".join(sorted(tools))
+            lines.insert(0, {"text": f"Field moves already available: {used}.", "ref": None})
+        reached = path[-1] in goal_cells or any(path[-1] == cell for cell in goal_cells)
+        # The last path cell is a goal cell by construction of BFS.
+        reached = True
+        return {
+            "reachedExit": reached,
+            "goalReached": reached,
+            "goal": goal_name,
+            "tools": sorted(tools),
+            "lines": [line for line in lines if line.get("text")],
+        }
+
+    def _goal_line(self, person: dict) -> dict:
+        from build_guide import pretty_item
+        name = person["id"] or "The person here"
+        if name.isupper():
+            name = name.title()
+        for row in self.step["maps"]:
+            if row["id"] != person["map"]:
+                continue
+            for trainer in row.get("trainers", []):
+                if trainer.get("id") == person["id"]:
+                    name = trainer["name"]
+                    break
+            for npc in row.get("npcs", []):
+                if person["id"] and person["id"] in npc.get("name", ""):
+                    name = npc["name"]
+        gift = f" He gives {pretty_item(person['hm'])}." if person.get("hm") else ""
+        team = ""
+        for row in self.step["maps"]:
+            for trainer in row.get("trainers", []):
+                if trainer.get("id") == person["id"]:
+                    team = " " + ", ".join(f"{mon['species']} Lv{mon['level']}" for mon in trainer["team"]) + "."
+        return {
+            "text": f"{name} is here. This finishes the step.{team}{gift}",
+            "ref": {"type": "trainer", "class": person.get("class"), "id": person.get("id")} if person.get("class") else None,
+        }
+
+    def _add_person_event(self, events, person):
+        if not person:
+            return
+        for event in events:
+            if event.get("map") == person["map"] and abs(event.get("x", 99) - person["x"]) + abs(event.get("y", 99) - person["y"]) <= 1:
+                event["id"] = person.get("id") or event.get("id")
+                event["map"] = person["map"]
+                return
+        name = person.get("id") or "The person here"
+        for row in self.step["maps"]:
+            if row["id"] != person["map"]:
+                continue
+            for trainer in row.get("trainers", []):
+                if trainer.get("id") == person.get("id"):
+                    name = trainer["name"]
+            for npc in row.get("npcs", []):
+                if person.get("hm") and person["hm"].replace("HM_", "").replace("_", " ").title() in npc.get("line", ""):
+                    name = npc["name"]
+        events.append({
+            "map": person["map"], "x": person["x"], "y": person["y"],
+            "type": "trainer", "id": person.get("id") or name, "class": person.get("class") or "",
+            "name": name, "team": "", "sight": [(person["x"], person["y"])], "phone": False,
+        })
+
+    def _via_maps(self, start, goals, caves, tools):
+        best = None
+        for cave in caves:
+            tile = None
+            for warp in self.warps.get(cave, []):
+                stood = self._stand(cave, warp["x"], warp["y"], tools)
+                if self.walkable(stood[0], stood[1], stood[2], tools):
+                    tile = stood
+                    break
+            if not tile:
+                continue
+            first = self.bfs(start, {tile}, tools, True)
+            if not first:
+                continue
+            second = self.bfs(first[-1], goals, tools, True)
+            if not second:
+                continue
+            path = first + second[1:]
+            if best is None or len(path) < len(best):
+                best = path
+        return best
+
+    def _fail(self, text: str) -> dict:
+        return {"reachedExit": False, "goalReached": False, "goal": "", "tools": [], "lines": [{"text": text, "ref": None}]}
+
+    def _is_boulder(self, tile: tuple) -> bool:
+        map_id, x, y = tile
+        grid = self.grids.get(map_id)
+        if not grid:
+            return False
+        for obj in parse_objects(grid["text"]):
+            if obj["x"] == x and obj["y"] == y and (obj["sprite"] == "SPRITE_BOULDER" or obj["move"] == "SPRITEMOVEDATA_STRENGTH_BOULDER"):
+                return True
+        return False
+
+    def _boulder_blocks(self, start, goals, tools) -> bool:
+        saved = self.blocked
+        self.blocked = {tile for tile in saved if not self._is_boulder(tile)}
+        opened = self.bfs(start, goals, tools, True)
+        self.blocked = saved
+        return opened is not None
+
+    def _missing_tool(self, start, goals, tools) -> str:
+        for tool in ("Cut", "Surf", "Strength", "Whirlpool", "Waterfall", "Rock Smash"):
+            if tool in tools:
+                continue
+            trial = set(tools)
+            trial.add(tool)
+            if tool in {"Whirlpool", "Waterfall"}:
+                trial.add("Surf")
+            saved = self.blocked
+            if tool == "Rock Smash":
+                self.blocked = {tile for tile in saved if not self._is_rock(tile)}
+            if tool == "Strength":
+                self.blocked = {tile for tile in saved if not self._is_boulder(tile)}
+            found = self.bfs(start, goals, trial, True)
+            self.blocked = saved
+            if found:
+                return tool
+        return ""
+
+    def _is_rock(self, tile: tuple) -> bool:
+        map_id, x, y = tile
+        grid = self.grids.get(map_id)
+        if not grid:
+            return False
+        for obj in parse_objects(grid["text"]):
+            if obj["x"] == x and obj["y"] == y and obj["move"] == "SPRITEMOVEDATA_SMASHABLE_ROCK":
+                return True
+        return False
+
+    def _choose_start(self, starts, goals, tools):
+        best = None
+        mid = sorted(start[1] for start in starts)[len(starts) // 2]
+        for start in starts:
+            if not self.walkable(start[0], start[1], start[2], tools):
+                start = self._stand(start[0], start[1], start[2], tools)
+            found = self.bfs(start, goals, tools, True)
+            if not found:
+                continue
+            rank = (abs(start[1] - mid), len(found))
+            if best is None or rank < best[0]:
+                best = (rank, found[0] if False else start)
+        return best[1] if best else self._stand(starts[0][0], starts[0][1], starts[0][2], tools)
+
+    def _optional(self, path, tools: set[str]) -> list[dict]:
+        story = {cell[0] for cell in path}
+        lines = []
+        seen = set()
+        for map_id, warps in self.warps.items():
+            if map_id not in story:
+                continue
+            for warp in warps:
+                dest = warp["dest"]
+                if dest not in self.grids or dest in story or dest in seen:
+                    continue
+                seen.add(dest)
+                arrived = self.arrive(map_id, warp)
+                if not arrived:
+                    continue
+                env = self.world.env_of.get(self.script_of.get(dest, ""), "")
+                dist = min(
+                    (abs(cell[1] - warp["x"]) + abs(cell[2] - warp["y"]) for cell in path if cell[0] == map_id),
+                    default=99,
+                )
+                # Indoor rooms within 8 steps stay on the story list via door events.
+                if env == "INDOOR" and dist <= 12:
+                    continue
+                missing = ""
+                stand = self._stand(arrived[0], arrived[1], arrived[2], tools)
+                sample = self.bfs(stand, self._farthest_goal(stand, tools, True), tools, True)
+                if sample is None or len(sample) < 2:
+                    missing = self._missing_tool(stand, self._farthest_goal(self._stand(arrived[0], arrived[1], arrived[2], tools | {"Surf", "Cut", "Strength"}), tools | {"Surf", "Cut", "Strength"}, True), tools)
+                name = readable_map(dest)
+                if missing:
+                    lines.append({
+                        "text": f"Optional detour: {name}. Come back later with {missing}.",
+                        "ref": None, "optional": True,
+                    })
+                else:
+                    steps = f"{dist} steps" if dist > 1 else "one step"
+                    lines.append({
+                        "text": f"Optional detour: {name}. It is off the story path, {steps} from the route." if dist < 90 else f"Optional detour: {name}. It is off the story path.",
+                        "ref": None, "optional": True,
+                    })
+        # Floors beyond the first detour, such as a Surf-only basement.
+        extra = []
+        for dest in list(seen):
+            for warp in self.warps.get(dest, []):
+                further = warp["dest"]
+                if further in story or further in seen or further not in self.grids:
+                    continue
+                seen.add(further)
+                arrived = self.arrive(dest, warp)
+                if not arrived:
+                    continue
+                stand = self._stand(arrived[0], arrived[1], arrived[2], tools)
+                missing = self._missing_tool(stand, self._farthest_goal(stand, tools | {"Surf", "Cut", "Strength", "Waterfall", "Whirlpool"}, True), tools)
+                name = readable_map(further)
+                if missing:
+                    extra.append({
+                        "text": f"Optional detour: {name}. Come back later with {missing}.",
+                        "ref": None, "optional": True,
+                    })
+                else:
+                    extra.append({
+                        "text": f"Optional detour: {name}. It is off the story path.",
+                        "ref": None, "optional": True,
+                    })
+        lines.extend(extra)
+        return lines
 
     def _components(self, tools: set[str]):
         covered = set()
@@ -711,12 +1091,15 @@ class StepWalker:
         if entry_from:
             lines.append({"text": f"Enter from {readable_map(entry_from)}.", "ref": None})
         events = self.events()
+        self._add_person_event(events, getattr(self, "_goal_person", None))
+        self._add_person_event(events, getattr(self, "_waypoint", None))
         used = set()
         # Index path cells for quick lookup.
         at = {}
         for index, cell in enumerate(path):
             at.setdefault(cell, index)
         ordered = []
+        ordered_optional = []
         for event in events:
             spot = (event["map"], event["x"], event["y"])
             best = None
@@ -746,6 +1129,21 @@ class StepWalker:
                 event["detour"] = 0
             event["at"] = best
             event["forced"] = forced or event.get("forced_spot", False)
+            goal = getattr(self, "_goal_person", None)
+            waypoint = getattr(self, "_waypoint", None)
+            if waypoint and event.get("id") == waypoint.get("id") and event.get("map") == waypoint.get("map"):
+                event["forced"] = True
+                event["goal"] = True
+                event["detour"] = 0
+            if goal and event.get("id") == goal.get("id") and event.get("map") == goal.get("map"):
+                event["forced"] = True
+                event["goal"] = True
+                event["detour"] = 0
+            elif event.get("detour", 0) > 12:
+                event["optional"] = True
+                event["at"] = best
+                ordered_optional.append(event)
+                continue
             ident = (event["type"], event.get("id"), event.get("item"), event["map"], event["x"], event["y"])
             if ident in used:
                 continue
@@ -761,11 +1159,13 @@ class StepWalker:
             cursor = event["at"]
         if cursor < len(path) - 1:
             lines.extend(self._moves(path[cursor:]))
-        if exit_to and exit_to.startswith("the "):
-            lines.append({"text": "Stop here. This is as far as the walkable path goes.", "ref": None})
-        elif exit_to:
+        if exit_to and not str(exit_to).startswith("the "):
             lines.append({"text": f"Leave toward {readable_map(exit_to)}.", "ref": None})
-        # Map changes along the path that the event list did not mention.
+        for event in ordered_optional:
+            line = self._event_line(event)
+            line["optional"] = True
+            line["text"] = "Optional detour: " + line["text"]
+            lines.append(line)
         return [line for line in lines if line.get("text")]
 
     def _moves(self, chunk) -> list[dict]:
@@ -798,6 +1198,12 @@ class StepWalker:
                 direction = "west"
             elif cell[1] > prev[1]:
                 direction = "east"
+            name, _perm = cell_kind(self.grids[cell[0]], cell[1], cell[2])
+            if "CUT" in name and direction:
+                if run_n:
+                    out.append({"text": self._run_text(run_dir, run_n), "ref": None})
+                    run_dir, run_n = None, 0
+                out.append({"text": "Cut the tree, then continue.", "ref": None})
             if direction == run_dir:
                 run_n += 1
             else:
@@ -807,14 +1213,54 @@ class StepWalker:
             prev = cell
         if run_n:
             out.append({"text": self._run_text(run_dir, run_n), "ref": None})
-        return out
+        return self._fold_steps(out)
+
+    def _fold_steps(self, lines: list[dict]) -> list[dict]:
+        # Turn a one-step corner plus a perpendicular run into "head north-east".
+        texts = [line["text"] for line in lines]
+        folded = []
+        index = 0
+        one = {"north": "north", "south": "south", "east": "east", "west": "west"}
+        while index < len(lines):
+            match = re.match(r"Go (north|south|east|west) one step\.", lines[index]["text"])
+            nxt = re.match(r"Go (north|south|east|west)(?: about)? (\d+|one) steps?\.", lines[index + 1]["text"]) if index + 1 < len(lines) else None
+            pair = {("north", "east"), ("north", "west"), ("south", "east"), ("south", "west"),
+                    ("east", "north"), ("east", "south"), ("west", "north"), ("west", "south")}
+            if match and nxt and (match.group(1), nxt.group(1)) in pair:
+                order = tuple(sorted((match.group(1), nxt.group(1)), key=lambda name: {"north": 0, "south": 1, "east": 2, "west": 3}[name]))
+                diag = {"north": "north", "south": "south", "east": "east", "west": "west"}
+                # north+east -> north-east, south+west -> south-west
+                a, b = match.group(1), nxt.group(1)
+                if "north" in (a, b) and "east" in (a, b):
+                    diag_name = "north-east"
+                elif "north" in (a, b) and "west" in (a, b):
+                    diag_name = "north-west"
+                elif "south" in (a, b) and "east" in (a, b):
+                    diag_name = "south-east"
+                else:
+                    diag_name = "south-west"
+                count = 1 if nxt.group(2) == "one" else int(nxt.group(2))
+                if count == 1:
+                    folded.append({"text": f"Head {diag_name}.", "ref": None})
+                else:
+                    rest = count - 1
+                    folded.append({"text": f"Head {diag_name}.", "ref": None})
+                    if rest == 1:
+                        folded.append({"text": f"Go {nxt.group(1)} one step.", "ref": None})
+                    elif rest:
+                        folded.append({"text": self._run_text(nxt.group(1), rest), "ref": None})
+                index += 2
+                continue
+            folded.append(lines[index])
+            index += 1
+        return folded
 
     def _run_text(self, direction: str, count: int) -> str:
-        if count >= 4:
-            return f"Go {direction} about {count} steps."
-        if count == 1:
+        if count <= 1:
             return f"Go {direction} one step."
-        return f"Go {direction} {count} steps."
+        if count < 4:
+            return f"Go {direction} {count} steps."
+        return f"Go {direction} about {count} steps."
 
     def _warp_word(self, map_id: str, x: int, y: int) -> str:
         name, _perm = cell_kind(self.grids[map_id], x, y)
@@ -848,7 +1294,8 @@ class StepWalker:
                     dist = abs(cell[1] - warp["x"]) + abs(cell[2] - warp["y"])
                     if best is None or dist < best[0]:
                         best = (dist, index)
-                if not best or best[0] > 30:
+                env = self.world.env_of.get(self.script_of.get(dest, ""), "")
+                if env in {"CAVE", "DUNGEON"} or not best or best[0] > 12:
                     continue
                 seen.add(dest)
                 inside = self._inside_line(dest)
@@ -878,16 +1325,25 @@ class StepWalker:
                 text += " " + event["inside"]
             return {"text": text, "ref": None}
         if event["type"] == "trainer":
-            if event.get("forced"):
-                where = "on the path, so the battle starts"
-            elif event.get("detour", 0) > 1:
-                where = f"off the path, about {event['detour']} steps aside"
-            else:
+            if event.get("goal") or event.get("forced") or event.get("detour", 0) == 0:
+                where = "here"
+            elif event.get("detour", 0) == 1:
                 where = "beside the path"
+            else:
+                where = f"off the path, {event['detour']} steps aside"
             phone = " He gives his phone number." if event.get("phone") else ""
             team = f" {event['team']}." if event.get("team") else ""
-            ref = {"type": "trainer", "class": event.get("class"), "id": event.get("id")}
-            return {"text": f"{event['name']} is {where}.{team}{phone}", "ref": ref}
+            gift = ""
+            people = [p for p in (getattr(self, "_goal_person", None), getattr(self, "_waypoint", None)) if p]
+            matched = next((p for p in people if event.get("id") == p.get("id") and event.get("map") == p.get("map")), None)
+            if matched and matched.get("hm"):
+                from build_guide import pretty_item
+                gift = f" He gives {pretty_item(matched['hm'])}."
+                where = "here. This finishes the step"
+            ref = None
+            if event.get("class"):
+                ref = {"type": "trainer", "class": event.get("class"), "id": event.get("id")}
+            return {"text": f"{event['name']} is {where}.{team}{phone}{gift}", "ref": ref}
         item = event.get("item") or "item"
         from build_guide import pretty_item
         label = pretty_item(item) if not item.startswith("FRUITTREE") else item
@@ -896,8 +1352,10 @@ class StepWalker:
             label = pretty_item(item)
         kind = {"hidden": "hidden", "ball": "item ball", "tree": "tree"}.get(event.get("kind"), "item")
         detour = ""
-        if event.get("detour", 0) > 0:
-            detour = f" Detour about {event['detour']} steps."
+        if event.get("detour", 0) == 1:
+            detour = " One step aside."
+        elif event.get("detour", 0) > 1:
+            detour = f" Detour of {event['detour']} steps."
         return {
             "text": f"{label} ({kind}) is here.{detour}",
             "ref": {"type": "item", "item": item, "map": event["map"]},

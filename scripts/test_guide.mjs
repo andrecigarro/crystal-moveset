@@ -111,8 +111,34 @@ for (const step of guide.steps) {
 }
 for (const id of ["route-30", "sprout-tower", "union-cave", "ice-path"]) {
   const step = guide.steps.find((row) => row.id === id);
-  check(id + " has a real path", step.walk.length > 5 && step.walk.some((row) => /Leave|Stop here|Ladder|Hole|Continue/.test(row.text)));
+  check(id + " has a real path", step.walk.length > 5 && step.walk.some((row) => /Leave|Head back|Ladder|Hole|Continue|Exit/.test(row.text)));
 }
+for (const step of guide.steps) {
+  check(step.id + " reaches its goal", step.goalReached === true);
+  check(step.id + " has no Stop here line", step.walk.every((row) => !/Stop here/.test(row.text)));
+  check(step.id + " has no '1 steps'", step.walk.every((row) => !/\b1 steps\b/.test(row.text)));
+}
+const sprout = guide.steps.find((step) => step.id === "sprout-tower");
+const sproutMain = sprout.walk.filter((row) => !row.optional).map((row) => row.text);
+const liLine = sproutMain.filter((text) => /Sage Li/.test(text)).pop();
+check("Sprout Tower ends at Sage Li", /Sage Li is here/.test(liLine) && /HM Flash/.test(liLine), liLine);
+check("Sage Li is not called off the path", !/off the path/.test(liLine || ""));
+const union = guide.steps.find((step) => step.id === "union-cave");
+const unionMain = union.walk.filter((row) => !row.optional).map((row) => row.text).join("\n");
+check("Union Cave story path stays on 1F", !/B1F|B2F/.test(unionMain));
+check("Union Cave B2F is a later Surf detour", union.walk.some((row) => row.optional && /B2F/.test(row.text) && /Surf/.test(row.text)));
+const ice = guide.steps.find((step) => step.id === "ice-path");
+check("Ice Path leaves toward Blackthorn", ice.walk.some((row) => /Blackthorn/.test(row.text)));
+const well = guide.steps.find((step) => step.id === "slowpoke-well");
+check("Slowpoke Well finishes on the Rocket grunt", well.walk.some((row) => /finishes the step/.test(row.text) && /Rocket/.test(row.text)));
+const ilex = guide.steps.find((step) => step.id === "ilex");
+const ilexText = ilex.walk.map((row) => row.text).join("\n");
+const cutGift = ilexText.indexOf("HM Cut");
+const cutTree = ilexText.indexOf("Cut the tree");
+check("Ilex gives HM Cut before the tree", cutGift >= 0 && cutTree > cutGift, String(cutGift) + " " + String(cutTree));
+const victory = guide.steps.find((step) => step.id === "victory-road");
+const victoryText = victory.walk.map((row) => row.text).join("\n");
+check("Victory Road enters the cave and leaves toward Route 23", /Victory Road/.test(victoryText) && /Route 23/.test(victoryText));
 const rivalSteps = guide.steps.filter((step) => step.maps.some((map) => map.trainers.some((trainer) => trainer.class === "RIVAL1" || trainer.class === "RIVAL2")));
 for (const step of rivalSteps) {
   const starters = new Set(step.maps.flatMap((map) => map.trainers.filter((trainer) => trainer.class === "RIVAL1" || trainer.class === "RIVAL2").map((trainer) => trainer.starter)));
