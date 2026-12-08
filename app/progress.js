@@ -112,6 +112,18 @@
     return best;
   }
 
+  function helpfulTypes(defenderTypes, chart) {
+    const helpful = [];
+    for (const attack of Object.keys(chart)) {
+      let factor = 1;
+      for (const defend of defenderTypes) {
+        factor *= ((chart[attack] && chart[attack][defend]) || 100) / 100;
+      }
+      if (factor >= 2) helpful.push(attack);
+    }
+    return helpful;
+  }
+
   root.CrystalProgress = {
     indexOf,
     isReached,
@@ -120,5 +132,6 @@
     isRepeatable,
     suggestions,
     bestRecipient,
+    helpfulTypes,
   };
 })(typeof globalThis !== "undefined" ? globalThis : this);

@@ -6,12 +6,14 @@ const LEGACY_KEY = "crystal-moveset-party-v1";
 const DATA_URL = "./data/crystal.json";
 const EVO_URL = "./data/evolutions.json";
 const PROG_URL = "./data/progress.json";
+const GUIDE_URL = "./data/walkthrough.json";
 const PROGRESS_KEY = "crystal-moveset-progress-v1";
 const BAG_KEY = "crystal-moveset-tm-bag-v1";
 
 let DATA = null;
 let EVOS = {};
 let PROGRESS = null;
+let GUIDE = null;
 let checkpointId = "new-bark";
 let bag = { auto: true, overrides: {} };
 let MOVES = null;
@@ -90,10 +92,10 @@ function setView(name, opts) {
     name = entry.pending[0].kind === "learn" ? "learn" : "evolve";
   }
   view = name;
-  for (const id of ["party", "add", "detail", "learn", "evolve", "progress"]) {
+  for (const id of ["party", "add", "detail", "learn", "evolve", "progress", "guide"]) {
     $("view-" + id).classList.toggle("hidden", name !== id);
   }
-  $("backBtn").classList.toggle("hidden", name === "party" || name === "add" || name === "progress");
+  $("backBtn").classList.toggle("hidden", name === "party" || name === "add" || name === "progress" || name === "guide");
   $("tabbar").classList.toggle("hidden", name === "learn" || name === "evolve");
   document.querySelectorAll(".tab").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.view === name);
@@ -116,6 +118,10 @@ function setView(name, opts) {
     $("screenTitle").textContent = "Progress";
     $("screenSub").textContent = CrystalProgress.checkpointName(PROGRESS, checkpointId);
     renderProgress();
+  } else if (name === "guide") {
+    $("screenTitle").textContent = "Guide";
+    $("screenSub").textContent = CrystalProgress.checkpointName(PROGRESS, checkpointId);
+    renderGuide();
   }
 }
 
@@ -275,6 +281,7 @@ function renderDetail() {
     ${upcoming.length ? upcoming.map((row) => `<p class="why">Lv ${row.level} · ${esc(moveOf(row.moveId).name)}</p>`).join("") : `<p class="why">No further level-up moves.</p>`}
     ${history.length ? `<h2>Recent choices</h2>${history.map((row) => `<p class="why">${esc(historyText(row))}</p>`).join("")}` : ""}
     ${tmSection(entry, species)}
+    ${matchupLine()}
   `;
   $("plus").addEventListener("click", () => changeLevel(entry, entry.level + 1));
   $("minus").addEventListener("click", () => changeLevel(entry, entry.level - 1));
@@ -332,6 +339,74 @@ function tmSection(entry, species) {
     : "";
   if (!teach && !later && !tutor) return "";
   return `<h2>TMs and HMs</h2>${teach}${later}${tutor}`;
+}
+
+function speciesFromAsm(name) {
+  const folded = name.toLowerCase().replace(/_/g, "");
+  return SPECIES.find((species) => species.key.replace(/-/g, "") === folded);
+}
+
+function currentBattle() {
+  const block = GUIDE && GUIDE.byCheckpoint[checkpointId];
+  return block && block.battle ? block.battle : null;
+}
+
+function matchupLine() {
+  const battle = currentBattle();
+  if (!battle) return "";
+  const ace = battle.team[battle.team.length - 1];
+  const species = speciesFromAsm(ace.species);
+  if (!species) return "";
+  const helpful = CrystalProgress.helpfulTypes(species.types, DATA.typeChart);
+  const names = helpful.slice(0, 3).map((type) => type[0].toUpperCase() + type.slice(1));
+  const hint = names.length ? `${names.join(", ")} moves help against ${species.name}.` : "";
+  return `<h2>Next fight</h2><p class="why">${esc(battle.trainer)}'s ${esc(species.name)} is next, level ${ace.level}. ${esc(hint)}</p>`;
+}
+
+function renderGuide() {
+  const el = $("view-guide");
+  const block = (GUIDE.byCheckpoint && GUIDE.byCheckpoint[checkpointId]) || { steps: [] };
+  const here = PROGRESS.machines
+    ? Object.entries(PROGRESS.machines).filter(([, info]) => info.checkpoint === checkpointId && info.uses !== "unavailable")
+    : [];
+  const machines = here.map(([code, info]) => {
+    const machine = DATA.machines[code];
+    const move = machine ? moveOf(machine.move) : null;
+    return `<p class="why"><strong>${esc(code)} ${esc(move ? move.name : "")}</strong> · ${esc(info.where)}</p>`;
+  }).join("");
+  const battle = block.battle;
+  let team = "";
+  if (battle) {
+    team = `<h2>${esc(battle.trainer)} · ${esc(battle.place)}</h2>` + battle.team.map((mon) => {
+      const species = speciesFromAsm(mon.species);
+      const types = species ? species.types.map((type) => typeChip(type)).join("") : "";
+      return `<p class="why">Lv ${mon.level} ${esc(species ? species.name : mon.species)} ${types}</p>`;
+    }).join("");
+    const ace = battle.team[battle.team.length - 1];
+    const aceSpecies = speciesFromAsm(ace.species);
+    if (aceSpecies) {
+      const helpful = CrystalProgress.helpfulTypes(aceSpecies.types, DATA.typeChart);
+      team += `<p class="reason">${helpful.slice(0, 4).map((type) => type[0].toUpperCase() + type.slice(1)).join(", ")} moves help against ${esc(aceSpecies.name)}.</p>`;
+    }
+  }
+  const index = CrystalProgress.indexOf(PROGRESS, checkpointId);
+  const next = PROGRESS.checkpoints[index + 1];
+  el.innerHTML = `
+    <p class="why">${esc(PROGRESS.checkpoints[index].detail)}</p>
+    ${(block.steps || []).map((step) => `<p>${esc(step)}</p>`).join("")}
+    ${machines ? `<h2>TMs and HMs here</h2>${machines}` : ""}
+    ${team}
+    <p class="why"><a href="${esc(GUIDE.links.bulbapedia)}" target="_blank" rel="noreferrer">Bulbapedia walkthrough</a> · <a href="${esc(GUIDE.links.gamefaqs)}" target="_blank" rel="noreferrer">GameFAQs guides</a></p>
+    ${next ? `<button class="primary plus" id="advance">I've done this · ${esc(next.name)}</button>` : `<p class="why">This is the last checkpoint.</p>`}
+  `;
+  const advance = $("advance");
+  if (advance) {
+    advance.addEventListener("click", () => {
+      checkpointId = next.id;
+      saveProgress();
+      setView("guide");
+    });
+  }
 }
 
 function loadProgress() {
@@ -628,13 +703,17 @@ function closeSheet() {
 
 async function boot() {
   try {
-    const [dataRes, evoRes, progRes] = await Promise.all([fetch(DATA_URL), fetch(EVO_URL), fetch(PROG_URL)]);
+    const [dataRes, evoRes, progRes, guideRes] = await Promise.all([
+      fetch(DATA_URL), fetch(EVO_URL), fetch(PROG_URL), fetch(GUIDE_URL),
+    ]);
     if (!dataRes.ok) throw new Error(`Could not load ${DATA_URL} (${dataRes.status})`);
     if (!evoRes.ok) throw new Error(`Could not load ${EVO_URL} (${evoRes.status})`);
     if (!progRes.ok) throw new Error(`Could not load ${PROG_URL} (${progRes.status})`);
+    if (!guideRes.ok) throw new Error(`Could not load ${GUIDE_URL} (${guideRes.status})`);
     DATA = await dataRes.json();
     EVOS = (await evoRes.json()).bySpeciesId;
     PROGRESS = await progRes.json();
+    GUIDE = await guideRes.json();
     loadProgress();
     MOVES = DATA.moves;
     SPECIES = DATA.species;

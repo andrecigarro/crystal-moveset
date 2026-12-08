@@ -66,6 +66,10 @@ Checked against pret/pokecrystal commit `96e5274b540c3b7f82be6622c18b6c419ea81f7
 
 A sample that agrees in all three: Flash is Sprout Tower, Swift is Union Cave B1F, Mud-Slap is Falkner's prize, Attract is Whitney's prize, Surf is the Dance Theatre, Thief is Team Rocket HQ B2F. Goldenrod Dept. Store 5F always sells the three punch TMs. Headbutt and Rock Smash join that mart only after their field gifts (`EVENT_GOT_TM02_HEADBUTT`, `EVENT_GOT_TM08_ROCK_SMASH`). Return and Frustration share one Sunday flag, so the player gets one of them, once. TM09 Psych Up is not a Crystal pickup. The move tutor is Bill's father after the Hall of Fame, cited on the Bulbapedia Move Tutor page and Serebii.
 
+## Walkthrough
+
+`app/data/walkthrough.json` is original short steps, not text from GameFAQs or Bulbapedia. Each checkpoint links out to the [Bulbapedia Crystal walkthrough](https://bulbapedia.bulbagarden.net/wiki/Walkthrough:Pok%C3%A9mon_Crystal) and the [GameFAQs Crystal guide list](https://gamefaqs.gamespot.com/gbc/375087-pokemon-crystal-version/faqs). Gym and league teams, with levels, are the first party of each leader in pret/pokecrystal [parties.asm](https://github.com/pret/pokecrystal/blob/96e5274b540c3b7f82be6622c18b6c419ea81f72/data/trainers/parties.asm) at commit `96e5274b`. Types come from the Crystal data already in this repo. Red's team is not included.
+
 ## Other sources evaluated (not bundled)
 
 ### Pokémon Showdown
