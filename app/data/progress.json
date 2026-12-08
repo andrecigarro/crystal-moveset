@@ -14,7 +14,7 @@
     {"id": "ilex", "name": "Ilex Forest", "kind": "story", "detail": "Farfetch'd, the Cut HM, and the gate to Route 34."},
     {"id": "goldenrod", "name": "Goldenrod City", "kind": "story", "detail": "Department store, Game Corner, National Park, and the underground."},
     {"id": "plain", "name": "Plain Badge", "kind": "badge", "detail": "Whitney, Goldenrod Gym. The SquirtBottle comes after this."},
-    {"id": "route-36", "name": "Route 36", "kind": "story", "detail": "Sudowoodo is cleared. The Rock Smash tutor is on the right."},
+    {"id": "route-36", "name": "Route 36", "kind": "story", "detail": "Sudowoodo is cleared. The man who gives TM08 Rock Smash stands to the east."},
     {"id": "ecruteak", "name": "Ecruteak City", "kind": "story", "detail": "Burned Tower, Morty, and the Dance Theatre."},
     {"id": "fog", "name": "Fog Badge", "kind": "badge", "detail": "Morty, Ecruteak Gym."},
     {"id": "olivine", "name": "Olivine City", "kind": "story", "detail": "Routes 38–39, the lighthouse, and Moomoo Farm. Surf is not required to arrive."},
