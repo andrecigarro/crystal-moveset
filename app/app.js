@@ -5,9 +5,15 @@ const STORAGE_KEY = "crystal-moveset-party-v2";
 const LEGACY_KEY = "crystal-moveset-party-v1";
 const DATA_URL = "./data/crystal.json";
 const EVO_URL = "./data/evolutions.json";
+const PROG_URL = "./data/progress.json";
+const PROGRESS_KEY = "crystal-moveset-progress-v1";
+const BAG_KEY = "crystal-moveset-tm-bag-v1";
 
 let DATA = null;
 let EVOS = {};
+let PROGRESS = null;
+let checkpointId = "new-bark";
+let bag = { auto: true, overrides: {} };
 let MOVES = null;
 let SPECIES = [];
 let SPECIES_BY_ID = new Map();
@@ -84,10 +90,10 @@ function setView(name, opts) {
     name = entry.pending[0].kind === "learn" ? "learn" : "evolve";
   }
   view = name;
-  for (const id of ["party", "add", "detail", "learn", "evolve"]) {
+  for (const id of ["party", "add", "detail", "learn", "evolve", "progress"]) {
     $("view-" + id).classList.toggle("hidden", name !== id);
   }
-  $("backBtn").classList.toggle("hidden", name === "party" || name === "add");
+  $("backBtn").classList.toggle("hidden", name === "party" || name === "add" || name === "progress");
   $("tabbar").classList.toggle("hidden", name === "learn" || name === "evolve");
   document.querySelectorAll(".tab").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.view === name);
@@ -106,6 +112,10 @@ function setView(name, opts) {
     renderLearn();
   } else if (name === "evolve") {
     renderEvolve();
+  } else if (name === "progress") {
+    $("screenTitle").textContent = "Progress";
+    $("screenSub").textContent = CrystalProgress.checkpointName(PROGRESS, checkpointId);
+    renderProgress();
   }
 }
 
@@ -264,6 +274,7 @@ function renderDetail() {
     <h2>Coming up</h2>
     ${upcoming.length ? upcoming.map((row) => `<p class="why">Lv ${row.level} · ${esc(moveOf(row.moveId).name)}</p>`).join("") : `<p class="why">No further level-up moves.</p>`}
     ${history.length ? `<h2>Recent choices</h2>${history.map((row) => `<p class="why">${esc(historyText(row))}</p>`).join("")}` : ""}
+    ${tmSection(entry, species)}
   `;
   $("plus").addEventListener("click", () => changeLevel(entry, entry.level + 1));
   $("minus").addEventListener("click", () => changeLevel(entry, entry.level - 1));
@@ -287,6 +298,110 @@ function renderDetail() {
   if (manualBtn) manualBtn.addEventListener("click", () => openManualEvolve(entry, manual));
   el.querySelectorAll("[data-edit]").forEach((btn) => {
     btn.addEventListener("click", () => openMoveEditor(entry, Number(btn.dataset.edit)));
+  });
+}
+
+function tmSection(entry, species) {
+  const result = CrystalProgress.suggestions({
+    advisor: CrystalAdvisor,
+    species,
+    moves: entry.moves,
+    party,
+    checkpointId,
+    bag,
+    data: DATA,
+    progress: PROGRESS,
+    hmMoveIds: HM_MOVES,
+  });
+  const teach = result.teach.slice(0, 3).map((row) => {
+    const move = moveOf(row.moveId);
+    const single = !row.repeatable;
+    const who = row.best && row.best.speciesId !== species.id
+      ? `Single-use: ${row.best.name} benefits more (${row.best.delta}).`
+      : single
+        ? `Single-use. ${row.advice.reason}`
+        : row.advice.reason;
+    return `<p class="why"><strong>${esc(row.code)} ${esc(move.name)}</strong> can be taught now. ${esc(who)}</p>`;
+  }).join("");
+  const later = result.later.map((row) => {
+    const move = moveOf(row.moveId);
+    return `<p class="why">${esc(row.code)} ${esc(move.name)} unlocks at ${esc(row.when)}.</p>`;
+  }).join("");
+  const tutor = result.tutorOpen
+    ? `<p class="why">Bill's father is outside the Goldenrod Game Corner on Wednesday and Saturday.</p>`
+    : "";
+  if (!teach && !later && !tutor) return "";
+  return `<h2>TMs and HMs</h2>${teach}${later}${tutor}`;
+}
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(PROGRESS_KEY);
+    if (raw) checkpointId = JSON.parse(raw).checkpointId || checkpointId;
+  } catch { /* keep default */ }
+  try {
+    const raw = localStorage.getItem(BAG_KEY);
+    if (raw) bag = Object.assign({ auto: true, overrides: {} }, JSON.parse(raw));
+  } catch { /* keep default */ }
+}
+
+function saveProgress() {
+  localStorage.setItem(PROGRESS_KEY, JSON.stringify({ checkpointId }));
+  localStorage.setItem(BAG_KEY, JSON.stringify(bag));
+}
+
+function renderProgress() {
+  const el = $("view-progress");
+  const here = PROGRESS.checkpoints.map((row) => {
+    const current = row.id === checkpointId;
+    return `<button class="move checkpoint ${current ? "current" : ""}" data-cp="${esc(row.id)}">
+      <div class="grow"><div class="name">${esc(row.name)}${current ? " · you are here" : ""}</div><div class="why">${esc(row.detail)}</div></div>
+    </button>`;
+  }).join("");
+  const owned = Object.entries(PROGRESS.machines).filter(([code, info]) => {
+    return CrystalProgress.possession(PROGRESS, code, checkpointId, bag) !== "missing" || CrystalProgress.isReached(PROGRESS, checkpointId, info.checkpoint);
+  });
+  const rows = owned.map(([code, info]) => {
+    const machine = DATA.machines[code];
+    const move = machine ? moveOf(machine.move) : null;
+    const state = CrystalProgress.possession(PROGRESS, code, checkpointId, bag);
+    return `<div class="card">
+      <strong>${esc(code)} ${esc(move ? move.name : "")}</strong>
+      <p class="why">${esc(info.where)}</p>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button data-bag="${esc(code)}" data-state="have" ${state === "have" ? "class=\"primary\"" : ""}>Have</button>
+        <button data-bag="${esc(code)}" data-state="used" ${state === "used" ? "class=\"primary\"" : ""}>Used</button>
+        <button data-bag="${esc(code)}" data-state="missing" ${state === "missing" ? "class=\"primary\"" : ""}>Don't have</button>
+      </div>
+    </div>`;
+  }).join("");
+  el.innerHTML = `
+    <p class="why">Pick the furthest point you've reached. With auto on, TMs up to there count as in the bag until you mark them used or missing.</p>
+    <button id="autoBag" class="${bag.auto ? "primary" : ""}" style="width:100%;margin-bottom:12px">${bag.auto ? "Auto bag: on" : "Auto bag: off"}</button>
+    <h2>Where you are</h2>
+    ${here}
+    <h2>Bag</h2>
+    ${rows || `<p class="why">Nothing at this point yet.</p>`}
+  `;
+  $("autoBag").addEventListener("click", () => {
+    bag.auto = !bag.auto;
+    saveProgress();
+    renderProgress();
+  });
+  el.querySelectorAll("[data-cp]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      checkpointId = btn.dataset.cp;
+      saveProgress();
+      renderProgress();
+    });
+  });
+  el.querySelectorAll("[data-bag]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      bag.overrides = bag.overrides || {};
+      bag.overrides[btn.dataset.bag] = btn.dataset.state;
+      saveProgress();
+      renderProgress();
+    });
   });
 }
 
@@ -513,11 +628,14 @@ function closeSheet() {
 
 async function boot() {
   try {
-    const [dataRes, evoRes] = await Promise.all([fetch(DATA_URL), fetch(EVO_URL)]);
+    const [dataRes, evoRes, progRes] = await Promise.all([fetch(DATA_URL), fetch(EVO_URL), fetch(PROG_URL)]);
     if (!dataRes.ok) throw new Error(`Could not load ${DATA_URL} (${dataRes.status})`);
     if (!evoRes.ok) throw new Error(`Could not load ${EVO_URL} (${evoRes.status})`);
+    if (!progRes.ok) throw new Error(`Could not load ${PROG_URL} (${progRes.status})`);
     DATA = await dataRes.json();
     EVOS = (await evoRes.json()).bySpeciesId;
+    PROGRESS = await progRes.json();
+    loadProgress();
     MOVES = DATA.moves;
     SPECIES = DATA.species;
     SPECIES_BY_ID = new Map(SPECIES.map((species) => [species.id, species]));

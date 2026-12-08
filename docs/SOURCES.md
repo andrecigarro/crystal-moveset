@@ -56,6 +56,16 @@ Checked against pret/pokecrystal commit `96e5274b540c3b7f82be6622c18b6c419ea81f7
 
 `app/data/evolutions.json` is extracted from [data/pokemon/evos_attacks.asm](https://github.com/pret/pokecrystal/blob/96e5274b540c3b7f82be6622c18b6c419ea81f72/data/pokemon/evos_attacks.asm) by `scripts/build_evolutions.py`. Species ids are that file's constants, which are National Dex numbers. Cyndaquil evolves at 14 and Quilava at 36, matching the asm. Level-up learnsets in `crystal.json` were already checked against the same file (Cyndaquil's Ember at 12 and Flame Wheel at 27; Quilava's Quick Attack at 21 and Flame Wheel at 31).
 
+## TM, HM, and tutor availability
+
+`app/data/progress.json` lists every Crystal TM and HM. Locations were checked against:
+
+- [Bulbapedia's Generation II TM/HM list](https://bulbapedia.bulbagarden.net/wiki/List_of_TM_and_HM_locations_in_Generation_II)
+- [Serebii's Crystal TM/HM page](https://www.serebii.net/crystal/tmhm.shtml)
+- pret/pokecrystal commit `96e5274b` map scripts and [marts.asm](https://github.com/pret/pokecrystal/blob/96e5274b540c3b7f82be6622c18b6c419ea81f72/data/items/marts.asm)
+
+A sample that agrees in all three: Flash is Sprout Tower, Swift is Union Cave B1F, Mud-Slap is Falkner's prize, Attract is Whitney's prize, Surf is the Dance Theatre, Thief is Team Rocket HQ B2F. Goldenrod Dept. Store 5F always sells the three punch TMs. Headbutt and Rock Smash join that mart only after their field gifts (`EVENT_GOT_TM02_HEADBUTT`, `EVENT_GOT_TM08_ROCK_SMASH`). Return and Frustration share one Sunday flag, so the player gets one of them, once. TM09 Psych Up is not a Crystal pickup. The move tutor is Bill's father after the Hall of Fame, cited on the Bulbapedia Move Tutor page and Serebii.
+
 ## Other sources evaluated (not bundled)
 
 ### Pokémon Showdown
