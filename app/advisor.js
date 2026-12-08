@@ -27,21 +27,38 @@
     return !!move && move.category !== "status" && species.types.includes(move.type);
   }
 
-  function coverageScore(species, move, chart) {
-    if (!move || move.category === "status" || !move.type) return 0;
-    const stabTypes = species.types;
-    let bonus = 0;
-    const row = chart[move.type] || {};
-    for (const target of Object.keys(row)) {
-      const mul = row[target] || 100;
-      const stabBest = Math.max(...stabTypes.map((st) => (chart[st] && chart[st][target]) || 100));
-      if (mul >= 200 && stabBest < 200) bonus += 2;
-      if (mul >= 200 && stabBest <= 50) bonus += 2;
-    }
-    return bonus;
+  function matchup(move, target, chart) {
+    const row = (move && chart[move.type]) || {};
+    const value = row[target];
+    return value == null ? 100 : value;
   }
 
-  function scoreMove(species, move, chart) {
+  /* Coverage is against the other damaging moves in the candidate set.
+     Species typing is not offensive coverage: Steel on Magnemite does nothing
+     here unless a Steel move is actually in the set.
+     +2 for a new super-effective type, and +2 when the rest of the set is
+     immune or resisted and this move hits that type at least neutrally. */
+  function coverageDetail(move, others, chart) {
+    const superEffective = [];
+    const answersWall = [];
+    if (!move || move.category === "status" || !move.type) {
+      return { bonus: 0, superEffective, answersWall };
+    }
+    const damaging = (others || []).filter((other) => other && other.category !== "status" && other !== move);
+    for (const target of Object.keys(chart)) {
+      const mine = matchup(move, target, chart);
+      if (!damaging.length) {
+        if (mine >= 200) superEffective.push(target);
+        continue;
+      }
+      const rest = Math.max(...damaging.map((other) => matchup(other, target, chart)));
+      if (mine >= 200 && rest < 200) superEffective.push(target);
+      if (rest <= 50 && mine >= 100) answersWall.push(target);
+    }
+    return { bonus: (superEffective.length + answersWall.length) * 2, superEffective, answersWall };
+  }
+
+  function scoreMove(species, move, chart, others) {
     if (!move) return 0;
     if (move.category === "status") return UTILITY_KEYS.has(move.key) ? 55 : 20;
     let power = expectedPower(move);
@@ -49,7 +66,7 @@
     const prefersSpecial = (species.baseStats.spa || 0) >= (species.baseStats.atk || 0);
     if (move.category === "special" && prefersSpecial) power *= 1.08;
     if (move.category === "physical" && !prefersSpecial) power *= 1.08;
-    return power + coverageScore(species, move, chart) * 8;
+    return power + coverageDetail(move, others || [], chart).bonus * 8;
   }
 
   function superEffectiveTypes(move, chart) {
@@ -167,7 +184,66 @@
   }
 
   function setScore(species, moveIds, moveById, chart) {
-    return moveIds.reduce((total, id) => total + (id ? scoreMove(species, moveById[id], chart) : 0), 0);
+    const moves = moveIds.map((id) => (id ? moveById[id] : null)).filter(Boolean);
+    const damaging = moves.filter((move) => move.category !== "status");
+    return moves.reduce((total, move) => {
+      const others = damaging.filter((other) => other !== move);
+      return total + scoreMove(species, move, chart, others);
+    }, 0);
+  }
+
+  /* Full-set picker. Same order as the original recommender (STAB, then a
+     different attacking type, then utility, then the best remaining move).
+     Coverage is rescored against the damaging moves already chosen. */
+  function recommendSet(species, pool, chart) {
+    const picked = [];
+    function score(item) {
+      const move = item.move;
+      const others = picked.map((row) => row.move);
+      let scoreValue = 0;
+      const reasons = [];
+      let cover = null;
+      if (move.category === "status") {
+        scoreValue = UTILITY_KEYS.has(move.key) ? 55 : 20;
+        if (UTILITY_KEYS.has(move.key)) reasons.push("utility");
+      } else {
+        let power = expectedPower(move);
+        if (isStab(species, move)) {
+          power *= 1.5;
+          reasons.push("STAB");
+        }
+        const prefersSpecial = (species.baseStats.spa || 0) >= (species.baseStats.atk || 0);
+        if (move.category === "special" && prefersSpecial) power *= 1.08;
+        if (move.category === "physical" && !prefersSpecial) power *= 1.08;
+        cover = coverageDetail(move, others, chart);
+        if (cover.bonus) reasons.push("coverage");
+        scoreValue = power + cover.bonus * 8;
+        if (item.source === "level-up") scoreValue += 3;
+        if (item.source === "hm" && !isStab(species, move) && power < 80) {
+          scoreValue -= 15;
+          reasons.push("HM");
+        }
+      }
+      return { ...item, score: scoreValue, reasons, cover };
+    }
+    function take(pred, force) {
+      const ranked = pool.map(score).sort((a, b) => b.score - a.score);
+      for (const item of ranked) {
+        if (picked.find((row) => row.move.id === item.move.id)) continue;
+        if (!pred(item)) continue;
+        const typeTaken = picked.some((row) => row.move.category !== "status" && row.move.type === item.move.type);
+        if (!force && item.move.category !== "status" && typeTaken && picked.length < 3) continue;
+        picked.push(item);
+        return item;
+      }
+      return null;
+    }
+    take((item) => item.move.category !== "status" && isStab(species, item.move), true);
+    take((item) => item.move.category !== "status" && !isStab(species, item.move));
+    const utility = take((item) => item.move.category === "status" && UTILITY_KEYS.has(item.move.key));
+    if (!utility) take((item) => item.move.category !== "status");
+    take(() => true, true);
+    return { picked };
   }
 
   function adviseLearn(ctx) {
@@ -295,7 +371,9 @@
   root.CrystalAdvisor = {
     UTILITY_KEYS,
     expectedPower,
+    coverageDetail,
     scoreMove,
+    recommendSet,
     defaultMoves,
     movesAtExactLevel,
     planLevelUp,
