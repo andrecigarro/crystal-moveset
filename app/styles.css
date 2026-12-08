@@ -217,6 +217,27 @@ h2 { font-size: 0.95rem; margin: 18px 0 8px; color: var(--muted); text-transform
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
+details.area { scroll-margin-top: 72px; }
+details.area, details.fold {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 0 0 8px;
+  overflow: hidden;
+}
+details.area.here { border-color: var(--accent); }
+details.area > summary, details.fold > summary {
+  cursor: pointer;
+  min-height: 48px;
+  padding: 12px 14px;
+  font-weight: 650;
+  list-style: none;
+}
+details.area > summary::-webkit-details-marker,
+details.fold > summary::-webkit-details-marker { display: none; }
+details .body { padding: 0 14px 12px; }
+details .body p { overflow-wrap: anywhere; margin: 0 0 6px; }
+details.fold > summary { font-size: 0.9rem; color: var(--muted); min-height: 40px; }
 .picked { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .move .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 .statline { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.82rem; }

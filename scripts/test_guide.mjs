@@ -11,7 +11,7 @@ vm.runInContext(fs.readFileSync(path.join(root, "app/progress.js"), "utf8"), con
 const Progress = context.CrystalProgress;
 const data = JSON.parse(fs.readFileSync(path.join(root, "app/data/crystal.json"), "utf8"));
 const progress = JSON.parse(fs.readFileSync(path.join(root, "app/data/progress.json"), "utf8"));
-const guide = JSON.parse(fs.readFileSync(path.join(root, "app/data/walkthrough.json"), "utf8"));
+const guide = JSON.parse(fs.readFileSync(path.join(root, "app/data/guide.json"), "utf8"));
 
 let failed = 0;
 function check(name, cond, detail) {
@@ -22,34 +22,52 @@ function check(name, cond, detail) {
   }
 }
 
-function species(asm) {
-  const folded = asm.toLowerCase().replace(/_/g, "");
-  return data.species.find((row) => row.key.replace(/-/g, "") === folded);
+const names = new Set(data.species.map((row) => row.key.replace(/-/g, "")));
+function known(symbol) {
+  return names.has(symbol.toLowerCase().replace(/_/g, ""));
 }
 
-for (const id of progress.checkpoints.map((row) => row.id)) {
-  check("guide has " + id, !!guide.byCheckpoint[id] && guide.byCheckpoint[id].steps.length > 0);
+check("guide has steps", guide.steps.length > 20, String(guide.steps.length));
+const badges = progress.checkpoints.filter((row) => row.kind === "badge").map((row) => row.id);
+check("16 badges exist", badges.length === 16);
+for (const badge of badges) {
+  check("badge " + badge + " is a guide step", guide.steps.some((step) => step.progress === badge));
 }
-const falkner = guide.byCheckpoint.zephyr.battle;
-check("Falkner's ace is Pidgeotto at 9", falkner.team[1].species === "PIDGEOTTO" && falkner.team[1].level === 9);
-const pidgeotto = species("PIDGEOTTO");
-const flyingHelp = Progress.helpfulTypes(pidgeotto.types, data.typeChart);
-check("Fighting is not a clean answer to Pidgeotto", !flyingHelp.includes("fighting"), flyingHelp.join(","));
-check("Rock helps against Pidgeotto", flyingHelp.includes("rock"));
-const whitney = guide.byCheckpoint.plain.battle;
-const miltank = species(whitney.team[whitney.team.length - 1].species);
-check("Whitney's ace is Miltank at 20", whitney.team[1].level === 20 && miltank.key === "miltank");
-check("Fighting helps against Miltank", Progress.helpfulTypes(miltank.types, data.typeChart).includes("fighting"));
-for (const block of Object.values(guide.byCheckpoint)) {
-  if (!block.battle) continue;
-  for (const mon of block.battle.team) {
-    check(block.battle.trainer + " " + mon.species + " resolves", !!species(mon.species));
+const checkpointIds = new Set(progress.checkpoints.map((row) => row.id));
+for (const step of guide.steps) {
+  check(step.id + " has a next direction", typeof step.next === "string" && step.next.length > 0);
+  check(step.id + " progress matches progress.json", checkpointIds.has(step.progress), step.progress);
+  for (const map of step.maps) {
+    for (const item of map.items) {
+      check(step.id + " item " + item.name, item.name && item.kind && item.where && item.item);
+    }
+    for (const trainer of map.trainers) {
+      check(step.id + " trainer " + trainer.id, trainer.team && trainer.team.length > 0, trainer.id);
+      for (const mon of trainer.team) {
+        check(trainer.id + " " + mon.symbol, mon.level > 0 && known(mon.symbol), mon.symbol);
+      }
+    }
+    for (const mon of map.wild) {
+      check(step.id + " wild " + mon.symbol, mon.min > 0 && mon.max >= mon.min && known(mon.symbol) && mon.time, mon.symbol);
+    }
   }
 }
-check("guide links out instead of embedding a full FAQ", guide.links.bulbapedia.includes("bulbapedia") && guide.links.gamefaqs.includes("gamefaqs"));
+
+const route30 = guide.steps.find((step) => step.id === "route-30");
+const route30map = route30.maps.find((map) => map.id === "ROUTE_30");
+check("Route 30 has the Antidote ball", route30map.items.some((item) => item.item === "ANTIDOTE" && item.kind === "ball"));
+const falkner = guide.steps.find((step) => step.id === "zephyr").maps[0].trainers.find((trainer) => trainer.id === "FALKNER1");
+check("Falkner's Pidgeotto is level 9", falkner.team.some((mon) => mon.symbol === "PIDGEOTTO" && mon.level === 9));
+const pidgeotto = data.species.find((row) => row.key === "pidgeotto");
+check("Fighting is not a clean answer to Pidgeotto", !Progress.helpfulTypes(pidgeotto.types, data.typeChart).includes("fighting"));
+const whitney = guide.steps.find((step) => step.id === "plain").maps[0].trainers.find((trainer) => trainer.id === "WHITNEY1");
+const miltank = whitney.team[whitney.team.length - 1];
+check("Whitney's Miltank is level 20", miltank.symbol === "MILTANK" && miltank.level === 20);
+const miltankTypes = data.species.find((row) => row.key === "miltank").types;
+check("Fighting helps against Miltank", Progress.helpfulTypes(miltankTypes, data.typeChart).includes("fighting"));
 
 if (failed) {
   console.error(failed + " failed");
   process.exit(1);
 }
-console.log("all guide checks passed");
+console.log("all guide checks passed", guide.steps.length, "steps");
