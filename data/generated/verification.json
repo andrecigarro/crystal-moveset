@@ -37,7 +37,70 @@
     "Ice Beam",
     "Thunderbolt"
   ],
-  "magnemiteTypes": [
-    "electric"
-  ]
+  "types": {
+    "magnemite": [
+      "electric",
+      "steel"
+    ],
+    "magneton": [
+      "electric",
+      "steel"
+    ],
+    "clefairy": [
+      "normal"
+    ],
+    "clefable": [
+      "normal"
+    ],
+    "jigglypuff": [
+      "normal"
+    ],
+    "wigglytuff": [
+      "normal"
+    ],
+    "mr-mime": [
+      "psychic"
+    ],
+    "cleffa": [
+      "normal"
+    ],
+    "igglybuff": [
+      "normal"
+    ],
+    "togepi": [
+      "normal"
+    ],
+    "togetic": [
+      "normal",
+      "flying"
+    ],
+    "marill": [
+      "water"
+    ],
+    "azumarill": [
+      "water"
+    ],
+    "snubbull": [
+      "normal"
+    ],
+    "granbull": [
+      "normal"
+    ],
+    "forretress": [
+      "bug",
+      "steel"
+    ],
+    "steelix": [
+      "steel",
+      "ground"
+    ],
+    "scizor": [
+      "bug",
+      "steel"
+    ],
+    "skarmory": [
+      "steel",
+      "flying"
+    ]
+  }
 }

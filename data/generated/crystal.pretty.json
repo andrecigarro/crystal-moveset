@@ -20348,7 +20348,8 @@
       "key": "magnemite",
       "name": "Magnemite",
       "types": [
-        "electric"
+        "electric",
+        "steel"
       ],
       "baseStats": {
         "hp": 25,
@@ -20495,16 +20496,15 @@
           }
         ],
         "egg": []
-      },
-      "typeNote": "PokeAPI past_types only tags generation-i; Magnemite was Electric-only through Gen III.",
-      "typeSource": "https://bulbapedia.bulbagarden.net/wiki/Magnemite_(Pok%C3%A9mon)"
+      }
     },
     {
       "id": 82,
       "key": "magneton",
       "name": "Magneton",
       "types": [
-        "electric"
+        "electric",
+        "steel"
       ],
       "baseStats": {
         "hp": 50,
@@ -20668,9 +20668,7 @@
           }
         ],
         "egg": []
-      },
-      "typeNote": "PokeAPI past_types only tags generation-i; Magneton was Electric-only through Gen III.",
-      "typeSource": "https://bulbapedia.bulbagarden.net/wiki/Magneton_(Pok%C3%A9mon)"
+      }
     },
     {
       "id": 83,

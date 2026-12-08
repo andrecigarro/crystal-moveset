@@ -35,14 +35,15 @@ Current `moves.csv` values are *latest generation*. Do not use them raw for Crys
 5. **Category (Gen II–III):** not the modern per-move `damage_class`. Physical vs special is taken from the move’s **type** (`types.csv` `damage_class_id`). Status moves stay status.
 6. **Hidden Power:** current games use power 60. In Gen II the power (and type) depend on DVs. The build script stores `power: null` and `variablePower: true` rather than publishing 60 or a placeholder 1 from the changelog.
 
-### Known typing gap (documented correction)
+### Typings (no Magnemite override)
 
-`pokemon_types_past.csv` lists Magnemite and Magneton as Electric-only only under generation I, but they remained pure Electric through generation III (Steel was added in Gen IV). The script applies that correction and cites:
+`pokemon_types_past.generation_id` is the last generation in which the listed typing applied. The build keeps a past row when that generation is still at or after Gen II.
 
-- https://bulbapedia.bulbagarden.net/wiki/Magnemite_(Pok%C3%A9mon)
-- https://bulbapedia.bulbagarden.net/wiki/Magneton_(Pok%C3%A9mon)
+- Magnemite and Magneton are Electric-only in that table only for generation I. Their current types are Electric/Steel, which is the Crystal typing: Steel was introduced in Gen II and both species gained it then. An earlier override forced them back to Electric-only on the incorrect claim that Steel was added in Gen IV. That override is gone. The build fails if either species is not Electric/Steel.
+- Fairy was added in Gen VI. Past rows with `generation_id` 5 (Clefairy, Jigglypuff, Togepi, Marill, Snubbull, Mr. Mime, and their relatives) still apply, so those species are not Fairy in the Crystal data.
+- Gen II Steel Pokémon (Forretress, Steelix, Scizor, Skarmory) keep Steel. Nothing in the build removes it.
 
-Fairy typings are already reversed correctly via past types (generation 5).
+Citations: [Magnemite](https://bulbapedia.bulbagarden.net/wiki/Magnemite_(Pok%C3%A9mon)), [Magneton](https://bulbapedia.bulbagarden.net/wiki/Magneton_(Pok%C3%A9mon)).
 
 ## Other sources evaluated (not bundled)
 
