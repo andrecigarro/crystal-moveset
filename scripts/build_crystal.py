@@ -24,6 +24,8 @@ CRYSTAL_VG_ID = 4
 GENERATION = 2
 POKEAPI_COMMIT = "5787c890a4d0650e4c624bf1d17e5e7286b4500c"
 POKEAPI_COMMIT_DATE = "2026-12-03"
+# pret/pokecrystal snapshot read by scripts/build_guide.py.
+POKECRYSTAL_COMMIT = "96e5274b540c3b7f82be6622c18b6c419ea81f72"
 
 # In Gen 2–3, damage category follows type, not the per-move Gen 4+ split.
 # Source: types.csv damage_class_id (2=physical, 3=special). Status is per-move.

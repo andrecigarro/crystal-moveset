@@ -68,7 +68,7 @@ A sample that agrees in all three: Flash is Sprout Tower, Swift is Union Cave B1
 
 ## Walkthrough
 
-`app/data/walkthrough.json` is original short steps, not text from GameFAQs or Bulbapedia. Each checkpoint links out to the [Bulbapedia Crystal walkthrough](https://bulbapedia.bulbagarden.net/wiki/Walkthrough:Pok%C3%A9mon_Crystal) and the [GameFAQs Crystal guide list](https://gamefaqs.gamespot.com/gbc/375087-pokemon-crystal-version/faqs). Gym and league teams, with levels, are the first party of each leader in pret/pokecrystal [parties.asm](https://github.com/pret/pokecrystal/blob/96e5274b540c3b7f82be6622c18b6c419ea81f72/data/trainers/parties.asm) at commit `96e5274b`. Types come from the Crystal data already in this repo. Red's team is not included.
+`app/data/guide.json` is built by `scripts/build_guide.py` from pret/pokecrystal commit `POKECRYSTAL_COMMIT` in `scripts/build_crystal.py` (`96e5274b`). Map scripts supply item balls, hidden items, gifts, NPCs, and trainers. `parties.asm` supplies levels. `marts.asm` supplies shops. `data/wild` supplies grass by morning, day, and night, and surf encounters. The step order and the "next" sentences are the only hand-written part (`scripts/guide_steps.json`). Nothing is copied from a published walkthrough.
 
 ## Other sources evaluated (not bundled)
 

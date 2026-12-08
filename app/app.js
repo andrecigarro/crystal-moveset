@@ -6,7 +6,7 @@ const LEGACY_KEY = "crystal-moveset-party-v1";
 const DATA_URL = "./data/crystal.json";
 const EVO_URL = "./data/evolutions.json";
 const PROG_URL = "./data/progress.json";
-const GUIDE_URL = "./data/walkthrough.json";
+const GUIDE_URL = "./data/guide.json";
 const PROGRESS_KEY = "crystal-moveset-progress-v1";
 const BAG_KEY = "crystal-moveset-tm-bag-v1";
 
@@ -345,73 +345,131 @@ function speciesFromAsm(name) {
   return SPECIES.find((species) => species.key.replace(/-/g, "") === folded);
 }
 
-function currentBattle() {
-  const block = GUIDE && GUIDE.byCheckpoint[checkpointId];
-  return block && block.battle ? block.battle : null;
+let guideStepId = "";
+
+function guideSteps() {
+  return (GUIDE && GUIDE.steps) || [];
+}
+
+function stepIndexFromProgress() {
+  const steps = guideSteps();
+  const saved = steps.findIndex((step) => step.id === guideStepId);
+  const current = CrystalProgress.indexOf(PROGRESS, checkpointId);
+  if (saved >= 0 && CrystalProgress.indexOf(PROGRESS, steps[saved].progress) === current) return saved;
+  const exact = steps.findIndex((step) => step.progress === checkpointId);
+  if (exact >= 0) return exact;
+  let fallback = 0;
+  steps.forEach((step, index) => {
+    if (CrystalProgress.indexOf(PROGRESS, step.progress) <= current) fallback = index;
+  });
+  return fallback;
+}
+
+function flattenTrainers(step) {
+  const rows = [];
+  for (const map of step.maps) {
+    for (const trainer of map.trainers) rows.push(trainer);
+  }
+  return rows;
+}
+
+function currentAce() {
+  const step = guideSteps()[stepIndexFromProgress()];
+  if (!step) return null;
+  const leaders = flattenTrainers(step).filter((trainer) => trainer.team && trainer.team.length);
+  const leader = leaders.find((trainer) => /GYM|FALKNER|WHITNEY|BUGSY|MORTY|CHUCK|JASMINE|PRYCE|CLAIR|BROCK|MISTY|BLAINE|RED/i.test(trainer.id + trainer.class + trainer.name)) || leaders[leaders.length - 1];
+  if (!leader) return null;
+  const ace = leader.team[leader.team.length - 1];
+  return { trainer: leader.name, ace };
 }
 
 function matchupLine() {
-  const battle = currentBattle();
-  if (!battle) return "";
-  const ace = battle.team[battle.team.length - 1];
-  const species = speciesFromAsm(ace.species);
+  const fight = currentAce();
+  if (!fight) return "";
+  const species = speciesFromAsm(fight.ace.symbol || fight.ace.species);
   if (!species) return "";
   const helpful = CrystalProgress.helpfulTypes(species.types, DATA.typeChart);
   const names = helpful.slice(0, 3).map((type) => type[0].toUpperCase() + type.slice(1));
   const hint = names.length ? `${names.join(", ")} moves help against ${species.name}.` : "";
-  return `<h2>Next fight</h2><p class="why">${esc(battle.trainer)}'s ${esc(species.name)} is next, level ${ace.level}. ${esc(hint)}</p>`;
+  return `<h2>Next fight</h2><p class="why">${esc(fight.trainer)}'s ${esc(species.name)} is next, level ${fight.ace.level}. ${esc(hint)}</p>`;
+}
+
+function levelText(mon) {
+  return mon.min === mon.max ? `Lv ${mon.min}` : `Lv ${mon.min}–${mon.max}`;
 }
 
 function renderGuide() {
   const el = $("view-guide");
-  const block = (GUIDE.byCheckpoint && GUIDE.byCheckpoint[checkpointId]) || { steps: [] };
-  const here = PROGRESS.machines
-    ? Object.entries(PROGRESS.machines).filter(([, info]) => info.checkpoint === checkpointId && info.uses !== "unavailable")
-    : [];
-  const machines = here.map(([code, info]) => {
-    const machine = DATA.machines[code];
-    const move = machine ? moveOf(machine.move) : null;
-    return `<p class="why"><strong>${esc(code)} ${esc(move ? move.name : "")}</strong> · ${esc(info.where)}</p>`;
+  const steps = guideSteps();
+  const here = stepIndexFromProgress();
+  guideStepId = steps[here] ? steps[here].id : "";
+  const blocks = steps.map((step, index) => {
+    const items = step.maps.flatMap((map) => map.items.map((item) => `${item.name}${item.note ? " (" + item.note + ")" : ""} · ${item.kind} · ${item.where}`));
+    const npcs = step.maps.flatMap((map) => map.npcs.map((npc) => {
+      const label = npc.script
+        .replace(/Script$/, "")
+        .replace(/_/g, " ")
+        .replace(/([a-z])([A-Z])/g, "$1 $2")
+        .replace(/([A-Za-z])(\d)/g, "$1 $2")
+        .replace(/(\d)([A-Za-z])/g, "$1 $2");
+      return `${label}${npc.tags.length ? " · " + npc.tags.join(", ") : ""} · ${npc.where}`;
+    }));
+    const trainers = step.maps.flatMap((map) => map.trainers.map((trainer) => {
+      const team = trainer.team.map((mon) => `${mon.species} ${mon.level}`).join(", ");
+      return `${trainer.name}: ${team} · ${trainer.where}${trainer.phone ? " · phone number" : ""}`;
+    }));
+    const wild = step.maps.flatMap((map) => map.wild.map((mon) => `${mon.species} ${levelText(mon)} · ${mon.time}`));
+    const shops = step.maps.flatMap((map) => map.marts.map((mart) => mart.items.join(", ")));
+    const section = (title, rows) => rows.length
+      ? `<details class="fold"><summary>${title} (${rows.length})</summary><div class="body">${rows.map((row) => `<p class="where">${esc(row)}</p>`).join("")}</div></details>`
+      : "";
+    return `<details class="area ${index === here ? "here" : ""}" id="step-${esc(step.id)}" ${index === here ? "open" : ""}>
+      <summary>${esc(step.title)}${index === here ? " · you are here" : ""}</summary>
+      <div class="body">
+        <p>${esc(step.next)}</p>
+        ${(step.gates || []).map((gate) => `<p class="why">${esc(gate)}</p>`).join("")}
+        ${index === here && steps[index + 1] ? `<button class="primary" data-done="${index}">Mark step done</button>` : ""}
+        ${section("Items", items)}
+        ${section("NPCs", npcs)}
+        ${section("Trainers", trainers)}
+        ${section("Wild", wild)}
+        ${section("Shop", shops)}
+      </div>
+    </details>`;
   }).join("");
-  const battle = block.battle;
-  let team = "";
-  if (battle) {
-    team = `<h2>${esc(battle.trainer)} · ${esc(battle.place)}</h2>` + battle.team.map((mon) => {
-      const species = speciesFromAsm(mon.species);
-      const types = species ? species.types.map((type) => typeChip(type)).join("") : "";
-      return `<p class="why">Lv ${mon.level} ${esc(species ? species.name : mon.species)} ${types}</p>`;
-    }).join("");
-    const ace = battle.team[battle.team.length - 1];
-    const aceSpecies = speciesFromAsm(ace.species);
-    if (aceSpecies) {
-      const helpful = CrystalProgress.helpfulTypes(aceSpecies.types, DATA.typeChart);
-      team += `<p class="reason">${helpful.slice(0, 4).map((type) => type[0].toUpperCase() + type.slice(1)).join(", ")} moves help against ${esc(aceSpecies.name)}.</p>`;
-    }
-  }
-  const index = CrystalProgress.indexOf(PROGRESS, checkpointId);
-  const next = PROGRESS.checkpoints[index + 1];
-  el.innerHTML = `
-    <p class="why">${esc(PROGRESS.checkpoints[index].detail)}</p>
-    ${(block.steps || []).map((step) => `<p>${esc(step)}</p>`).join("")}
-    ${machines ? `<h2>TMs and HMs here</h2>${machines}` : ""}
-    ${team}
-    <p class="why"><a href="${esc(GUIDE.links.bulbapedia)}" target="_blank" rel="noreferrer">Bulbapedia walkthrough</a> · <a href="${esc(GUIDE.links.gamefaqs)}" target="_blank" rel="noreferrer">GameFAQs guides</a></p>
-    ${next ? `<button class="primary plus" id="advance">I've done this · ${esc(next.name)}</button>` : `<p class="why">This is the last checkpoint.</p>`}
-  `;
-  const advance = $("advance");
-  if (advance) {
-    advance.addEventListener("click", () => {
-      checkpointId = next.id;
-      saveProgress();
-      setView("guide");
+  el.innerHTML = `<button class="primary" id="jumpHere" style="width:100%;margin-bottom:10px">Jump to current step</button>${blocks}`;
+  const jump = $("jumpHere");
+  if (jump) {
+    jump.addEventListener("click", () => {
+      const node = document.getElementById("step-" + guideStepId);
+      if (node) node.scrollIntoView({ block: "start" });
     });
   }
+  el.querySelectorAll("[data-done]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const index = Number(btn.dataset.done);
+      const next = steps[index + 1];
+      if (!next) return;
+      guideStepId = next.id;
+      const nextAt = CrystalProgress.indexOf(PROGRESS, next.progress);
+      const now = CrystalProgress.indexOf(PROGRESS, checkpointId);
+      if (nextAt > now) checkpointId = next.progress;
+      saveProgress();
+      setView("guide");
+      const node = document.getElementById("step-" + guideStepId);
+      if (node) node.scrollIntoView({ block: "start" });
+    });
+  });
 }
 
 function loadProgress() {
   try {
     const raw = localStorage.getItem(PROGRESS_KEY);
-    if (raw) checkpointId = JSON.parse(raw).checkpointId || checkpointId;
+    if (raw) {
+      const saved = JSON.parse(raw);
+      checkpointId = saved.checkpointId || checkpointId;
+      guideStepId = saved.stepId || "";
+    }
   } catch { /* keep default */ }
   try {
     const raw = localStorage.getItem(BAG_KEY);
@@ -420,7 +478,7 @@ function loadProgress() {
 }
 
 function saveProgress() {
-  localStorage.setItem(PROGRESS_KEY, JSON.stringify({ checkpointId }));
+  localStorage.setItem(PROGRESS_KEY, JSON.stringify({ checkpointId, stepId: guideStepId }));
   localStorage.setItem(BAG_KEY, JSON.stringify(bag));
 }
 
