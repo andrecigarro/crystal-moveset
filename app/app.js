@@ -346,6 +346,8 @@ function speciesFromAsm(name) {
 }
 
 let guideStepId = "";
+const WALK_KEY = "crystal-moveset-walk-v1";
+let walkTicks = {};
 
 function guideSteps() {
   return (GUIDE && GUIDE.steps) || [];
@@ -405,29 +407,28 @@ function renderGuide() {
   guideStepId = steps[here] ? steps[here].id : "";
   const blocks = steps.map((step, index) => {
     const items = step.maps.flatMap((map) => map.items.map((item) => `${item.name}${item.note ? " (" + item.note + ")" : ""} · ${item.kind} · ${item.where}`));
-    const npcs = step.maps.flatMap((map) => map.npcs.map((npc) => {
-      const label = npc.script
-        .replace(/Script$/, "")
-        .replace(/_/g, " ")
-        .replace(/([a-z])([A-Z])/g, "$1 $2")
-        .replace(/([A-Za-z])(\d)/g, "$1 $2")
-        .replace(/(\d)([A-Za-z])/g, "$1 $2");
-      return `${label}${npc.tags.length ? " · " + npc.tags.join(", ") : ""} · ${npc.where}`;
-    }));
+    const npcs = step.maps.flatMap((map) => map.npcs.map((npc) => `${npc.name} · ${npc.where}${npc.line ? " — " + npc.line : ""}`));
     const trainers = step.maps.flatMap((map) => map.trainers.map((trainer) => {
       const team = trainer.team.map((mon) => `${mon.species} ${mon.level}`).join(", ");
-      return `${trainer.name}: ${team} · ${trainer.where}${trainer.phone ? " · phone number" : ""}`;
+      const extra = trainer.line ? " — " + trainer.line : "";
+      return `${trainer.name}: ${team} · ${trainer.where}${trainer.phone ? " · phone number" : ""}${extra}`;
     }));
     const wild = step.maps.flatMap((map) => map.wild.map((mon) => `${mon.species} ${levelText(mon)} · ${mon.time}`));
     const shops = step.maps.flatMap((map) => map.marts.map((mart) => mart.items.join(", ")));
     const section = (title, rows) => rows.length
       ? `<details class="fold"><summary>${title} (${rows.length})</summary><div class="body">${rows.map((row) => `<p class="where">${esc(row)}</p>`).join("")}</div></details>`
       : "";
+    const ticks = walkTicks[step.id] || {};
+    const walk = (step.walk || []).map((row, rowIndex) => {
+      const checked = ticks[rowIndex] ? "checked" : "";
+      return `<label class="walk-row"><input type="checkbox" data-walk="${esc(step.id)}" data-i="${rowIndex}" ${checked}><span>${rowIndex + 1}. ${esc(row.text)}</span></label>`;
+    }).join("");
     return `<details class="area ${index === here ? "here" : ""}" id="step-${esc(step.id)}" ${index === here ? "open" : ""}>
       <summary>${esc(step.title)}${index === here ? " · you are here" : ""}</summary>
       <div class="body">
         <p>${esc(step.next)}</p>
         ${(step.gates || []).map((gate) => `<p class="why">${esc(gate)}</p>`).join("")}
+        ${walk}
         ${index === here && steps[index + 1] ? `<button class="primary" data-done="${index}">Mark step done</button>` : ""}
         ${section("Items", items)}
         ${section("NPCs", npcs)}
@@ -445,6 +446,14 @@ function renderGuide() {
       if (node) node.scrollIntoView({ block: "start" });
     });
   }
+  el.querySelectorAll("[data-walk]").forEach((box) => {
+    box.addEventListener("change", () => {
+      const id = box.dataset.walk;
+      walkTicks[id] = walkTicks[id] || {};
+      walkTicks[id][box.dataset.i] = box.checked;
+      localStorage.setItem(WALK_KEY, JSON.stringify(walkTicks));
+    });
+  });
   el.querySelectorAll("[data-done]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const index = Number(btn.dataset.done);
@@ -463,6 +472,9 @@ function renderGuide() {
 }
 
 function loadProgress() {
+  try {
+    walkTicks = JSON.parse(localStorage.getItem(WALK_KEY) || "{}") || {};
+  } catch { walkTicks = {}; }
   try {
     const raw = localStorage.getItem(PROGRESS_KEY);
     if (raw) {
