@@ -52,12 +52,38 @@
     return { advice, delta: Math.round((advice.recommendation.score - skip) * 10) / 10 };
   }
 
+  function placesOf(info) {
+    if (!info) return [];
+    if (Array.isArray(info.places) && info.places.length) return info.places.filter(Boolean);
+    if (info.where) return [info.where];
+    return [];
+  }
+
+  function obtainLabel(progress, code, checkpointId) {
+    const info = progress.machines[code];
+    if (!info) return "";
+    const where = placesOf(info).join(" · ");
+    if (!where) return "";
+    if (info.uses === "unavailable" || !info.checkpoint) return where;
+    if (isReached(progress, checkpointId, info.checkpoint)) return "Available · " + where;
+    return "After " + checkpointName(progress, info.checkpoint) + " · " + where;
+  }
+
+  function tutorLabel(progress, checkpointId) {
+    const tutor = progress.tutor;
+    if (!tutor) return "";
+    const where = [tutor.where, tutor.days.join(" and "), tutor.cost, tutor.limit].filter(Boolean).join(", ");
+    if (isReached(progress, checkpointId, tutor.checkpoint)) return "Available · " + where;
+    return "After " + checkpointName(progress, tutor.checkpoint) + " · " + where;
+  }
+
   function suggestions(opts) {
     const { advisor, species, moves, party, checkpointId, bag, data, progress } = opts;
     const hmMoveIds = opts.hmMoveIds;
     const codes = learnableCodes(species);
     const teach = [];
     const later = [];
+    const listed = [];
     for (const code of codes) {
       const info = progress.machines[code];
       const machine = data.machines[code];
@@ -66,14 +92,17 @@
       if ((moves || []).includes(moveId)) continue;
       const state = possession(progress, code, checkpointId, bag);
       const repeatable = isRepeatable(progress, info, checkpointId);
-      if (state === "used" && !repeatable) continue;
       const row = {
         code,
         moveId,
         info,
         repeatable,
         hm: info.uses === "reusable",
+        obtain: obtainLabel(progress, code, checkpointId),
+        reached: isReached(progress, checkpointId, info.checkpoint),
       };
+      listed.push(row);
+      if (state === "used" && !repeatable) continue;
       if (state === "have") {
         const scored = scoreDelta(advisor, species, moves, moveId, data.moves, data.typeChart, hmMoveIds);
         if (scored.advice.recommendation.action === "skip") continue;
@@ -90,9 +119,17 @@
     }
     teach.sort((a, b) => b.delta - a.delta);
     later.sort((a, b) => indexOf(progress, a.info.checkpoint) - indexOf(progress, b.info.checkpoint));
+    listed.sort((a, b) => {
+      if (a.reached !== b.reached) return a.reached ? -1 : 1;
+      return (b.delta || 0) - (a.delta || 0);
+    });
     const tutor = progress.tutor;
     const tutorOpen = isReached(progress, checkpointId, tutor.checkpoint);
-    return { teach, later: later.slice(0, 3), tutorOpen, tutor };
+    const tutorMoves = (species.learnset.tutor || [])
+      .map((entry) => entry.move)
+      .filter((id) => tutor && tutor.moveIds.includes(id))
+      .map((moveId) => ({ moveId, obtain: tutorLabel(progress, checkpointId), reached: tutorOpen }));
+    return { teach, later: later.slice(0, 3), listed, tutorOpen, tutor, tutorMoves };
   }
 
   function bestRecipient(opts, code, moveId) {
@@ -130,6 +167,9 @@
     checkpointName,
     possession,
     isRepeatable,
+    placesOf,
+    obtainLabel,
+    tutorLabel,
     suggestions,
     bestRecipient,
     helpfulTypes,
