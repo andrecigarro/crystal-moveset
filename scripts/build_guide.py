@@ -1163,7 +1163,9 @@ def main() -> int:
                 "lines": [{"text": f"The path could not be built from the map data ({exc.__class__.__name__}: {exc}).", "ref": None}],
             }
         built["walk"] = walked["lines"]
-        built["reachedExit"] = walked["reachedExit"]
+        built["reachedExit"] = walked.get("goalReached", walked["reachedExit"])
+        built["goalReached"] = walked.get("goalReached", False)
+        built["goal"] = walked.get("goal", "")
         built["walkTools"] = walked.get("tools", [])
     for built in steps:
         built.pop("mapIds", None)

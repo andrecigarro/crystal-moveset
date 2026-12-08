@@ -419,10 +419,22 @@ function renderGuide() {
       ? `<details class="fold"><summary>${title} (${rows.length})</summary><div class="body">${rows.map((row) => `<p class="where">${esc(row)}</p>`).join("")}</div></details>`
       : "";
     const ticks = walkTicks[step.id] || {};
-    const walk = (step.walk || []).map((row, rowIndex) => {
+    const rowHtml = (row, rowIndex, number) => {
       const checked = ticks[rowIndex] ? "checked" : "";
-      return `<label class="walk-row"><input type="checkbox" data-walk="${esc(step.id)}" data-i="${rowIndex}" ${checked}><span>${rowIndex + 1}. ${esc(row.text)}</span></label>`;
-    }).join("");
+      const label = number ? `${number}. ` : "";
+      return `<label class="walk-row"><input type="checkbox" data-walk="${esc(step.id)}" data-i="${rowIndex}" ${checked}><span>${label}${esc(row.text)}</span></label>`;
+    };
+    let storyNumber = 0;
+    const story = [];
+    const optional = [];
+    (step.walk || []).forEach((row, rowIndex) => {
+      if (row.optional) optional.push(rowHtml(row, rowIndex, 0));
+      else {
+        storyNumber += 1;
+        story.push(rowHtml(row, rowIndex, storyNumber));
+      }
+    });
+    const walk = story.join("") + (optional.length ? `<p class="why">Optional detours</p>${optional.join("")}` : "");
     return `<details class="area ${index === here ? "here" : ""}" id="step-${esc(step.id)}" ${index === here ? "open" : ""}>
       <summary>${esc(step.title)}${index === here ? " · you are here" : ""}</summary>
       <div class="body">
