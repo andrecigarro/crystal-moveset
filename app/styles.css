@@ -183,6 +183,30 @@ main { flex: 1; padding: 0 var(--pad) 96px; }
   font-size: 1.4rem;
   font-weight: 700;
 }
+button.plus {
+  width: 100%;
+  min-height: 72px;
+  font-size: 1.35rem;
+  margin: 4px 0 12px;
+}
+.learn-grid { display: grid; gap: 16px; }
+.reason {
+  font-size: 1.05rem;
+  color: var(--text);
+  margin: 8px 0;
+}
+.warn {
+  color: var(--warn);
+  background: #2a2412;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 0 0 10px;
+}
+.option { position: relative; }
+.option .score { font-variant-numeric: tabular-nums; color: var(--muted); }
+.option.recommended { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.checkpoint.current { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.move-block { margin: 0 0 8px; }
 
 h2 { font-size: 0.95rem; margin: 18px 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 .why { margin: 4px 0 0; color: var(--muted); font-size: 0.86rem; }
@@ -226,6 +250,10 @@ h2 { font-size: 0.95rem; margin: 18px 0 8px; color: var(--muted); text-transform
 }
 
 /* Short landscape (Thor bottom screen is ~1240×1080, nearly square / slightly wide) */
+@media (min-width: 1000px) {
+  #app { max-width: 1160px; }
+  .learn-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+}
 @media (max-height: 1100px) and (min-width: 1000px) {
   :root { --pad: 18px; }
   main { padding-bottom: 88px; }

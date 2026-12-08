@@ -1,0 +1,986 @@
+{
+  "source": {
+    "name": "pret/pokecrystal data/pokemon/evos_attacks.asm",
+    "url": "https://github.com/pret/pokecrystal/blob/96e5274b540c3b7f82be6622c18b6c419ea81f72/data/pokemon/evos_attacks.asm",
+    "commit": "96e5274b540c3b7f82be6622c18b6c419ea81f72"
+  },
+  "bySpeciesId": {
+    "1": [
+      {
+        "method": "level",
+        "level": 16,
+        "into": 2
+      }
+    ],
+    "2": [
+      {
+        "method": "level",
+        "level": 32,
+        "into": 3
+      }
+    ],
+    "3": [],
+    "4": [
+      {
+        "method": "level",
+        "level": 16,
+        "into": 5
+      }
+    ],
+    "5": [
+      {
+        "method": "level",
+        "level": 36,
+        "into": 6
+      }
+    ],
+    "6": [],
+    "7": [
+      {
+        "method": "level",
+        "level": 16,
+        "into": 8
+      }
+    ],
+    "8": [
+      {
+        "method": "level",
+        "level": 36,
+        "into": 9
+      }
+    ],
+    "9": [],
+    "10": [
+      {
+        "method": "level",
+        "level": 7,
+        "into": 11
+      }
+    ],
+    "11": [
+      {
+        "method": "level",
+        "level": 10,
+        "into": 12
+      }
+    ],
+    "12": [],
+    "13": [
+      {
+        "method": "level",
+        "level": 7,
+        "into": 14
+      }
+    ],
+    "14": [
+      {
+        "method": "level",
+        "level": 10,
+        "into": 15
+      }
+    ],
+    "15": [],
+    "16": [
+      {
+        "method": "level",
+        "level": 18,
+        "into": 17
+      }
+    ],
+    "17": [
+      {
+        "method": "level",
+        "level": 36,
+        "into": 18
+      }
+    ],
+    "18": [],
+    "19": [
+      {
+        "method": "level",
+        "level": 20,
+        "into": 20
+      }
+    ],
+    "20": [],
+    "21": [
+      {
+        "method": "level",
+        "level": 20,
+        "into": 22
+      }
+    ],
+    "22": [],
+    "23": [
+      {
+        "method": "level",
+        "level": 22,
+        "into": 24
+      }
+    ],
+    "24": [],
+    "25": [
+      {
+        "method": "item",
+        "item": "thunderstone",
+        "into": 26
+      }
+    ],
+    "26": [],
+    "27": [
+      {
+        "method": "level",
+        "level": 22,
+        "into": 28
+      }
+    ],
+    "28": [],
+    "29": [
+      {
+        "method": "level",
+        "level": 16,
+        "into": 30
+      }
+    ],
+    "30": [
+      {
+        "method": "item",
+        "item": "moon-stone",
+        "into": 31
+      }
+    ],
+    "31": [],
+    "32": [
+      {
+        "method": "level",
+        "level": 16,
+        "into": 33
+      }
+    ],
+    "33": [
+      {
+        "method": "item",
+        "item": "moon-stone",
+        "into": 34
+      }
+    ],
+    "34": [],
+    "35": [
+      {
+        "method": "item",
+        "item": "moon-stone",
+        "into": 36
+      }
+    ],
+    "36": [],
+    "37": [
+      {
+        "method": "item",
+        "item": "fire-stone",
+        "into": 38
+      }
+    ],
+    "38": [],
+    "39": [
+      {
+        "method": "item",
+        "item": "moon-stone",
+        "into": 40
+      }
+    ],
+    "40": [],
+    "41": [
+      {
+        "method": "level",
+        "level": 22,
+        "into": 42
+      }
+    ],
+    "42": [
+      {
+        "method": "happiness",
+        "when": "anytime",
+        "into": 169
+      }
+    ],
+    "43": [
+      {
+        "method": "level",
+        "level": 21,
+        "into": 44
+      }
+    ],
+    "44": [
+      {
+        "method": "item",
+        "item": "leaf-stone",
+        "into": 45
+      },
+      {
+        "method": "item",
+        "item": "sun-stone",
+        "into": 182
+      }
+    ],
+    "45": [],
+    "46": [
+      {
+        "method": "level",
+        "level": 24,
+        "into": 47
+      }
+    ],
+    "47": [],
+    "48": [
+      {
+        "method": "level",
+        "level": 31,
+        "into": 49
+      }
+    ],
+    "49": [],
+    "50": [
+      {
+        "method": "level",
+        "level": 26,
+        "into": 51
+      }
+    ],
+    "51": [],
+    "52": [
+      {
+        "method": "level",
+        "level": 28,
+        "into": 53
+      }
+    ],
+    "53": [],
+    "54": [
+      {
+        "method": "level",
+        "level": 33,
+        "into": 55
+      }
+    ],
+    "55": [],
+    "56": [
+      {
+        "method": "level",
+        "level": 28,
+        "into": 57
+      }
+    ],
+    "57": [],
+    "58": [
+      {
+        "method": "item",
+        "item": "fire-stone",
+        "into": 59
+      }
+    ],
+    "59": [],
+    "60": [
+      {
+        "method": "level",
+        "level": 25,
+        "into": 61
+      }
+    ],
+    "61": [
+      {
+        "method": "item",
+        "item": "water-stone",
+        "into": 62
+      },
+      {
+        "method": "trade",
+        "item": "kings-rock",
+        "into": 186
+      }
+    ],
+    "62": [],
+    "63": [
+      {
+        "method": "level",
+        "level": 16,
+        "into": 64
+      }
+    ],
+    "64": [
+      {
+        "method": "trade",
+        "item": null,
+        "into": 65
+      }
+    ],
+    "65": [],
+    "66": [
+      {
+        "method": "level",
+        "level": 28,
+        "into": 67
+      }
+    ],
+    "67": [
+      {
+        "method": "trade",
+        "item": null,
+        "into": 68
+      }
+    ],
+    "68": [],
+    "69": [
+      {
+        "method": "level",
+        "level": 21,
+        "into": 70
+      }
+    ],
+    "70": [
+      {
+        "method": "item",
+        "item": "leaf-stone",
+        "into": 71
+      }
+    ],
+    "71": [],
+    "72": [
+      {
+        "method": "level",
+        "level": 30,
+        "into": 73
+      }
+    ],
+    "73": [],
+    "74": [
+      {
+        "method": "level",
+        "level": 25,
+        "into": 75
+      }
+    ],
+    "75": [
+      {
+        "method": "trade",
+        "item": null,
+        "into": 76
+      }
+    ],
+    "76": [],
+    "77": [
+      {
+        "method": "level",
+        "level": 40,
+        "into": 78
+      }
+    ],
+    "78": [],
+    "79": [
+      {
+        "method": "level",
+        "level": 37,
+        "into": 80
+      },
+      {
+        "method": "trade",
+        "item": "kings-rock",
+        "into": 199
+      }
+    ],
+    "80": [],
+    "81": [
+      {
+        "method": "level",
+        "level": 30,
+        "into": 82
+      }
+    ],
+    "82": [],
+    "83": [],
+    "84": [
+      {
+        "method": "level",
+        "level": 31,
+        "into": 85
+      }
+    ],
+    "85": [],
+    "86": [
+      {
+        "method": "level",
+        "level": 34,
+        "into": 87
+      }
+    ],
+    "87": [],
+    "88": [
+      {
+        "method": "level",
+        "level": 38,
+        "into": 89
+      }
+    ],
+    "89": [],
+    "90": [
+      {
+        "method": "item",
+        "item": "water-stone",
+        "into": 91
+      }
+    ],
+    "91": [],
+    "92": [
+      {
+        "method": "level",
+        "level": 25,
+        "into": 93
+      }
+    ],
+    "93": [
+      {
+        "method": "trade",
+        "item": null,
+        "into": 94
+      }
+    ],
+    "94": [],
+    "95": [
+      {
+        "method": "trade",
+        "item": "metal-coat",
+        "into": 208
+      }
+    ],
+    "96": [
+      {
+        "method": "level",
+        "level": 26,
+        "into": 97
+      }
+    ],
+    "97": [],
+    "98": [
+      {
+        "method": "level",
+        "level": 28,
+        "into": 99
+      }
+    ],
+    "99": [],
+    "100": [
+      {
+        "method": "level",
+        "level": 30,
+        "into": 101
+      }
+    ],
+    "101": [],
+    "102": [
+      {
+        "method": "item",
+        "item": "leaf-stone",
+        "into": 103
+      }
+    ],
+    "103": [],
+    "104": [
+      {
+        "method": "level",
+        "level": 28,
+        "into": 105
+      }
+    ],
+    "105": [],
+    "106": [],
+    "107": [],
+    "108": [],
+    "109": [
+      {
+        "method": "level",
+        "level": 35,
+        "into": 110
+      }
+    ],
+    "110": [],
+    "111": [
+      {
+        "method": "level",
+        "level": 42,
+        "into": 112
+      }
+    ],
+    "112": [],
+    "113": [
+      {
+        "method": "happiness",
+        "when": "anytime",
+        "into": 242
+      }
+    ],
+    "114": [],
+    "115": [],
+    "116": [
+      {
+        "method": "level",
+        "level": 32,
+        "into": 117
+      }
+    ],
+    "117": [
+      {
+        "method": "trade",
+        "item": "dragon-scale",
+        "into": 230
+      }
+    ],
+    "118": [
+      {
+        "method": "level",
+        "level": 33,
+        "into": 119
+      }
+    ],
+    "119": [],
+    "120": [
+      {
+        "method": "item",
+        "item": "water-stone",
+        "into": 121
+      }
+    ],
+    "121": [],
+    "122": [],
+    "123": [
+      {
+        "method": "trade",
+        "item": "metal-coat",
+        "into": 212
+      }
+    ],
+    "124": [],
+    "125": [],
+    "126": [],
+    "127": [],
+    "128": [],
+    "129": [
+      {
+        "method": "level",
+        "level": 20,
+        "into": 130
+      }
+    ],
+    "130": [],
+    "131": [],
+    "132": [],
+    "133": [
+      {
+        "method": "item",
+        "item": "thunderstone",
+        "into": 135
+      },
+      {
+        "method": "item",
+        "item": "water-stone",
+        "into": 134
+      },
+      {
+        "method": "item",
+        "item": "fire-stone",
+        "into": 136
+      },
+      {
+        "method": "happiness",
+        "when": "morning-day",
+        "into": 196
+      },
+      {
+        "method": "happiness",
+        "when": "night",
+        "into": 197
+      }
+    ],
+    "134": [],
+    "135": [],
+    "136": [],
+    "137": [
+      {
+        "method": "trade",
+        "item": "up-grade",
+        "into": 233
+      }
+    ],
+    "138": [
+      {
+        "method": "level",
+        "level": 40,
+        "into": 139
+      }
+    ],
+    "139": [],
+    "140": [
+      {
+        "method": "level",
+        "level": 40,
+        "into": 141
+      }
+    ],
+    "141": [],
+    "142": [],
+    "143": [],
+    "144": [],
+    "145": [],
+    "146": [],
+    "147": [
+      {
+        "method": "level",
+        "level": 30,
+        "into": 148
+      }
+    ],
+    "148": [
+      {
+        "method": "level",
+        "level": 55,
+        "into": 149
+      }
+    ],
+    "149": [],
+    "150": [],
+    "151": [],
+    "152": [
+      {
+        "method": "level",
+        "level": 16,
+        "into": 153
+      }
+    ],
+    "153": [
+      {
+        "method": "level",
+        "level": 32,
+        "into": 154
+      }
+    ],
+    "154": [],
+    "155": [
+      {
+        "method": "level",
+        "level": 14,
+        "into": 156
+      }
+    ],
+    "156": [
+      {
+        "method": "level",
+        "level": 36,
+        "into": 157
+      }
+    ],
+    "157": [],
+    "158": [
+      {
+        "method": "level",
+        "level": 18,
+        "into": 159
+      }
+    ],
+    "159": [
+      {
+        "method": "level",
+        "level": 30,
+        "into": 160
+      }
+    ],
+    "160": [],
+    "161": [
+      {
+        "method": "level",
+        "level": 15,
+        "into": 162
+      }
+    ],
+    "162": [],
+    "163": [
+      {
+        "method": "level",
+        "level": 20,
+        "into": 164
+      }
+    ],
+    "164": [],
+    "165": [
+      {
+        "method": "level",
+        "level": 18,
+        "into": 166
+      }
+    ],
+    "166": [],
+    "167": [
+      {
+        "method": "level",
+        "level": 22,
+        "into": 168
+      }
+    ],
+    "168": [],
+    "169": [],
+    "170": [
+      {
+        "method": "level",
+        "level": 27,
+        "into": 171
+      }
+    ],
+    "171": [],
+    "172": [
+      {
+        "method": "happiness",
+        "when": "anytime",
+        "into": 25
+      }
+    ],
+    "173": [
+      {
+        "method": "happiness",
+        "when": "anytime",
+        "into": 35
+      }
+    ],
+    "174": [
+      {
+        "method": "happiness",
+        "when": "anytime",
+        "into": 39
+      }
+    ],
+    "175": [
+      {
+        "method": "happiness",
+        "when": "anytime",
+        "into": 176
+      }
+    ],
+    "176": [],
+    "177": [
+      {
+        "method": "level",
+        "level": 25,
+        "into": 178
+      }
+    ],
+    "178": [],
+    "179": [
+      {
+        "method": "level",
+        "level": 15,
+        "into": 180
+      }
+    ],
+    "180": [
+      {
+        "method": "level",
+        "level": 30,
+        "into": 181
+      }
+    ],
+    "181": [],
+    "182": [],
+    "183": [
+      {
+        "method": "level",
+        "level": 18,
+        "into": 184
+      }
+    ],
+    "184": [],
+    "185": [],
+    "186": [],
+    "187": [
+      {
+        "method": "level",
+        "level": 18,
+        "into": 188
+      }
+    ],
+    "188": [
+      {
+        "method": "level",
+        "level": 27,
+        "into": 189
+      }
+    ],
+    "189": [],
+    "190": [],
+    "191": [
+      {
+        "method": "item",
+        "item": "sun-stone",
+        "into": 192
+      }
+    ],
+    "192": [],
+    "193": [],
+    "194": [
+      {
+        "method": "level",
+        "level": 20,
+        "into": 195
+      }
+    ],
+    "195": [],
+    "196": [],
+    "197": [],
+    "198": [],
+    "199": [],
+    "200": [],
+    "201": [],
+    "202": [],
+    "203": [],
+    "204": [
+      {
+        "method": "level",
+        "level": 31,
+        "into": 205
+      }
+    ],
+    "205": [],
+    "206": [],
+    "207": [],
+    "208": [],
+    "209": [
+      {
+        "method": "level",
+        "level": 23,
+        "into": 210
+      }
+    ],
+    "210": [],
+    "211": [],
+    "212": [],
+    "213": [],
+    "214": [],
+    "215": [],
+    "216": [
+      {
+        "method": "level",
+        "level": 30,
+        "into": 217
+      }
+    ],
+    "217": [],
+    "218": [
+      {
+        "method": "level",
+        "level": 38,
+        "into": 219
+      }
+    ],
+    "219": [],
+    "220": [
+      {
+        "method": "level",
+        "level": 33,
+        "into": 221
+      }
+    ],
+    "221": [],
+    "222": [],
+    "223": [
+      {
+        "method": "level",
+        "level": 25,
+        "into": 224
+      }
+    ],
+    "224": [],
+    "225": [],
+    "226": [],
+    "227": [],
+    "228": [
+      {
+        "method": "level",
+        "level": 24,
+        "into": 229
+      }
+    ],
+    "229": [],
+    "230": [],
+    "231": [
+      {
+        "method": "level",
+        "level": 25,
+        "into": 232
+      }
+    ],
+    "232": [],
+    "233": [],
+    "234": [],
+    "235": [],
+    "236": [
+      {
+        "method": "stat",
+        "level": 20,
+        "compare": "attack-less",
+        "into": 107
+      },
+      {
+        "method": "stat",
+        "level": 20,
+        "compare": "attack-greater",
+        "into": 106
+      },
+      {
+        "method": "stat",
+        "level": 20,
+        "compare": "attack-equal",
+        "into": 237
+      }
+    ],
+    "237": [],
+    "238": [
+      {
+        "method": "level",
+        "level": 30,
+        "into": 124
+      }
+    ],
+    "239": [
+      {
+        "method": "level",
+        "level": 30,
+        "into": 125
+      }
+    ],
+    "240": [
+      {
+        "method": "level",
+        "level": 30,
+        "into": 126
+      }
+    ],
+    "241": [],
+    "242": [],
+    "243": [],
+    "244": [],
+    "245": [],
+    "246": [
+      {
+        "method": "level",
+        "level": 30,
+        "into": 247
+      }
+    ],
+    "247": [
+      {
+        "method": "level",
+        "level": 55,
+        "into": 248
+      }
+    ],
+    "248": [],
+    "249": [],
+    "250": [],
+    "251": []
+  }
+}

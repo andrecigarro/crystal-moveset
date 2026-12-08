@@ -35,14 +35,40 @@ Current `moves.csv` values are *latest generation*. Do not use them raw for Crys
 5. **Category (Gen II–III):** not the modern per-move `damage_class`. Physical vs special is taken from the move’s **type** (`types.csv` `damage_class_id`). Status moves stay status.
 6. **Hidden Power:** current games use power 60. In Gen II the power (and type) depend on DVs. The build script stores `power: null` and `variablePower: true` rather than publishing 60 or a placeholder 1 from the changelog.
 
-### Known typing gap (documented correction)
+### Typings (no Magnemite override)
 
-`pokemon_types_past.csv` lists Magnemite and Magneton as Electric-only only under generation I, but they remained pure Electric through generation III (Steel was added in Gen IV). The script applies that correction and cites:
+`pokemon_types_past.generation_id` is the last generation in which the listed typing applied. The build keeps a past row when that generation is still at or after Gen II.
 
-- https://bulbapedia.bulbagarden.net/wiki/Magnemite_(Pok%C3%A9mon)
-- https://bulbapedia.bulbagarden.net/wiki/Magneton_(Pok%C3%A9mon)
+- Magnemite and Magneton are Electric-only in that table only for generation I. Their current types are Electric/Steel, which is the Crystal typing: Steel was introduced in Gen II and both species gained it then. An earlier override forced them back to Electric-only on the incorrect claim that Steel was added in Gen IV. That override is gone. The build fails if either species is not Electric/Steel.
+- Fairy was added in Gen VI. Past rows with `generation_id` 5 (Clefairy, Jigglypuff, Togepi, Marill, Snubbull, Mr. Mime, and their relatives) still apply, so those species are not Fairy in the Crystal data.
+- Gen II Steel Pokémon (Forretress, Steelix, Scizor, Skarmory) keep Steel. Nothing in the build removes it.
 
-Fairy typings are already reversed correctly via past types (generation 5).
+Citations: [Magnemite](https://bulbapedia.bulbagarden.net/wiki/Magnemite_(Pok%C3%A9mon)), [Magneton](https://bulbapedia.bulbagarden.net/wiki/Magneton_(Pok%C3%A9mon)).
+
+## Level-up moves, evolution, and the Move Deleter
+
+Checked against pret/pokecrystal commit `96e5274b540c3b7f82be6622c18b6c419ea81f72`:
+
+- [engine/pokemon/evolve.asm](https://github.com/pret/pokecrystal/blob/96e5274b540c3b7f82be6622c18b6c419ea81f72/engine/pokemon/evolve.asm) `FillMoves` builds a wild or gifted moveset from level-up moves at or below the current level. A new move fills an empty slot; when all four are full, the oldest is shifted out and the new move goes last. The same move is not added twice.
+- [engine/battle/core.asm](https://github.com/pret/pokecrystal/blob/96e5274b540c3b7f82be6622c18b6c419ea81f72/engine/battle/core.asm) raises the level one step at a time and calls `LearnLevelMoves` at each step, on the species it is now, before the battle ends. `LearnLevelMoves` prompts only for moves whose level equals that step.
+- `EvolveAfterBattle` runs from `ExitBattle`, after those prompts. You can cancel it (B) and an Everstone blocks it. On success, `LearnLevelMoves` runs again for the new species and only offers a move if that species learns it at the exact current level and the Pokémon does not already know it. Earlier moves of the new form are not backfilled. A pre-evolution move at a lower level than the evolved form's copy is delayed if you evolve first; a move the evolved form never learns is skipped.
+- [engine/pokemon/learn.asm](https://github.com/pret/pokecrystal/blob/96e5274b540c3b7f82be6622c18b6c419ea81f72/engine/pokemon/learn.asm) refuses to forget an HM in the learn prompt. [maps/MoveDeletersHouse.asm](https://github.com/pret/pokecrystal/blob/96e5274b540c3b7f82be6622c18b6c419ea81f72/maps/MoveDeletersHouse.asm) is the deleter in Blackthorn City, with no fee in the script. There is no Move Reminder in this disassembly. The Move Reminder was introduced in FireRed and LeafGreen.
+
+`app/data/evolutions.json` is extracted from [data/pokemon/evos_attacks.asm](https://github.com/pret/pokecrystal/blob/96e5274b540c3b7f82be6622c18b6c419ea81f72/data/pokemon/evos_attacks.asm) by `scripts/build_evolutions.py`. Species ids are that file's constants, which are National Dex numbers. Cyndaquil evolves at 14 and Quilava at 36, matching the asm. Level-up learnsets in `crystal.json` were already checked against the same file (Cyndaquil's Ember at 12 and Flame Wheel at 27; Quilava's Quick Attack at 21 and Flame Wheel at 31).
+
+## TM, HM, and tutor availability
+
+`app/data/progress.json` lists every Crystal TM and HM. Locations were checked against:
+
+- [Bulbapedia's Generation II TM/HM list](https://bulbapedia.bulbagarden.net/wiki/List_of_TM_and_HM_locations_in_Generation_II)
+- [Serebii's Crystal TM/HM page](https://www.serebii.net/crystal/tmhm.shtml)
+- pret/pokecrystal commit `96e5274b` map scripts and [marts.asm](https://github.com/pret/pokecrystal/blob/96e5274b540c3b7f82be6622c18b6c419ea81f72/data/items/marts.asm)
+
+A sample that agrees in all three: Flash is Sprout Tower, Swift is Union Cave B1F, Mud-Slap is Falkner's prize, Attract is Whitney's prize, Surf is the Dance Theatre, Thief is Team Rocket HQ B2F. Goldenrod Dept. Store 5F always sells the three punch TMs. Headbutt and Rock Smash join that mart only after their field gifts (`EVENT_GOT_TM02_HEADBUTT`, `EVENT_GOT_TM08_ROCK_SMASH`). Return and Frustration share one Sunday flag, so the player gets one of them, once. TM09 Psych Up is not a Crystal pickup. The move tutor is Bill's father after the Hall of Fame, cited on the Bulbapedia Move Tutor page and Serebii.
+
+## Walkthrough
+
+`app/data/walkthrough.json` is original short steps, not text from GameFAQs or Bulbapedia. Each checkpoint links out to the [Bulbapedia Crystal walkthrough](https://bulbapedia.bulbagarden.net/wiki/Walkthrough:Pok%C3%A9mon_Crystal) and the [GameFAQs Crystal guide list](https://gamefaqs.gamespot.com/gbc/375087-pokemon-crystal-version/faqs). Gym and league teams, with levels, are the first party of each leader in pret/pokecrystal [parties.asm](https://github.com/pret/pokecrystal/blob/96e5274b540c3b7f82be6622c18b6c419ea81f72/data/trainers/parties.asm) at commit `96e5274b`. Types come from the Crystal data already in this repo. Red's team is not included.
 
 ## Other sources evaluated (not bundled)
 

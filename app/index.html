@@ -26,11 +26,17 @@
       <section id="view-party" class="view"></section>
       <section id="view-add" class="view hidden"></section>
       <section id="view-detail" class="view hidden"></section>
+      <section id="view-learn" class="view hidden"></section>
+      <section id="view-evolve" class="view hidden"></section>
+      <section id="view-progress" class="view hidden"></section>
+      <section id="view-guide" class="view hidden"></section>
     </main>
 
     <nav class="tabbar" id="tabbar">
       <button data-view="party" class="tab active">Party</button>
       <button data-view="add" class="tab">Add</button>
+      <button data-view="progress" class="tab">Progress</button>
+      <button data-view="guide" class="tab">Guide</button>
     </nav>
   </div>
 
@@ -40,6 +46,8 @@
   </div>
 
   <div id="bootError" class="boot-error hidden"></div>
+  <script src="./advisor.js" defer></script>
+  <script src="./progress.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>

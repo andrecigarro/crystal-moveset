@@ -29,24 +29,6 @@ POKEAPI_COMMIT_DATE = "2026-12-03"
 # Source: types.csv damage_class_id (2=physical, 3=special). Status is per-move.
 DAMAGE_CLASS = {1: "status", 2: "physical", 3: "special"}
 
-# PokéAPI past_types lists Magnemite/Magneton as Electric-only only in
-# generation-i, but they remained pure Electric through generation III
-# (Steel was added in Gen IV). Applied only for this documented gap.
-# https://bulbapedia.bulbagarden.net/wiki/Magnemite_(Pok%C3%A9mon)
-# https://bulbapedia.bulbagarden.net/wiki/Magneton_(Pok%C3%A9mon)
-TYPE_CORRECTIONS = {
-    81: {
-        "types": ["electric"],
-        "note": "PokeAPI past_types only tags generation-i; Magnemite was Electric-only through Gen III.",
-        "source": "https://bulbapedia.bulbagarden.net/wiki/Magnemite_(Pok%C3%A9mon)",
-    },
-    82: {
-        "types": ["electric"],
-        "note": "PokeAPI past_types only tags generation-i; Magneton was Electric-only through Gen III.",
-        "source": "https://bulbapedia.bulbagarden.net/wiki/Magneton_(Pok%C3%A9mon)",
-    },
-}
-
 # TM/HM obtainability in Crystal, from cited walkthroughs — not from PokeAPI.
 # HMs are received once and are reusable; TMs are consumed when used.
 # "buyable" means a shop or Game Corner will sell additional copies.
@@ -587,13 +569,13 @@ def reconstruct_move(tables, move_id: int) -> dict:
     }
 
 
-def species_types(tables, pokemon_id: int, species_id: int) -> list[str]:
-    if species_id in TYPE_CORRECTIONS:
-        return list(TYPE_CORRECTIONS[species_id]["types"])
-    # Use the past typing whose generation is the latest one still < current
-    # change and >= target generation... PokeAPI past_types.generation is the
-    # last generation in which the listed typing applied (see Clefairy: gen 5
-    # Normal, became Fairy in gen 6). Magnemite is handled above.
+def species_types(tables, pokemon_id: int) -> list[str]:
+    # pokemon_types_past.generation_id is the last generation in which that
+    # typing applied. Keep a past row when it still covers Gen II (generation
+    # >= 2). Clefairy's Normal typing is generation 5, so it stays Normal in
+    # Crystal instead of the modern Fairy type. Magnemite and Magneton are
+    # Electric-only only in generation 1; Steel was added in Gen II, and their
+    # current Electric/Steel typing is the Crystal typing. Do not override it.
     past = tables["past_types"].get(pokemon_id, [])
     applicable = [p for p in past if int(p["generation_id"]) >= GENERATION]
     if applicable:
@@ -676,7 +658,7 @@ def build_payload(tables) -> dict:
             "id": sid,
             "key": row["identifier"],
             "name": tables["species_names"].get(sid, row["identifier"]),
-            "types": species_types(tables, pid, sid),
+            "types": species_types(tables, pid),
             "baseStats": {
                 "hp": st.get(1),
                 "atk": st.get(2),
@@ -692,9 +674,6 @@ def build_payload(tables) -> dict:
                 "egg": ls["egg"],
             },
         }
-        if sid in TYPE_CORRECTIONS:
-            entry["typeNote"] = TYPE_CORRECTIONS[sid]["note"]
-            entry["typeSource"] = TYPE_CORRECTIONS[sid]["source"]
         species.append(entry)
 
     types_out = []
@@ -848,12 +827,42 @@ def verify(payload: dict) -> dict:
         report["ok"] = False
         report["tutorMismatch"] = sorted(tutor_moves)
 
-    # Magnemite typing correction present
-    mag = by_key.get("magnemite")
-    report["magnemiteTypes"] = mag["types"] if mag else None
-    if not mag or mag["types"] != ["electric"]:
-        report["ok"] = False
-        report.setdefault("otherMismatches", []).append("Magnemite types")
+    # Crystal typings. Magnemite and Magneton are Electric/Steel (the old
+    # Electric-only override was wrong: Steel was added in Gen II, and
+    # pokemon_types_past only records Electric for generation 1). Fairy was
+    # added in Gen VI, so those past rows must still roll back. Gen II Steel
+    # types must keep Steel.
+    expected_types = {
+        "magnemite": ["electric", "steel"],
+        "magneton": ["electric", "steel"],
+        "clefairy": ["normal"],
+        "clefable": ["normal"],
+        "jigglypuff": ["normal"],
+        "wigglytuff": ["normal"],
+        "mr-mime": ["psychic"],
+        "cleffa": ["normal"],
+        "igglybuff": ["normal"],
+        "togepi": ["normal"],
+        "togetic": ["normal", "flying"],
+        "marill": ["water"],
+        "azumarill": ["water"],
+        "snubbull": ["normal"],
+        "granbull": ["normal"],
+        "forretress": ["bug", "steel"],
+        "steelix": ["steel", "ground"],
+        "scizor": ["bug", "steel"],
+        "skarmory": ["steel", "flying"],
+    }
+    report["types"] = {}
+    for key, expected in expected_types.items():
+        species = by_key.get(key)
+        got = species["types"] if species else None
+        report["types"][key] = got
+        if got != expected:
+            report["ok"] = False
+            report.setdefault("otherMismatches", []).append(
+                {"kind": "types", "species": key, "expected": expected, "got": got}
+            )
 
     return report
 

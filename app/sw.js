@@ -1,20 +1,36 @@
 // URLs are relative to this script, so the same list works at the site root
 // (python -m http.server inside app/) and under /crystal-moveset/ on Pages.
-const CACHE = "crystal-moveset-v2";
+const CACHE = "crystal-moveset-v7";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
+  "./advisor.js",
+  "./progress.js",
   "./app.js",
   "./manifest.webmanifest",
   "./data/crystal.json",
+  "./data/evolutions.json",
+  "./data/progress.json",
+  "./data/walkthrough.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE).then(async (cache) => {
+      // cache: "reload" skips the HTTP cache. addAll() does not, so an update
+      // from crystal-moveset-v2 can precache the previous crystal.json and
+      // installed copies keep the old Electric-only Magnemite typing.
+      await Promise.all(
+        ASSETS.map(async (path) => {
+          const response = await fetch(path, { cache: "reload" });
+          if (!response.ok) throw new Error("Failed to precache " + path);
+          await cache.put(path, response);
+        })
+      );
+    }).then(() => self.skipWaiting())
   );
 });
 
