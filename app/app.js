@@ -346,8 +346,6 @@ function speciesFromAsm(name) {
 }
 
 let guideStepId = "";
-const WALK_KEY = "crystal-moveset-walk-v1";
-let walkTicks = {};
 
 function guideSteps() {
   return (GUIDE && GUIDE.steps) || [];
@@ -418,29 +416,19 @@ function renderGuide() {
     const section = (title, rows) => rows.length
       ? `<details class="fold"><summary>${title} (${rows.length})</summary><div class="body">${rows.map((row) => `<p class="where">${esc(row)}</p>`).join("")}</div></details>`
       : "";
-    const ticks = walkTicks[step.id] || {};
-    const rowHtml = (row, rowIndex, number) => {
-      const checked = ticks[rowIndex] ? "checked" : "";
-      const label = number ? `${number}. ` : "";
-      return `<label class="walk-row"><input type="checkbox" data-walk="${esc(step.id)}" data-i="${rowIndex}" ${checked}><span>${label}${esc(row.text)}</span></label>`;
-    };
-    let storyNumber = 0;
-    const story = [];
-    const optional = [];
-    (step.walk || []).forEach((row, rowIndex) => {
-      if (row.optional) optional.push(rowHtml(row, rowIndex, 0));
-      else {
-        storyNumber += 1;
-        story.push(rowHtml(row, rowIndex, storyNumber));
-      }
-    });
-    const walk = story.join("") + (optional.length ? `<p class="why">Optional detours</p>${optional.join("")}` : "");
+    const directions = [];
+    const detours = [];
+    for (const row of step.walk || []) {
+      if (row.optional) detours.push(row.text);
+      else directions.push(row.text);
+    }
     return `<details class="area ${index === here ? "here" : ""}" id="step-${esc(step.id)}" ${index === here ? "open" : ""}>
       <summary>${esc(step.title)}${index === here ? " · you are here" : ""}</summary>
       <div class="body">
         <p>${esc(step.next)}</p>
         ${(step.gates || []).map((gate) => `<p class="why">${esc(gate)}</p>`).join("")}
-        ${walk}
+        ${section("Detailed directions", directions)}
+        ${section("Optional detours", detours)}
         ${section("Items", items)}
         ${section("NPCs", npcs)}
         ${section("Trainers", trainers)}
@@ -457,20 +445,9 @@ function renderGuide() {
       if (node) node.scrollIntoView({ block: "start" });
     });
   }
-  el.querySelectorAll("[data-walk]").forEach((box) => {
-    box.addEventListener("change", () => {
-      const id = box.dataset.walk;
-      walkTicks[id] = walkTicks[id] || {};
-      walkTicks[id][box.dataset.i] = box.checked;
-      localStorage.setItem(WALK_KEY, JSON.stringify(walkTicks));
-    });
-  });
 }
 
 function loadProgress() {
-  try {
-    walkTicks = JSON.parse(localStorage.getItem(WALK_KEY) || "{}") || {};
-  } catch { walkTicks = {}; }
   try {
     const raw = localStorage.getItem(PROGRESS_KEY);
     if (raw) {
