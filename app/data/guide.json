@@ -50,8 +50,8 @@
                   "note": ""
                 },
                 {
-                  "item": "CHIKORITA",
-                  "name": "Chikorita",
+                  "item": "CYNDAQUIL",
+                  "name": "Cyndaquil",
                   "kind": "pokemon",
                   "when": "",
                   "note": "level 5, holding Berry"
@@ -64,13 +64,6 @@
                   "note": ""
                 },
                 {
-                  "item": "EVERSTONE",
-                  "name": "Everstone",
-                  "kind": "item",
-                  "when": "after Togepi was shown",
-                  "note": ""
-                },
-                {
                   "item": "TOTODILE",
                   "name": "Totodile",
                   "kind": "pokemon",
@@ -78,15 +71,22 @@
                   "note": "level 5, holding Berry"
                 },
                 {
-                  "item": "CYNDAQUIL",
-                  "name": "Cyndaquil",
+                  "item": "CHIKORITA",
+                  "name": "Chikorita",
                   "kind": "pokemon",
                   "when": "",
                   "note": "level 5, holding Berry"
+                },
+                {
+                  "item": "EVERSTONE",
+                  "name": "Everstone",
+                  "kind": "item",
+                  "when": "after Togepi was shown",
+                  "note": ""
                 }
               ],
               "name": "Prof. Elm",
-              "line": "Gives Chikorita (level 5, holding Berry), Totodile (level 5, holding Berry), Cyndaquil (level 5, holding Berry). Later: S.S. Ticket, after the Elite Four. Later: Master Ball, after the Rising Badge. Later: Everstone, after Togepi was shown."
+              "line": "Gives Cyndaquil (level 5, holding Berry), Totodile (level 5, holding Berry), Chikorita (level 5, holding Berry). Later: S.S. Ticket, after the Elite Four. Later: Master Ball, after the Rising Badge. Later: Everstone, after Togepi was shown."
             }
           ],
           "marts": [],
@@ -127,7 +127,7 @@
           "ref": null
         },
         {
-          "text": "Door into Elm's lab. Prof. Elm: Gives Chikorita (level 5, holding Berry), Totodile (level 5, holding Berry), Cyndaquil (level 5, holding Berry). Later: S.S. Ticket, after the Elite Four. Later: Master Ball, after the Rising Badge. Later: Everstone, after Togepi was shown.",
+          "text": "Door into Elm's lab. Prof. Elm: Gives Cyndaquil (level 5, holding Berry), Totodile (level 5, holding Berry), Chikorita (level 5, holding Berry). Later: S.S. Ticket, after the Elite Four. Later: Master Ball, after the Rising Badge. Later: Everstone, after Togepi was shown.",
           "ref": null
         },
         {
@@ -143,7 +143,7 @@
           "ref": null
         },
         {
-          "text": "Optional detour: Player's house 2F. Come back later with Cut.",
+          "text": "Optional detour: Player's house 2F. It is off the story path.",
           "ref": null,
           "optional": true
         }
@@ -372,15 +372,15 @@
           "ref": null
         },
         {
-          "text": "Go south 2 steps.",
+          "text": "Head south-west.",
           "ref": null
         },
         {
-          "text": "Go west about 5 steps.",
+          "text": "Go west about 4 steps.",
           "ref": null
         },
         {
-          "text": "Berry (tree) is here. Detour of 5 steps.",
+          "text": "Berry (tree) is here. Detour of 4 steps.",
           "ref": {
             "type": "item",
             "item": "BERRY",
@@ -388,15 +388,7 @@
           }
         },
         {
-          "text": "Head south-west.",
-          "ref": null
-        },
-        {
-          "text": "Go south 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go west 2 steps.",
+          "text": "Go west 3 steps.",
           "ref": null
         },
         {
@@ -2747,11 +2739,19 @@
           "ref": null
         },
         {
-          "text": "Go south about 7 steps.",
+          "text": "Go south 3 steps.",
           "ref": null
         },
         {
-          "text": "Picnicker Liz is off the path, 3 steps aside. Nidoran♀ Lv9. He gives his phone number.",
+          "text": "Head south-west.",
+          "ref": null
+        },
+        {
+          "text": "Go south 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Picnicker Liz is off the path, 2 steps aside. Nidoran♀ Lv9. He gives his phone number.",
           "ref": {
             "type": "trainer",
             "class": "PICNICKER",
@@ -2763,7 +2763,7 @@
           "ref": null
         },
         {
-          "text": "Go west 2 steps.",
+          "text": "Go west one step.",
           "ref": null
         },
         {
@@ -2875,11 +2875,15 @@
           "ref": null
         },
         {
-          "text": "Go south one step.",
+          "text": "Go south about 5 steps.",
           "ref": null
         },
         {
-          "text": "Great Ball (hidden) is here. Detour of 10 steps.",
+          "text": "Go east about 5 steps.",
+          "ref": null
+        },
+        {
+          "text": "Great Ball (hidden) is here. Detour of 9 steps.",
           "ref": {
             "type": "item",
             "item": "GREAT_BALL",
@@ -2887,7 +2891,11 @@
           }
         },
         {
-          "text": "Go south about 6 steps.",
+          "text": "Go south about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go east 3 steps.",
           "ref": null
         },
         {
@@ -2895,11 +2903,11 @@
           "ref": null
         },
         {
-          "text": "Go south about 7 steps.",
+          "text": "Go south about 5 steps.",
           "ref": null
         },
         {
-          "text": "Bird Keeper Peter is off the path, 11 steps aside. Pidgey Lv6, Pidgey Lv6, Spearow Lv8.",
+          "text": "Bird Keeper Peter is off the path, 3 steps aside. Pidgey Lv6, Pidgey Lv6, Spearow Lv8.",
           "ref": {
             "type": "trainer",
             "class": "BIRD_KEEPER",
@@ -2916,7 +2924,7 @@
           "optional": true
         },
         {
-          "text": "Optional detour: Ruins of Alph outside. Come back later with Cut.",
+          "text": "Optional detour: Ruins of Alph outside. It is off the story path.",
           "ref": null,
           "optional": true
         }
@@ -3650,15 +3658,55 @@
           "ref": null
         },
         {
+          "text": "Head north-west.",
+          "ref": null
+        },
+        {
+          "text": "Go west 3 steps.",
+          "ref": null
+        },
+        {
           "text": "Head south-west.",
           "ref": null
         },
         {
-          "text": "Go south 2 steps.",
+          "text": "Go west about 7 steps.",
           "ref": null
         },
         {
-          "text": "Hiker Russell is off the path, 7 steps aside. Geodude Lv4, Geodude Lv6, Geodude Lv8.",
+          "text": "X Attack (item ball) is here. Detour of 2 steps.",
+          "ref": {
+            "type": "item",
+            "item": "X_ATTACK",
+            "map": "UNION_CAVE_1F"
+          }
+        },
+        {
+          "text": "Go south 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Hiker Daniel is here. Onix Lv11.",
+          "ref": {
+            "type": "trainer",
+            "class": "HIKER",
+            "id": "DANIEL"
+          }
+        },
+        {
+          "text": "Go east about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head south-east.",
+          "ref": null
+        },
+        {
+          "text": "Head south-east.",
+          "ref": null
+        },
+        {
+          "text": "Hiker Russell is here. Geodude Lv4, Geodude Lv6, Geodude Lv8.",
           "ref": {
             "type": "trainer",
             "class": "HIKER",
@@ -3670,59 +3718,7 @@
           "ref": null
         },
         {
-          "text": "Go south about 13 steps.",
-          "ref": null
-        },
-        {
-          "text": "Firebreather Bill is off the path, 5 steps aside. Koffing Lv6, Koffing Lv6.",
-          "ref": {
-            "type": "trainer",
-            "class": "FIREBREATHER",
-            "id": "BILL"
-          }
-        },
-        {
-          "text": "Go south 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Great Ball (item ball) is here. Detour of 2 steps.",
-          "ref": {
-            "type": "item",
-            "item": "GREAT_BALL",
-            "map": "UNION_CAVE_1F"
-          }
-        },
-        {
-          "text": "Go south about 6 steps.",
-          "ref": null
-        },
-        {
-          "text": "Firebreather Ray is off the path, 4 steps aside. Vulpix Lv9.",
-          "ref": {
-            "type": "trainer",
-            "class": "FIREBREATHER",
-            "id": "RAY"
-          }
-        },
-        {
-          "text": "Go south about 6 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go west 3 steps.",
-          "ref": null
-        },
-        {
-          "text": "Awakening (item ball) is here. Detour of 4 steps.",
-          "ref": {
-            "type": "item",
-            "item": "AWAKENING",
-            "map": "UNION_CAVE_1F"
-          }
-        },
-        {
-          "text": "Go north 2 steps.",
+          "text": "Head south-east.",
           "ref": null
         },
         {
@@ -3730,47 +3726,119 @@
           "ref": null
         },
         {
-          "text": "Optional detour: Hiker Daniel is off the path, 13 steps aside. Onix Lv11.",
-          "ref": {
-            "type": "trainer",
-            "class": "HIKER",
-            "id": "DANIEL"
-          },
-          "optional": true
+          "text": "Go south about 6 steps.",
+          "ref": null
         },
         {
-          "text": "Optional detour: Poké Maniac Larry is off the path, 15 steps aside. Slowpoke Lv10.",
-          "ref": {
-            "type": "trainer",
-            "class": "POKEMANIAC",
-            "id": "LARRY"
-          },
-          "optional": true
-        },
-        {
-          "text": "Optional detour: X Attack (item ball) is here. Detour of 13 steps.",
+          "text": "Great Ball (item ball) is here. Detour of 7 steps.",
           "ref": {
             "type": "item",
-            "item": "X_ATTACK",
+            "item": "GREAT_BALL",
             "map": "UNION_CAVE_1F"
-          },
-          "optional": true
+          }
         },
         {
-          "text": "Optional detour: Potion (item ball) is here. Detour of 15 steps.",
+          "text": "Head south-west.",
+          "ref": null
+        },
+        {
+          "text": "Go west one step.",
+          "ref": null
+        },
+        {
+          "text": "Firebreather Bill is here. Koffing Lv6, Koffing Lv6.",
+          "ref": {
+            "type": "trainer",
+            "class": "FIREBREATHER",
+            "id": "BILL"
+          }
+        },
+        {
+          "text": "Go west 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head south-west.",
+          "ref": null
+        },
+        {
+          "text": "Go west 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Potion (item ball) is here. Detour of 4 steps.",
           "ref": {
             "type": "item",
             "item": "POTION",
             "map": "UNION_CAVE_1F"
-          },
-          "optional": true
+          }
+        },
+        {
+          "text": "Go south about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "Poké Maniac Larry is off the path, 4 steps aside. Slowpoke Lv10.",
+          "ref": {
+            "type": "trainer",
+            "class": "POKEMANIAC",
+            "id": "LARRY"
+          }
+        },
+        {
+          "text": "Go south 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head south-west.",
+          "ref": null
+        },
+        {
+          "text": "Go south 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go east about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "Firebreather Ray is here. Vulpix Lv9.",
+          "ref": {
+            "type": "trainer",
+            "class": "FIREBREATHER",
+            "id": "RAY"
+          }
+        },
+        {
+          "text": "Go east one step.",
+          "ref": null
+        },
+        {
+          "text": "Awakening (item ball) is here. Detour of 6 steps.",
+          "ref": {
+            "type": "item",
+            "item": "AWAKENING",
+            "map": "UNION_CAVE_1F"
+          }
+        },
+        {
+          "text": "Go east about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go south about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go east one step.",
+          "ref": null
         },
         {
           "text": "Leave toward Route 33.",
           "ref": null
         },
         {
-          "text": "Optional detour: Union Cave B1F. It is off the story path, 14 steps from the route.",
+          "text": "Optional detour: Union Cave B1F. It is off the story path, 3 steps from the route.",
           "ref": null,
           "optional": true
         },
@@ -6110,7 +6178,7 @@
           "optional": true
         },
         {
-          "text": "Optional detour: Goldenrod Dept. Store 2F. Come back later with Surf.",
+          "text": "Optional detour: Goldenrod Dept. Store 2F. It is off the story path.",
           "ref": null,
           "optional": true
         }
@@ -7232,7 +7300,7 @@
           "optional": true
         },
         {
-          "text": "Optional detour: National Park. Come back later with Surf.",
+          "text": "Optional detour: National Park. It is off the story path.",
           "ref": null,
           "optional": true
         }
@@ -9166,15 +9234,11 @@
           }
         },
         {
-          "text": "Go south 2 steps.",
+          "text": "Go south 3 steps.",
           "ref": null
         },
         {
-          "text": "Go west 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Poké Fan Derek is here. Pikachu Lv17. He gives his phone number.",
+          "text": "Poké Fan Derek is off the path, 2 steps aside. Pikachu Lv17. He gives his phone number.",
           "ref": {
             "type": "trainer",
             "class": "POKEFANM",
@@ -9182,11 +9246,7 @@
           }
         },
         {
-          "text": "Head south-west.",
-          "ref": null
-        },
-        {
-          "text": "Poké Fan Jaime is off the path, 5 steps aside. Meowth Lv16.",
+          "text": "Poké Fan Jaime is off the path, 8 steps aside. Meowth Lv16.",
           "ref": {
             "type": "trainer",
             "class": "POKEFANF",
@@ -9194,11 +9254,11 @@
           }
         },
         {
-          "text": "Go south about 4 steps.",
+          "text": "Go south 2 steps.",
           "ref": null
         },
         {
-          "text": "Sailor Eugene is off the path, 7 steps aside. Poliwhirl Lv17, Raticate Lv17, Krabby Lv19.",
+          "text": "Sailor Eugene is off the path, 4 steps aside. Poliwhirl Lv17, Raticate Lv17, Krabby Lv19.",
           "ref": {
             "type": "trainer",
             "class": "SAILOR",
@@ -9729,7 +9789,7 @@
           "optional": true
         },
         {
-          "text": "Optional detour: Olivine Lighthouse 3F. Come back later with Strength.",
+          "text": "Optional detour: Olivine Lighthouse 3F. It is off the story path.",
           "ref": null,
           "optional": true
         }
@@ -10101,10 +10161,6 @@
       ],
       "walk": [
         {
-          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf.",
-          "ref": null
-        },
-        {
           "text": "Enter from Cianwood City.",
           "ref": null
         },
@@ -10141,27 +10197,7 @@
           }
         },
         {
-          "text": "Go north about 4 steps.",
-          "ref": null
-        },
-        {
-          "text": "Blackbelt Lung is here. Mankey Lv23, Mankey Lv23, Primeape Lv25.",
-          "ref": {
-            "type": "trainer",
-            "class": "BLACKBELT_T",
-            "id": "LUNG"
-          }
-        },
-        {
-          "text": "Head north-west.",
-          "ref": null
-        },
-        {
-          "text": "Go north 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go east one step.",
+          "text": "Go north one step.",
           "ref": null
         },
         {
@@ -10173,6 +10209,30 @@
           }
         },
         {
+          "text": "Go east one step.",
+          "ref": null
+        },
+        {
+          "text": "Blackbelt Lung is off the path, 3 steps aside. Mankey Lv23, Mankey Lv23, Primeape Lv25.",
+          "ref": {
+            "type": "trainer",
+            "class": "BLACKBELT_T",
+            "id": "LUNG"
+          }
+        },
+        {
+          "text": "Go east 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go north 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go east one step.",
+          "ref": null
+        },
+        {
           "text": "Leader Chuck is here. This finishes the step. Primeape Lv27, Poliwrath Lv30.",
           "ref": {
             "type": "trainer",
@@ -10181,11 +10241,7 @@
           }
         },
         {
-          "text": "Head back toward Cianwood City.",
-          "ref": null
-        },
-        {
-          "text": "Strength boulders are on this route. The push order is not in the map data, so a boulder tile is called out when the path crosses one.",
+          "text": "Cianwood Gym: Strength boulders are in the map data. The push order is not solved, so no path is drawn across them.",
           "ref": null
         }
       ],
@@ -11214,14 +11270,6 @@
           "ref": null
         },
         {
-          "text": "Max Potion (hidden) is here. Detour of 11 steps.",
-          "ref": {
-            "type": "item",
-            "item": "MAX_POTION",
-            "map": "ROUTE_42"
-          }
-        },
-        {
           "text": "Go north one step.",
           "ref": null
         },
@@ -11230,19 +11278,11 @@
           "ref": null
         },
         {
-          "text": "Head south-west.",
+          "text": "Exit to Route 42.",
           "ref": null
         },
         {
-          "text": "Go south one step.",
-          "ref": null
-        },
-        {
-          "text": "Go east about 16 steps.",
-          "ref": null
-        },
-        {
-          "text": "Head north-east.",
+          "text": "Go north 3 steps.",
           "ref": null
         },
         {
@@ -11250,35 +11290,83 @@
           "ref": null
         },
         {
-          "text": "Hyper Potion (hidden) is here. Detour of 12 steps.",
+          "text": "Max Potion (hidden) is here. Detour of 9 steps.",
           "ref": {
             "type": "item",
-            "item": "HYPER_POTION",
-            "map": "MOUNT_MORTAR_1F_OUTSIDE"
+            "item": "MAX_POTION",
+            "map": "ROUTE_42"
           }
         },
         {
-          "text": "Go east about 10 steps.",
+          "text": "Go east about 5 steps.",
           "ref": null
         },
         {
-          "text": "Head north-east.",
+          "text": "Go south about 4 steps.",
           "ref": null
+        },
+        {
+          "text": "Go east about 6 steps.",
+          "ref": null
+        },
+        {
+          "text": "Pink Apricorn (tree) is here. Detour of 10 steps.",
+          "ref": {
+            "type": "item",
+            "item": "PNK_APRICORN",
+            "map": "ROUTE_42"
+          }
         },
         {
           "text": "Go east one step.",
           "ref": null
         },
         {
-          "text": "Exit to Route 42.",
+          "text": "Green Apricorn (tree) is here. Detour of 10 steps.",
+          "ref": {
+            "type": "item",
+            "item": "GRN_APRICORN",
+            "map": "ROUTE_42"
+          }
+        },
+        {
+          "text": "Go east one step.",
           "ref": null
         },
         {
-          "text": "Go south one step.",
+          "text": "Yellow Apricorn (tree) is here. Detour of 10 steps.",
+          "ref": {
+            "type": "item",
+            "item": "YLW_APRICORN",
+            "map": "ROUTE_42"
+          }
+        },
+        {
+          "text": "Head north-east.",
           "ref": null
         },
         {
-          "text": "Fisher Tully is off the path, 8 steps aside. Qwilfish Lv18. He gives his phone number.",
+          "text": "Go north one step.",
+          "ref": null
+        },
+        {
+          "text": "Go east 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Super Potion (item ball) is here. Detour of 4 steps.",
+          "ref": {
+            "type": "item",
+            "item": "SUPER_POTION",
+            "map": "ROUTE_42"
+          }
+        },
+        {
+          "text": "Go east about 7 steps.",
+          "ref": null
+        },
+        {
+          "text": "Fisher Tully is off the path, 6 steps aside. Qwilfish Lv18. He gives his phone number.",
           "ref": {
             "type": "trainer",
             "class": "FISHER",
@@ -11286,11 +11374,11 @@
           }
         },
         {
-          "text": "Go east one step.",
+          "text": "Go east about 7 steps.",
           "ref": null
         },
         {
-          "text": "Poké Maniac Shane is here. Nidorina Lv16, Nidorino Lv16.",
+          "text": "Poké Maniac Shane is off the path, 4 steps aside. Nidorina Lv16, Nidorino Lv16.",
           "ref": {
             "type": "trainer",
             "class": "POKEMANIAC",
@@ -11298,11 +11386,11 @@
           }
         },
         {
-          "text": "Go east 3 steps.",
+          "text": "Go east one step.",
           "ref": null
         },
         {
-          "text": "Hiker Benjamin is off the path, 2 steps aside. Diglett Lv14, Geodude Lv14, Dugtrio Lv16.",
+          "text": "Hiker Benjamin is off the path, 8 steps aside. Diglett Lv14, Geodude Lv14, Dugtrio Lv16.",
           "ref": {
             "type": "trainer",
             "class": "HIKER",
@@ -11310,43 +11398,24 @@
           }
         },
         {
-          "text": "Optional detour: Pink Apricorn (tree) is here. Detour of 27 steps.",
+          "text": "Go north 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go east 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Optional detour: Hyper Potion (hidden) is here. Detour of 33 steps.",
           "ref": {
             "type": "item",
-            "item": "PNK_APRICORN",
-            "map": "ROUTE_42"
+            "item": "HYPER_POTION",
+            "map": "MOUNT_MORTAR_1F_OUTSIDE"
           },
           "optional": true
         },
         {
-          "text": "Optional detour: Green Apricorn (tree) is here. Detour of 26 steps.",
-          "ref": {
-            "type": "item",
-            "item": "GRN_APRICORN",
-            "map": "ROUTE_42"
-          },
-          "optional": true
-        },
-        {
-          "text": "Optional detour: Yellow Apricorn (tree) is here. Detour of 25 steps.",
-          "ref": {
-            "type": "item",
-            "item": "YLW_APRICORN",
-            "map": "ROUTE_42"
-          },
-          "optional": true
-        },
-        {
-          "text": "Optional detour: Super Potion (item ball) is here. Detour of 13 steps.",
-          "ref": {
-            "type": "item",
-            "item": "SUPER_POTION",
-            "map": "ROUTE_42"
-          },
-          "optional": true
-        },
-        {
-          "text": "Optional detour: Ether (item ball) is here. Detour of 20 steps.",
+          "text": "Optional detour: Ether (item ball) is here. Detour of 28 steps.",
           "ref": {
             "type": "item",
             "item": "ETHER",
@@ -11355,7 +11424,7 @@
           "optional": true
         },
         {
-          "text": "Optional detour: Revive (item ball) is here. Detour of 16 steps.",
+          "text": "Optional detour: Revive (item ball) is here. Detour of 43 steps.",
           "ref": {
             "type": "item",
             "item": "REVIVE",
@@ -11368,12 +11437,12 @@
           "ref": null
         },
         {
-          "text": "Optional detour: Mt. Mortar 2F inside. It is off the story path, 30 steps from the route.",
+          "text": "Optional detour: Mt. Mortar 2F inside. It is off the story path, 42 steps from the route.",
           "ref": null,
           "optional": true
         },
         {
-          "text": "Optional detour: Mt. Mortar 1F inside. It is off the story path, 14 steps from the route.",
+          "text": "Optional detour: Mt. Mortar 1F inside. It is off the story path, 20 steps from the route.",
           "ref": null,
           "optional": true
         }
@@ -12400,50 +12469,7 @@
               "line": ""
             }
           ],
-          "npcs": [
-            {
-              "where": "toward the north west of Team Rocket Base B2F",
-              "gifts": [
-                {
-                  "item": "HM_WHIRLPOOL",
-                  "name": "HM Whirlpool",
-                  "kind": "item",
-                  "when": "",
-                  "note": ""
-                }
-              ],
-              "name": "Rocket Electrode 1",
-              "line": "Gives HM Whirlpool."
-            },
-            {
-              "where": "on the west side of Team Rocket Base B2F",
-              "gifts": [
-                {
-                  "item": "HM_WHIRLPOOL",
-                  "name": "HM Whirlpool",
-                  "kind": "item",
-                  "when": "",
-                  "note": ""
-                }
-              ],
-              "name": "Rocket Electrode 2",
-              "line": "Gives HM Whirlpool."
-            },
-            {
-              "where": "on the west side of Team Rocket Base B2F",
-              "gifts": [
-                {
-                  "item": "HM_WHIRLPOOL",
-                  "name": "HM Whirlpool",
-                  "kind": "item",
-                  "when": "",
-                  "note": ""
-                }
-              ],
-              "name": "Rocket Electrode 3",
-              "line": "Gives HM Whirlpool."
-            }
-          ],
+          "npcs": [],
           "marts": [],
           "wild": [],
           "id": "TEAM_ROCKET_BASE_B2F"
@@ -12677,7 +12703,7 @@
           "ref": null
         },
         {
-          "text": "Rocket Electrode 3 is here. This finishes the step. He gives HM Whirlpool.",
+          "text": "Lance is here. This finishes the step. He gives HM Whirlpool.",
           "ref": null
         },
         {
@@ -12732,10 +12758,6 @@
             "map": "TEAM_ROCKET_BASE_B2F"
           },
           "optional": true
-        },
-        {
-          "text": "Lance is here. This finishes the step. He gives HM Whirlpool.",
-          "ref": null
         },
         {
           "text": "Head back toward Mahogany Mart 1F.",
@@ -13663,7 +13685,7 @@
           "optional": true
         },
         {
-          "text": "Optional detour: Radio Tower 3F. Come back later with Waterfall.",
+          "text": "Optional detour: Radio Tower 3F. It is off the story path.",
           "ref": null,
           "optional": true
         }
@@ -14480,11 +14502,15 @@
           "ref": null
         },
         {
-          "text": "Go north 2 steps.",
+          "text": "Head north-east.",
           "ref": null
         },
         {
-          "text": "Go east about 10 steps.",
+          "text": "Go north one step.",
+          "ref": null
+        },
+        {
+          "text": "Go east about 9 steps.",
           "ref": null
         },
         {
@@ -14492,11 +14518,31 @@
           "ref": null
         },
         {
-          "text": "Go south 3 steps.",
+          "text": "Head south-east.",
           "ref": null
         },
         {
-          "text": "Go east about 8 steps.",
+          "text": "Go east 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head south-east.",
+          "ref": null
+        },
+        {
+          "text": "Go east one step.",
+          "ref": null
+        },
+        {
+          "text": "Head north-east.",
+          "ref": null
+        },
+        {
+          "text": "Go north 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go east 3 steps.",
           "ref": null
         },
         {
@@ -14504,19 +14550,15 @@
           "ref": null
         },
         {
-          "text": "Go east about 5 steps.",
+          "text": "Head north-east.",
           "ref": null
         },
         {
-          "text": "Pp Up (item ball) is here. One step aside.",
-          "ref": {
-            "type": "item",
-            "item": "PP_UP",
-            "map": "ICE_PATH_1F"
-          }
+          "text": "Go north about 7 steps.",
+          "ref": null
         },
         {
-          "text": "Go east 2 steps.",
+          "text": "Go west 3 steps.",
           "ref": null
         },
         {
@@ -14528,45 +14570,504 @@
           "ref": null
         },
         {
-          "text": "Go south about 4 steps.",
-          "ref": null
-        },
-        {
-          "text": "Optional detour: HM Waterfall (item ball) is here. Detour of 17 steps.",
+          "text": "HM Waterfall (item ball) is here.",
           "ref": {
             "type": "item",
             "item": "HM_WATERFALL",
             "map": "ICE_PATH_1F"
-          },
-          "optional": true
+          }
         },
         {
-          "text": "Optional detour: Protein (item ball) is here. Detour of 14 steps.",
+          "text": "Go west 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head north-east.",
+          "ref": null
+        },
+        {
+          "text": "Head south-east.",
+          "ref": null
+        },
+        {
+          "text": "Head north-east.",
+          "ref": null
+        },
+        {
+          "text": "Head south-west.",
+          "ref": null
+        },
+        {
+          "text": "Head south-west.",
+          "ref": null
+        },
+        {
+          "text": "Head north-west.",
+          "ref": null
+        },
+        {
+          "text": "Go west one step.",
+          "ref": null
+        },
+        {
+          "text": "Go north 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head north-east.",
+          "ref": null
+        },
+        {
+          "text": "Go north one step.",
+          "ref": null
+        },
+        {
+          "text": "Go east about 13 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go south 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go east 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Protein (item ball) is here. Detour of 2 steps.",
           "ref": {
             "type": "item",
             "item": "PROTEIN",
             "map": "ICE_PATH_1F"
-          },
-          "optional": true
+          }
+        },
+        {
+          "text": "Head north-east.",
+          "ref": null
+        },
+        {
+          "text": "Go north one step.",
+          "ref": null
+        },
+        {
+          "text": "Go east one step.",
+          "ref": null
+        },
+        {
+          "text": "Ladder to Ice Path B1F.",
+          "ref": null
+        },
+        {
+          "text": "Head north-west.",
+          "ref": null
+        },
+        {
+          "text": "Go west one step.",
+          "ref": null
+        },
+        {
+          "text": "Go north about 10 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head north-east.",
+          "ref": null
+        },
+        {
+          "text": "Go east 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go south about 6 steps.",
+          "ref": null
+        },
+        {
+          "text": "Push the boulder.",
+          "ref": null
+        },
+        {
+          "text": "Go east 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Push the boulder.",
+          "ref": null
+        },
+        {
+          "text": "Go north one step.",
+          "ref": null
+        },
+        {
+          "text": "Push the boulder.",
+          "ref": null
+        },
+        {
+          "text": "Head south-west.",
+          "ref": null
+        },
+        {
+          "text": "Push the boulder.",
+          "ref": null
+        },
+        {
+          "text": "Go west 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Push the boulder.",
+          "ref": null
+        },
+        {
+          "text": "Go north 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Fall through the hole to Ice Path B2F Mahogany side.",
+          "ref": null
+        },
+        {
+          "text": "Max Potion (item ball) is here. Detour of 8 steps.",
+          "ref": {
+            "type": "item",
+            "item": "MAX_POTION",
+            "map": "ICE_PATH_B2F_MAHOGANY_SIDE"
+          }
+        },
+        {
+          "text": "Warp to Ice Path B1F.",
+          "ref": null
+        },
+        {
+          "text": "Go north 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go east 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Push the boulder.",
+          "ref": null
+        },
+        {
+          "text": "Go south one step.",
+          "ref": null
+        },
+        {
+          "text": "Go north one step.",
+          "ref": null
+        },
+        {
+          "text": "Push the boulder.",
+          "ref": null
+        },
+        {
+          "text": "Go west 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head south-east.",
+          "ref": null
+        },
+        {
+          "text": "Go south 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Push the boulder.",
+          "ref": null
+        },
+        {
+          "text": "Go east about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "Push the boulder 2 times.",
+          "ref": null
+        },
+        {
+          "text": "Go south 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head south-east.",
+          "ref": null
+        },
+        {
+          "text": "Go south one step.",
+          "ref": null
+        },
+        {
+          "text": "Push the boulder.",
+          "ref": null
+        },
+        {
+          "text": "Head north-west.",
+          "ref": null
+        },
+        {
+          "text": "Go east one step.",
+          "ref": null
+        },
+        {
+          "text": "Push the boulder.",
+          "ref": null
+        },
+        {
+          "text": "Go north one step.",
+          "ref": null
+        },
+        {
+          "text": "Push the boulder 4 times.",
+          "ref": null
+        },
+        {
+          "text": "Go west about 5 steps.",
+          "ref": null
+        },
+        {
+          "text": "Fall through the hole to Ice Path B2F Mahogany side.",
+          "ref": null
+        },
+        {
+          "text": "Carbos (hidden) is here. Detour of 9 steps.",
+          "ref": {
+            "type": "item",
+            "item": "CARBOS",
+            "map": "ICE_PATH_B2F_MAHOGANY_SIDE"
+          }
+        },
+        {
+          "text": "Warp to Ice Path B1F.",
+          "ref": null
+        },
+        {
+          "text": "Go west 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go north 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Push the boulder.",
+          "ref": null
+        },
+        {
+          "text": "Head south-east.",
+          "ref": null
+        },
+        {
+          "text": "Go west one step.",
+          "ref": null
+        },
+        {
+          "text": "Push the boulder.",
+          "ref": null
+        },
+        {
+          "text": "Head south-east.",
+          "ref": null
+        },
+        {
+          "text": "Fall through the hole to Ice Path B2F Mahogany side.",
+          "ref": null
+        },
+        {
+          "text": "Head north-east.",
+          "ref": null
+        },
+        {
+          "text": "Go south one step.",
+          "ref": null
+        },
+        {
+          "text": "Full Heal (item ball) is here.",
+          "ref": {
+            "type": "item",
+            "item": "FULL_HEAL",
+            "map": "ICE_PATH_B2F_MAHOGANY_SIDE"
+          }
+        },
+        {
+          "text": "Go south 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go east one step.",
+          "ref": null
+        },
+        {
+          "text": "Ladder to Ice Path B3F.",
+          "ref": null
+        },
+        {
+          "text": "Go east 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go south 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Nevermeltice (item ball) is here. One step aside.",
+          "ref": {
+            "type": "item",
+            "item": "NEVERMELTICE",
+            "map": "ICE_PATH_B3F"
+          }
+        },
+        {
+          "text": "Head south-east.",
+          "ref": null
+        },
+        {
+          "text": "Go east about 6 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go north 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go east one step.",
+          "ref": null
+        },
+        {
+          "text": "Ladder to Ice Path B2F Blackthorn side.",
+          "ref": null
+        },
+        {
+          "text": "Go north 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go east about 5 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go south about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "TM Rest (item ball) is here. Detour of 2 steps.",
+          "ref": {
+            "type": "item",
+            "item": "TM_REST",
+            "map": "ICE_PATH_B2F_BLACKTHORN_SIDE"
+          }
+        },
+        {
+          "text": "Go west one step.",
+          "ref": null
+        },
+        {
+          "text": "Ice Heal (hidden) is here. Detour of 5 steps.",
+          "ref": {
+            "type": "item",
+            "item": "ICE_HEAL",
+            "map": "ICE_PATH_B2F_BLACKTHORN_SIDE"
+          }
+        },
+        {
+          "text": "Go south one step.",
+          "ref": null
+        },
+        {
+          "text": "Ladder to Ice Path B1F.",
+          "ref": null
+        },
+        {
+          "text": "Head north-east.",
+          "ref": null
+        },
+        {
+          "text": "Go east about 5 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go south 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Max Potion (hidden) is here. One step aside.",
+          "ref": {
+            "type": "item",
+            "item": "MAX_POTION",
+            "map": "ICE_PATH_B1F"
+          }
+        },
+        {
+          "text": "Head south-east.",
+          "ref": null
+        },
+        {
+          "text": "Head north-west.",
+          "ref": null
+        },
+        {
+          "text": "Head north-west.",
+          "ref": null
+        },
+        {
+          "text": "Go west about 5 steps.",
+          "ref": null
+        },
+        {
+          "text": "Iron (item ball) is here. Detour of 7 steps.",
+          "ref": {
+            "type": "item",
+            "item": "IRON",
+            "map": "ICE_PATH_B1F"
+          }
+        },
+        {
+          "text": "Head north-west.",
+          "ref": null
+        },
+        {
+          "text": "Head north-west.",
+          "ref": null
+        },
+        {
+          "text": "Go north 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Ladder to Ice Path 1F.",
+          "ref": null
+        },
+        {
+          "text": "Go south about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head south-west.",
+          "ref": null
+        },
+        {
+          "text": "Go south one step.",
+          "ref": null
+        },
+        {
+          "text": "Pp Up (item ball) is here. Detour of 2 steps.",
+          "ref": {
+            "type": "item",
+            "item": "PP_UP",
+            "map": "ICE_PATH_1F"
+          }
+        },
+        {
+          "text": "Go east 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go south about 4 steps.",
+          "ref": null
         },
         {
           "text": "Leave toward Blackthorn City.",
           "ref": null
-        },
-        {
-          "text": "Optional detour: Ice Path B1F. It is off the story path, 19 steps from the route.",
-          "ref": null,
-          "optional": true
-        },
-        {
-          "text": "Optional detour: Ice Path B2F Mahogany side. Come back later with Waterfall.",
-          "ref": null,
-          "optional": true
-        },
-        {
-          "text": "Optional detour: Ice Path B2F Blackthorn side. Come back later with Waterfall.",
-          "ref": null,
-          "optional": true
         }
       ],
       "reachedExit": true,
@@ -14802,7 +15303,7 @@
           "ref": null
         },
         {
-          "text": "Go north one step.",
+          "text": "Head north-west.",
           "ref": null
         },
         {
@@ -14810,19 +15311,35 @@
           "ref": null
         },
         {
+          "text": "Go west 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go north one step.",
+          "ref": null
+        },
+        {
           "text": "Door into Blackthorn Mart.",
           "ref": null
         },
         {
-          "text": "Go east 2 steps.",
+          "text": "Go north about 5 steps.",
           "ref": null
         },
         {
-          "text": "Go north about 6 steps.",
+          "text": "Go west about 6 steps.",
           "ref": null
         },
         {
-          "text": "Go east about 8 steps.",
+          "text": "Go north 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go west about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "Door into Move Deleter's house.",
           "ref": null
         },
         {
@@ -14834,19 +15351,11 @@
           "ref": null
         },
         {
-          "text": "Go north 2 steps.",
+          "text": "Go north one step.",
           "ref": null
         },
         {
-          "text": "Go east about 4 steps.",
-          "ref": null
-        },
-        {
-          "text": "Head south-east.",
-          "ref": null
-        },
-        {
-          "text": "Go east one step.",
+          "text": "Go east 3 steps.",
           "ref": null
         },
         {
@@ -14854,27 +15363,19 @@
           "ref": null
         },
         {
-          "text": "Go west about 7 steps.",
+          "text": "Go east about 5 steps.",
           "ref": null
         },
         {
-          "text": "Go south about 6 steps.",
+          "text": "Go north 2 steps.",
           "ref": null
         },
         {
-          "text": "Go west about 5 steps.",
+          "text": "Go east 2 steps.",
           "ref": null
         },
         {
-          "text": "Go north about 14 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go west about 7 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go south one step.",
+          "text": "Go north 3 steps.",
           "ref": null
         },
         {
@@ -14912,11 +15413,6 @@
         {
           "text": "Leave toward Route 44.",
           "ref": null
-        },
-        {
-          "text": "Optional detour: Move Deleter's house. It is off the story path, 13 steps from the route.",
-          "ref": null,
-          "optional": true
         },
         {
           "text": "Optional detour: Dragons Den B1F. It is off the story path, 12 steps from the route.",
@@ -15228,7 +15724,7 @@
           }
         },
         {
-          "text": "A gym or cave puzzle blocks the last tiles. The push order is not in the map data.",
+          "text": "Blackthorn Gym 2F: Strength boulders and the holes they drop through are in the map data. The push order is not solved, so no path is drawn across them.",
           "ref": null
         }
       ],
@@ -19850,15 +20346,15 @@
       ],
       "walk": [
         {
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf, Waterfall, Whirlpool.",
+          "ref": null
+        },
+        {
           "text": "Enter from Route 1.",
           "ref": null
         },
         {
-          "text": "Go north about 9 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go east about 16 steps.",
+          "text": "Go north about 8 steps.",
           "ref": null
         },
         {
@@ -19870,28 +20366,44 @@
           "ref": null
         },
         {
-          "text": "Go east about 7 steps.",
+          "text": "Go east about 6 steps.",
           "ref": null
         },
         {
-          "text": "Go north 3 steps.",
+          "text": "Head south-east.",
           "ref": null
         },
         {
-          "text": "Go east about 10 steps.",
+          "text": "Go east about 4 steps.",
           "ref": null
         },
         {
-          "text": "Go south about 4 steps.",
+          "text": "Door into Viridian Mart.",
           "ref": null
         },
         {
-          "text": "Door into Viridian Gym.",
+          "text": "Go east 3 steps.",
           "ref": null
         },
         {
-          "text": "Go east one step.",
+          "text": "Go north one step.",
           "ref": null
+        },
+        {
+          "text": "Door to Viridian Gym.",
+          "ref": null
+        },
+        {
+          "text": "Go north about 14 steps.",
+          "ref": null
+        },
+        {
+          "text": "Leader Blue is here. Pidgeot Lv56, Alakazam Lv54, Rhydon Lv56, Gyarados Lv58, Exeggutor Lv58, Arcanine Lv58.",
+          "ref": {
+            "type": "trainer",
+            "class": "BLUE",
+            "id": "BLUE1"
+          }
         },
         {
           "text": "Leader Blue is here. This finishes the step. Pidgeot Lv56, Alakazam Lv54, Rhydon Lv56, Gyarados Lv58, Exeggutor Lv58, Arcanine Lv58.",
@@ -19902,13 +20414,8 @@
           }
         },
         {
-          "text": "A gym or cave puzzle blocks the last tiles. The push order is not in the map data.",
+          "text": "Leave toward Route 2.",
           "ref": null
-        },
-        {
-          "text": "Optional detour: Viridian Mart. It is off the story path, 15 steps from the route.",
-          "ref": null,
-          "optional": true
         }
       ],
       "reachedExit": true,
@@ -20639,7 +21146,15 @@
           "ref": null
         },
         {
-          "text": "Go west about 5 steps.",
+          "text": "Head north-west.",
+          "ref": null
+        },
+        {
+          "text": "Go north one step.",
+          "ref": null
+        },
+        {
+          "text": "Go west about 7 steps.",
           "ref": null
         },
         {
@@ -20647,7 +21162,7 @@
           "ref": null
         },
         {
-          "text": "Go west about 4 steps.",
+          "text": "Go west 2 steps.",
           "ref": null
         },
         {
@@ -20655,11 +21170,11 @@
           "ref": null
         },
         {
-          "text": "Go west about 6 steps.",
+          "text": "Go west 3 steps.",
           "ref": null
         },
         {
-          "text": "Go north about 12 steps.",
+          "text": "Go north about 8 steps.",
           "ref": null
         },
         {

@@ -655,6 +655,9 @@ def parse_map(path: Path, map_id: str, tile_w: int, tile_h: int, fruit: dict[str
                 "script": obj.group(6),
             })
 
+    consts = re.findall(r"^\tconst (\w+)", text, re.M)
+    paired = list(zip(consts, objects))
+
     def coords_for(name: str):
         return next((o for o in objects if o["script"] == name), None)
 
@@ -804,6 +807,12 @@ def parse_map(path: Path, map_id: str, tile_w: int, tile_h: int, fruit: dict[str
                 continue
             body = bodies.get(script, "")
             if re.search(rf"\b(?:iftrue|iffalse|sjump|jump)\s+{fn_name}\b", body):
+                target = bodies.get(fn_name, "")
+                own = next((const for const, candidate in paired if candidate is obj), "")
+                moved = re.findall(r"\b(?:moveobject|appear)\s+(\w+)", target)
+                # The item belongs to the person the script moves on screen, not the trigger.
+                if own and moved and own not in moved and any(name in consts for name in moved):
+                    continue
                 gifts.extend(fn_gifts)
         add_npc(script, obj["sprite"], obj["x"], obj["y"], gifts, flags)
 
