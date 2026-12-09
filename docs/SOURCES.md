@@ -68,7 +68,7 @@ A sample that agrees in all three: Flash is Sprout Tower, Swift is Union Cave B1
 
 ## Walkthrough
 
-`app/data/guide.json` is built by `scripts/build_guide.py` from pret/pokecrystal commit `POKECRYSTAL_COMMIT` in `scripts/build_crystal.py` (`96e5274b`). Map scripts supply item balls, hidden items, gifts, NPCs, and trainers. `parties.asm` supplies levels. `marts.asm` supplies shops. `data/wild` supplies grass by morning, day, and night, and surf encounters. The step order and the "next" sentences are the only hand-written part (`scripts/guide_steps.json`). The numbered walk inside each step is a path through the map's collision grid, warps, and connections (`scripts/map_walk.py`). Nothing is copied from a published walkthrough.
+`app/data/guide.json` is built by `scripts/build_guide.py` from pret/pokecrystal commit `POKECRYSTAL_COMMIT` in `scripts/build_crystal.py` (`96e5274b`). Map scripts supply item balls, hidden items, gifts, NPCs, and trainers. `parties.asm` supplies levels. `marts.asm` supplies shops. `data/wild` supplies grass by morning, day, and night, and surf encounters. The step order and the "next" sentences are the only hand-written part (`scripts/guide_steps.json`). The numbered walk inside each step is a path through the map's collision grid, warps, and connections (`scripts/map_walk.py`). Ice keeps the entry direction until a normal tile or an obstacle, ledges hop two tiles, and a Strength boulder on its hole warp falls through and blocks the paired tile below. An HM found in the same step is not treated as already owned until the walk reaches that item. Nothing is copied from a published walkthrough.
 
 ## Other sources evaluated (not bundled)
 
