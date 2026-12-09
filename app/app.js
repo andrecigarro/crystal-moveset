@@ -441,7 +441,6 @@ function renderGuide() {
         <p>${esc(step.next)}</p>
         ${(step.gates || []).map((gate) => `<p class="why">${esc(gate)}</p>`).join("")}
         ${walk}
-        ${index === here && steps[index + 1] ? `<button class="primary" data-done="${index}">Mark step done</button>` : ""}
         ${section("Items", items)}
         ${section("NPCs", npcs)}
         ${section("Trainers", trainers)}
@@ -464,21 +463,6 @@ function renderGuide() {
       walkTicks[id] = walkTicks[id] || {};
       walkTicks[id][box.dataset.i] = box.checked;
       localStorage.setItem(WALK_KEY, JSON.stringify(walkTicks));
-    });
-  });
-  el.querySelectorAll("[data-done]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const index = Number(btn.dataset.done);
-      const next = steps[index + 1];
-      if (!next) return;
-      guideStepId = next.id;
-      const nextAt = CrystalProgress.indexOf(PROGRESS, next.progress);
-      const now = CrystalProgress.indexOf(PROGRESS, checkpointId);
-      if (nextAt > now) checkpointId = next.progress;
-      saveProgress();
-      setView("guide");
-      const node = document.getElementById("step-" + guideStepId);
-      if (node) node.scrollIntoView({ block: "start" });
     });
   });
 }
