@@ -416,19 +416,11 @@ function renderGuide() {
     const section = (title, rows) => rows.length
       ? `<details class="fold"><summary>${title} (${rows.length})</summary><div class="body">${rows.map((row) => `<p class="where">${esc(row)}</p>`).join("")}</div></details>`
       : "";
-    const directions = [];
-    const detours = [];
-    for (const row of step.walk || []) {
-      if (row.optional) detours.push(row.text);
-      else directions.push(row.text);
-    }
     return `<details class="area ${index === here ? "here" : ""}" id="step-${esc(step.id)}" ${index === here ? "open" : ""}>
       <summary>${esc(step.title)}${index === here ? " · you are here" : ""}</summary>
       <div class="body">
-        <p>${esc(step.next)}</p>
+        ${step.next.split("\n\n").map((paragraph) => `<p>${esc(paragraph)}</p>`).join("")}
         ${(step.gates || []).map((gate) => `<p class="why">${esc(gate)}</p>`).join("")}
-        ${section("Detailed directions", directions)}
-        ${section("Optional detours", detours)}
         ${section("Items", items)}
         ${section("NPCs", npcs)}
         ${section("Trainers", trainers)}
