@@ -9,7 +9,7 @@
       "id": "new-bark",
       "title": "New Bark Town",
       "progress": "new-bark",
-      "next": "Get your Pokégear from Mom and choose a starter at Professor Elm’s lab. Leave town west onto Route 29.",
+      "next": "Before leaving home, talk to Mom for your Pokégear. At Elm’s lab, choose your starter and hear him out about the errand to Mr. Pokémon. With your first partner beside you, leave town to the west for Route 29.",
       "gates": [],
       "maps": [
         {
@@ -157,7 +157,7 @@
       "id": "route-29",
       "title": "Route 29",
       "progress": "new-bark",
-      "next": "Stay on Route 29 heading west until you reach Cherrygrove City.",
+      "next": "Follow Route 29 west through the grass and around the ledges. While you’re still on the New Bark side of the route, you can look for a Potion just east of the northeastern grass patch. Once you’re back on the main path, keep west until the roofs of Cherrygrove come into view.",
       "gates": [],
       "maps": [
         {
@@ -410,7 +410,7 @@
       "id": "cherrygrove",
       "title": "Cherrygrove City",
       "progress": "new-bark",
-      "next": "Follow the Guide Gent for the Map Card if you want it, then take the north exit onto Route 30.",
+      "next": "The old man near the entrance offers a tour of Cherrygrove. Go with him if you’d like the Map Card for your Pokégear. The Pokémon Center is a good place to heal before taking the road north to Route 30.",
       "gates": [],
       "maps": [
         {
@@ -606,7 +606,7 @@
       "id": "route-30",
       "title": "Route 30",
       "progress": "new-bark",
-      "next": "Follow Route 30 north. On Elm’s errand, take the branch to Mr. Pokémon’s house and bring the Mystery Egg back to Elm. When the path to Route 31 is clear, follow it toward Violet City.",
+      "next": "On your first visit, follow the path past the Berry house and take the eastern fork toward Mr. Pokémon. Check the fruit tree by the Berry house while you’re there. At the house at the far end of the route, Mr. Pokémon hands you the Mystery Egg and Oak gives you the Pokédex.\n\nElm calls as you leave. Head back through Cherrygrove, where your rival challenges you, and bring the Egg to Elm. When you return to Route 30, take the branch where the battling trainers used to block the road. Follow it north to Route 31.",
       "gates": [],
       "maps": [
         {
@@ -1010,7 +1010,7 @@
       "id": "route-31",
       "title": "Route 31",
       "progress": "new-bark",
-      "next": "Exit west through the gate into Violet City.",
+      "next": "As Route 31 starts to turn west, look just past the Dark Cave entrance for a Potion. Farther west, the tree beside the man near the pond has a Bitter Berry. Continue through the grass to the gate into Violet City.",
       "gates": [],
       "maps": [
         {
@@ -1336,7 +1336,7 @@
       "id": "violet",
       "title": "Violet City",
       "progress": "violet",
-      "next": "Sprout Tower is in the north of the city. The gym is east.",
+      "next": "Sprout Tower is at the north end of Violet. Visit the sages there before heading to the gym on the east side of town. Once you can Surf, the water in Violet also gives you access to areas you can’t reach on this first visit.",
       "gates": [],
       "maps": [
         {
@@ -1502,7 +1502,7 @@
       "id": "sprout-tower",
       "title": "Sprout Tower",
       "progress": "violet",
-      "next": "Take the ladders upstairs until you reach Sage Li. Defeat him to get HM Flash, then return to Violet City.",
+      "next": "The ladders in Sprout Tower take you between floors as you make your way past the sages. On 3F, look toward the northeastern corner for an Escape Rope. Continue to Sage Li, who gives you HM Flash after you beat him, then head back to town.",
       "gates": [],
       "maps": [
         {
@@ -2008,7 +2008,7 @@
       "id": "zephyr",
       "title": "Violet Gym",
       "progress": "zephyr",
-      "next": "Defeat Falkner in Violet Gym. Leave Violet City south toward Route 32 when you’re ready to continue.",
+      "next": "Follow the gym’s raised walkway past the Bird Keepers to Falkner. After you claim the Zephyr Badge, listen for Elm’s call and visit his aide at the Pokémon Center for the Egg. When you’re ready to leave Violet, take the southern road to Route 32.",
       "gates": [
         "The Zephyr Badge is the one that lets Flash work in the field."
       ],
@@ -2171,7 +2171,7 @@
       "id": "route-32",
       "title": "Route 32 and the ruins",
       "progress": "route-32",
-      "next": "Follow Route 32 south. The Pokémon Center near the southern end is beside the entrance to Union Cave.",
+      "next": "Follow Route 32 south toward the coast. Where the route widens, you can follow the grass or cross the boardwalk past the fishermen. Both paths lead toward the Pokémon Center. Heal there if you need to, then enter Union Cave nearby.",
       "gates": [],
       "maps": [
         {
@@ -2938,7 +2938,7 @@
       "id": "union-cave",
       "title": "Union Cave",
       "progress": "route-32",
-      "next": "Follow the main passage through Union Cave to Route 33. Continue west from the cave exit to Azalea Town.",
+      "next": "Stay with the passage on the entrance floor as it winds south. There’s an Awakening on that floor toward the southern end if you want to collect it. The exit brings you onto Route 33, where the road west leads into Azalea.",
       "gates": [],
       "maps": [
         {
@@ -3857,7 +3857,7 @@
       "id": "azalea",
       "title": "Azalea Town",
       "progress": "hive",
-      "next": "Talk to Kurt to open the way into Slowpoke Well. After clearing the well, challenge Bugsy in the gym and leave Azalea west for Ilex Forest.",
+      "next": "Team Rocket is guarding the well. Visit Kurt at his house and follow him to Slowpoke Well when he rushes out. With the well cleared, Bugsy’s gym is your next stop. The road west leads to Ilex Forest, but your rival is waiting near that exit.",
       "gates": [
         "The well is blocked by Team Rocket until Kurt's problem is dealt with."
       ],
@@ -4359,7 +4359,7 @@
       "id": "slowpoke-well",
       "title": "Slowpoke Well",
       "progress": "hive",
-      "next": "Go down into the well and defeat the Rocket Grunts, then return to Azalea Town.",
+      "next": "Climb down into the well and make your way past the Rocket Grunts on the first basement floor. If you need extra healing, look for a Super Potion toward the north side of that floor. Beat the last Grunt and head back to Azalea.",
       "gates": [],
       "maps": [
         {
@@ -4715,7 +4715,7 @@
       "id": "ilex",
       "title": "Ilex Forest",
       "progress": "ilex",
-      "next": "Help the apprentice catch the runaway Farfetch’d and get HM Cut from the Charcoal Master. Cut the small tree blocking the main path, then follow the forest trail to Route 34.",
+      "next": "Talk to the apprentice, then circle around the runaway Farfetch’d so it moves back toward him. The Charcoal Master gives you HM Cut once the bird is back. Cut the small tree blocking the trail and keep going through the forest until you reach the gate to Route 34.",
       "gates": [],
       "maps": [
         {
@@ -5246,7 +5246,7 @@
       "id": "route-34",
       "title": "Route 34",
       "progress": "ilex",
-      "next": "North is Goldenrod City. The Day-Care is on this route.",
+      "next": "Follow the road north and you’ll pass the Day-Care on your way to Goldenrod. Once you have Surf, you can return to explore the water along the west side of this route.",
       "gates": [],
       "maps": [
         {
@@ -5803,7 +5803,7 @@
       "id": "goldenrod",
       "title": "Goldenrod City",
       "progress": "goldenrod",
-      "next": "The department store and Game Corner are in town. The gym is north.",
+      "next": "Goldenrod’s department store and Game Corner are useful stops before the gym. When you’re ready for Whitney, head to the north side of town. Remember the flower shop near the gym. You’ll come back for the SquirtBottle after earning the badge.",
       "gates": [
         "The flower shop gives the SquirtBottle after the Plain Badge.",
         "After the Hall of Fame, the man outside the Game Corner teaches one move on Wednesday or Saturday for 4000 coins."
@@ -6194,7 +6194,7 @@
       "id": "plain",
       "title": "Goldenrod Gym",
       "progress": "plain",
-      "next": "Defeat Whitney and speak to her again to collect the Plain Badge. Pick up the SquirtBottle at the flower shop, then leave Goldenrod north onto Route 35.",
+      "next": "After you beat Whitney, give her a moment and speak to her again to collect the Plain Badge. Visit the flower shop for the SquirtBottle before you leave Goldenrod. Route 35 leads north from town to National Park.",
       "gates": [
         "The Plain Badge is what the flower shop is waiting on."
       ],
@@ -6485,7 +6485,7 @@
       "id": "national-park",
       "title": "National Park and Route 35",
       "progress": "goldenrod",
-      "next": "Follow Route 35 north into National Park and take the park’s east gate onto Route 36.",
+      "next": "Follow Route 35 north into National Park. If you want TM Dig, look for a gap in the northeast fence. Slip through and follow the outside of the fence around the west side toward the southwest corner. Return to the park and use the east gate for Route 36.",
       "gates": [],
       "maps": [
         {
@@ -7316,7 +7316,7 @@
       "id": "route-36",
       "title": "Route 36",
       "progress": "route-36",
-      "next": "Use the SquirtBottle on Sudowoodo. Once the path opens, head north along Route 37 to Ecruteak.",
+      "next": "Use the SquirtBottle on the odd tree to reveal Sudowoodo. After the encounter, talk to the man on the road east of the tree for TM Rock Smash. Return to the junction and take the branch north onto Route 37 for Ecruteak.",
       "gates": [
         "Sudowoodo blocks the path until the SquirtBottle is used."
       ],
@@ -7646,7 +7646,7 @@
       "id": "ecruteak",
       "title": "Ecruteak City",
       "progress": "ecruteak",
-      "next": "Visit the Burned Tower before challenging Morty. At the Dance Theatre, defeat the Kimono Girls and speak to the man in the audience to get HM Surf.",
+      "next": "Begin at the Burned Tower in the north of town. Your rival is inside, and the encounter in the basement opens the way to Morty. Before leaving Ecruteak, visit the Dance Theatre. After defeating the Kimono Girls, talk to the man in the audience for HM Surf.",
       "gates": [
         "Surf comes from the Kimono Girls in the Dance Theatre."
       ],
@@ -8273,7 +8273,7 @@
       "id": "fog",
       "title": "Ecruteak Gym",
       "progress": "fog",
-      "next": "Defeat Morty to use Surf outside battle. Leave Ecruteak by the west gate onto Route 38.",
+      "next": "The dark floor in Morty’s gym hides the path. Use the other trainers as landmarks and watch where the visible walkway ends. After earning the Fog Badge, you can use Surf outside battle. For Olivine, leave Ecruteak through the west gate.",
       "gates": [
         "The Fog Badge lets Surf work in the field."
       ],
@@ -8526,7 +8526,7 @@
       "id": "route-38",
       "title": "Routes 38 and 39",
       "progress": "olivine",
-      "next": "Follow Route 38 west to Route 39, then turn south past Moomoo Farm into Olivine City.",
+      "next": "Follow Route 38 west until it becomes Route 39, then turn south toward Olivine. You’ll pass Moomoo Farm on the way. If the farm’s Miltank is still sick, keep it in mind when you collect Berries.",
       "gates": [],
       "maps": [
         {
@@ -9288,7 +9288,7 @@
       "id": "olivine",
       "title": "Olivine City",
       "progress": "olivine",
-      "next": "Climb the lighthouse in the southeast of town and speak to Jasmine about Amphy. Then leave Olivine west and Surf south along Routes 40 and 41 to Cianwood.",
+      "next": "Jasmine is upstairs in the lighthouse in the southeast, looking after Amphy. As you work your way up, look on the east side of 5F for a Rare Candy. After Jasmine explains what Amphy needs, leave Olivine to the west and Surf south along Routes 40 and 41 to Cianwood.",
       "gates": [],
       "maps": [
         {
@@ -9807,7 +9807,7 @@
       "id": "cianwood",
       "title": "Cianwood City",
       "progress": "cianwood",
-      "next": "Pick up the SecretPotion at the pharmacy after speaking to Jasmine in the lighthouse. The gym is at the north end of town.",
+      "next": "Go to the pharmacy with Jasmine’s request and collect the SecretPotion. The gym is at the north end of town. Stop there before heading back across the water if you want to unlock Fly for the trip.",
       "gates": [],
       "maps": [
         {
@@ -10031,7 +10031,7 @@
       "id": "storm",
       "title": "Cianwood Gym",
       "progress": "storm",
-      "next": "Defeat Chuck, then talk to his wife outside the gym to get HM Fly. Return to Olivine with the SecretPotion.",
+      "next": "Use Strength to get through the boulders in Chuck’s gym and defeat him for the Storm Badge. On your way out, speak to his wife outside for HM Fly. With the SecretPotion in hand, you can fly straight back to Olivine.",
       "gates": [
         "The Storm Badge lets Fly work in the field."
       ],
@@ -10259,7 +10259,7 @@
       "id": "mineral",
       "title": "Olivine Gym",
       "progress": "mineral",
-      "next": "Give Jasmine the SecretPotion at the top of the lighthouse, then challenge her in Olivine Gym. Return to Ecruteak and leave east onto Route 42.",
+      "next": "Bring the SecretPotion up to Jasmine in the lighthouse. Once Amphy is recovering, Jasmine returns to her gym and you can challenge her there. After the Mineral Badge, head back through Ecruteak and take its east exit onto Route 42.",
       "gates": [
         "The Mineral Badge lets Strength work in the field."
       ],
@@ -10357,7 +10357,7 @@
       "id": "route-42",
       "title": "Route 42 and Mt. Mortar",
       "progress": "ecruteak",
-      "next": "Continue east toward Mahogany Town. Use Surf to cross the water along the route, or take the path through Mt. Mortar.",
+      "next": "Follow Route 42 east toward Mahogany and Surf across the first pond. Check the southwest side of the big rock in the water for a hidden Max Potion. On the strip of land between the ponds, cut the tree to the south if you want to pick Apricorns. Then cross the second pond and continue east into town.",
       "gates": [],
       "maps": [
         {
@@ -11459,7 +11459,7 @@
       "id": "mahogany",
       "title": "Mahogany Town",
       "progress": "lake-of-rage",
-      "next": "North through the Route 43 gate to the Lake of Rage.",
+      "next": "For now, take the road north out of Mahogany. Route 43 leads to the Lake of Rage. If you want to avoid the Rocket toll, reach the lake through the grass instead of entering the gatehouse on Route 43.",
       "gates": [],
       "maps": [
         {
@@ -11589,7 +11589,7 @@
       "id": "lake",
       "title": "Lake of Rage",
       "progress": "lake-of-rage",
-      "next": "Surf out to the red Gyarados. After the encounter, talk to Lance by the lake, then return south to Mahogany.",
+      "next": "Surf out to the red Gyarados and finish the encounter. Once you’re back on shore, talk to Lance. He heads to Mahogany to investigate, so return south and meet him at the town’s shop.",
       "gates": [
         "The red Gyarados is the Pokémon on the lake."
       ],
@@ -12206,7 +12206,7 @@
       "id": "rocket-hq",
       "title": "Team Rocket HQ",
       "progress": "rocket-hq",
-      "next": "Enter the hideout beneath the Mahogany shop. Get the two passwords from the Rocket Grunts and follow Murkrow to open the generator room. Clear the Electrode with Lance to receive HM Whirlpool.",
+      "next": "Follow Lance beneath the Mahogany shop. The Grunts give you passwords that open the boss’s room. After the fight there, follow Murkrow back to the generator door. Clear out the Electrode with Lance and he’ll give you HM Whirlpool.",
       "gates": [
         "Clearing this base is what sends you back to the Goldenrod Radio Tower."
       ],
@@ -12783,7 +12783,7 @@
       "id": "radio-tower",
       "title": "Radio Tower",
       "progress": "radio-tower",
-      "next": "Climb Goldenrod’s Radio Tower to get the Basement Key. Rescue the real Director in the Underground, then bring the Card Key back to the tower to reach the remaining Rocket Executives.",
+      "next": "Climb the Radio Tower until the impostor Director drops the Basement Key. Use it in the Goldenrod Underground and work through the switch room to find the real Director. He gives you the Card Key. Back in the Radio Tower, use it on the third-floor shutter and continue upstairs to stop the takeover.",
       "gates": [
         "The EXPN Card is the radio upgrade from the Lavender Radio Tower later. This tower is the Rocket takeover."
       ],
@@ -13705,7 +13705,7 @@
       "id": "glacier",
       "title": "Mahogany Gym",
       "progress": "glacier",
-      "next": "Defeat Pryce. When the way east is open, follow Route 44 from Mahogany to Ice Path.",
+      "next": "Cross the ice in Mahogany Gym and defeat Pryce. Once Team Rocket’s takeover is over and the exit east is clear, follow Route 44 from Mahogany to Ice Path.",
       "gates": [
         "The Glacier Badge lets Whirlpool work in the field."
       ],
@@ -13962,7 +13962,7 @@
       "id": "ice-path",
       "title": "Ice Path",
       "progress": "ice-path",
-      "next": "Cross the first ice puzzle and pick up HM Waterfall on 1F. On B1F, push the Strength boulders through the holes so you can use them to stop on the ice below. Follow the ladders back up and take the exit to Blackthorn City.",
+      "next": "After crossing the first large ice sheet, look for the smaller ice puzzle off the main passage. Solve that one to reach HM Waterfall before going downstairs.\n\nOn B1F, use Strength to drop the boulders through the holes. They become stopping points on the ice below. Aim for the ladder on the central platform, then follow the passages and ladders back up to the Blackthorn exit.",
       "gates": [],
       "maps": [
         {
@@ -15085,7 +15085,7 @@
       "id": "blackthorn",
       "title": "Blackthorn City",
       "progress": "rising",
-      "next": "The gym is in town. The Dragon's Den is north. The Move Deleter's house is here.",
+      "next": "Visit Blackthorn Gym when you arrive. Behind the gym, the water leads to Dragon’s Den. Remember that entrance for after your battle with Clair. If you need to free a move slot, the Move Deleter is in town.",
       "gates": [],
       "maps": [
         {
@@ -15436,7 +15436,7 @@
       "id": "rising",
       "title": "Blackthorn Gym",
       "progress": "rising",
-      "next": "Defeat Clair, then answer the elder’s questions at the shrine in Dragon’s Den to earn the Rising Badge. For the Pokémon League, return to New Bark Town and Surf east onto Route 27.",
+      "next": "Clair sends you to Dragon’s Den after the battle. Surf behind the gym, use Whirlpool on the way to the shrine, and answer the elder’s questions to earn the Rising Badge. From there, make your way back to New Bark Town for the trip to the League.",
       "gates": [
         "The Rising Badge lets Waterfall work in the field."
       ],
@@ -15744,7 +15744,7 @@
       "id": "route-26",
       "title": "Routes 26 and 27",
       "progress": "victory-road",
-      "next": "From New Bark Town, Surf east and use Waterfall in Tohjo Falls. Continue east along Route 27, then follow Route 26 north to the Pokémon League gate.",
+      "next": "Surf east out of New Bark into Tohjo Falls and use Waterfall to pass through. Once back outside, continue east along Route 27. The road turns north onto Route 26 and eventually reaches the Pokémon League gate.",
       "gates": [],
       "maps": [
         {
@@ -16655,7 +16655,7 @@
       "id": "victory-road",
       "title": "Victory Road",
       "progress": "victory-road",
-      "next": "Follow the cave passages toward the north exit. After the rival battle near the exit, continue to Indigo Plateau.",
+      "next": "Follow the ladders through Victory Road. Near the upper end of the cave, look for a hole on the west side. Drop through it if you want TM Earthquake, then climb back toward the exit. Your rival is waiting near the way out to Indigo Plateau.",
       "gates": [],
       "maps": [
         {
@@ -17086,7 +17086,7 @@
       "id": "indigo",
       "title": "Indigo Plateau",
       "progress": "hall-of-fame",
-      "next": "Will, Koga, Bruno, Karen, then Lance.",
+      "next": "Rest and stock up at Indigo Plateau before going through the League doors. Will, Koga, Bruno, and Karen await in that order. Defeat them to reach Lance, the final battle before the Hall of Fame.",
       "gates": [],
       "maps": [
         {
@@ -17568,7 +17568,7 @@
       "id": "kanto-arrival",
       "title": "S.S. Aqua and Vermilion",
       "progress": "kanto",
-      "next": "Vermilion is the port. A Snorlax blocks the east exit until the radio can wake it.",
+      "next": "Collect the S.S. Ticket from Elm and board the ship in Olivine. It brings you to Vermilion. Snorlax is asleep across the eastern way out, so leave north toward Saffron while you work on the radio upgrade.",
       "gates": [
         "Snorlax sleeps in Vermilion until the EXPN Card from the Lavender Radio Tower is in the radio."
       ],
@@ -17753,7 +17753,7 @@
       "id": "lavender",
       "title": "Lavender Town",
       "progress": "kanto",
-      "next": "The Radio Tower here upgrades the radio card.",
+      "next": "Visit the Radio Tower in Lavender after restoring power to the Power Plant. The EXPN Card lets you tune to the Poké Flute broadcast. Return to the sleeping Snorlax in Vermilion when you’re ready to wake it.",
       "gates": [],
       "maps": [
         {
@@ -17831,7 +17831,7 @@
       "id": "celadon",
       "title": "Celadon City",
       "progress": "kanto",
-      "next": "The department store is the big building. The gym is in town. The Game Corner is here.",
+      "next": "The department store and Game Corner are easy to spot as you cross Celadon. When you’re ready to challenge Erika, look for the gym at the south side of town. Cycling Road starts west of Celadon and heads south to Fuchsia.",
       "gates": [],
       "maps": [
         {
@@ -18100,7 +18100,7 @@
       "id": "saffron",
       "title": "Saffron City",
       "progress": "kanto",
-      "next": "Mr. Psychic's house is in the city. The gym is here.",
+      "next": "Saffron’s gates connect several Kanto routes. While you’re in town, you can visit Mr. Psychic’s house for TM Psychic. For the gym, head inside and use the warp panels to find Sabrina.",
       "gates": [],
       "maps": [
         {
@@ -18228,7 +18228,7 @@
       "id": "boulder",
       "title": "Pewter Gym",
       "progress": "boulder",
-      "next": "Challenge Brock in Pewter Gym. To reach Cerulean, head east from Pewter through Mt. Moon.",
+      "next": "After reaching Pewter, head to the gym for Brock. When you’re ready to move on, leave town east and follow Route 3 into Mt. Moon. The road on the other side leads toward Cerulean.",
       "gates": [],
       "maps": [
         {
@@ -18708,7 +18708,7 @@
       "id": "cascade",
       "title": "Cerulean Gym",
       "progress": "cascade",
-      "next": "If Cerulean Gym is empty, look for Misty at the cape on Route 25. Return to the gym to challenge her.",
+      "next": "If Cerulean Gym is empty, check the cape at the end of Route 25 for Misty. Once she returns, head back to the gym for the battle. If you’re still investigating the Power Plant theft, search the gym’s pool for the hidden Machine Part.",
       "gates": [],
       "maps": [
         {
@@ -19020,7 +19020,7 @@
       "id": "thunder",
       "title": "Vermilion Gym",
       "progress": "thunder",
-      "next": "Challenge Lt. Surge in Vermilion Gym. The Power Plant is a separate stop east of Cerulean, off Route 9.",
+      "next": "Head to Vermilion Gym to challenge Lt. Surge. If you’re following the Power Plant story afterward, go back through Saffron to Cerulean, then leave Cerulean east for Route 9.",
       "gates": [],
       "maps": [
         {
@@ -19238,7 +19238,7 @@
       "id": "rainbow",
       "title": "Celadon Gym",
       "progress": "rainbow",
-      "next": "Challenge Erika in Celadon Gym. To reach Fuchsia afterward, take the southbound Cycling Road from west of Celadon.",
+      "next": "Use Cut to get to Celadon Gym and work your way through the trainers to Erika. Afterwards, leave Celadon west for the entrance to Cycling Road if you’re heading south to Fuchsia.",
       "gates": [],
       "maps": [
         {
@@ -19512,7 +19512,7 @@
       "id": "soul",
       "title": "Fuchsia Gym",
       "progress": "soul",
-      "next": "Challenge Janine in Fuchsia Gym. Look for the real leader among the lookalike trainers.",
+      "next": "At Fuchsia Gym, the trainers are dressed like Janine. Talk to them as you find your way through the invisible walls until you reach the real leader. When you’re done in town, the coast is east of Fuchsia.",
       "gates": [],
       "maps": [
         {
@@ -19831,7 +19831,7 @@
       "id": "marsh",
       "title": "Saffron Gym",
       "progress": "marsh",
-      "next": "Use the warp panels in Saffron Gym to reach Sabrina.",
+      "next": "Each warp panel in Saffron Gym takes you to another room. Use the rooms you’ve already visited as landmarks as you work your way to Sabrina. After the battle, return through the panels to the entrance.",
       "gates": [],
       "maps": [
         {
@@ -20093,7 +20093,7 @@
       "id": "volcano",
       "title": "Cinnabar Gym",
       "progress": "volcano",
-      "next": "Head to the Seafoam Islands and take the ladder to Blaine’s gym.",
+      "next": "Surf toward the Seafoam Islands along Route 20. Blaine has moved his gym here since the eruption on Cinnabar. Enter the island cave and take the ladder to reach him.",
       "gates": [
         "Blaine's gym is the Seafoam Gym in this version."
       ],
@@ -20228,7 +20228,7 @@
       "id": "earth",
       "title": "Viridian Gym",
       "progress": "earth",
-      "next": "Earn the other seven Kanto badges, then challenge Blue in Viridian Gym. For Mt. Silver, leave Viridian west and head through the Pokémon League gate.",
+      "next": "Once you have the other seven Kanto badges, return to Viridian to find Blue in the gym. After earning his badge, speak to Oak in Pallet Town about Mt. Silver. Then leave Viridian west and go through the League gate to reach Route 28.",
       "gates": [],
       "maps": [
         {
@@ -20434,7 +20434,7 @@
       "id": "mt-silver",
       "title": "Mt. Silver",
       "progress": "mt-silver",
-      "next": "Follow the cave passages to the summit chamber, where Red is waiting.",
+      "next": "Follow Route 28 to the Pokémon Center outside Mt. Silver. Heal before entering the cave, then keep following the passages into the mountain. Red waits in the deepest chamber.",
       "gates": [],
       "maps": [
         {
