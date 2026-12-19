@@ -160,6 +160,7 @@ function renderParty() {
       party = party.filter((row) => row.id !== btn.dataset.remove);
       saveParty();
       renderParty();
+      if (view === "guide") renderGuide();
     });
   });
 }
@@ -398,6 +399,41 @@ function levelText(mon) {
   return mon.min === mon.max ? `Lv ${mon.min}` : `Lv ${mon.min}–${mon.max}`;
 }
 
+function hmCoverageStrip(here) {
+  if (!GUIDE || !DATA || !window.CrystalHmPlanner) return "";
+  const rows = CrystalHmPlanner.coverage({ data: DATA, party });
+  const pills = rows.map((row) => {
+    const who = row.covered ? row.by.join(", ") : "uncovered";
+    return `<span class="hm-pill ${row.covered ? "ok" : "miss"}">${esc(row.short)}<span class="who">${esc(who)}</span></span>`;
+  }).join("");
+  return `<details class="hm-strip" open>
+    <summary>HM coverage</summary>
+    <div class="hm-pills">${pills}</div>
+  </details>`;
+}
+
+function hmStepCallouts(stepIndex) {
+  if (!GUIDE || !DATA || !window.CrystalHmPlanner) return "";
+  const plan = CrystalHmPlanner.planStep({ guide: GUIDE, data: DATA, party, stepIndex });
+  const box = plan.showCatchBox
+    ? `<div class="hm-catch">
+        <strong>Catch for HMs</strong>
+        ${(plan.groups || plan.uncovered).map((group) => {
+          const labels = group.labels || [group.label];
+          const lines = group.lines || [];
+          const recs = lines.length
+            ? lines.map((line) => `<p>${esc(line)}</p>`).join("")
+            : `<p>No reachable catch for ${esc(labels.join(", "))} is listed yet.</p>`;
+          const when = group.upcoming ? " and coming up" : " and needed here";
+          const verb = labels.length > 1 ? " are" : " is";
+          return `<p>${esc(labels.join(", "))}${verb} uncovered${when}.</p>${recs}`;
+        }).join("")}
+      </div>`
+    : "";
+  const covered = plan.covered.map((row) => `<p class="hm-ok">${esc(row.line)}</p>`).join("");
+  return box + covered;
+}
+
 function renderGuide() {
   const el = $("view-guide");
   const steps = guideSteps();
@@ -419,6 +455,7 @@ function renderGuide() {
     return `<details class="area ${index === here ? "here" : ""}" id="step-${esc(step.id)}" ${index === here ? "open" : ""}>
       <summary>${esc(step.title)}${index === here ? " · you are here" : ""}</summary>
       <div class="body">
+        ${hmStepCallouts(index)}
         ${step.next.split("\n\n").map((paragraph) => `<p>${esc(paragraph)}</p>`).join("")}
         ${(step.gates || []).map((gate) => `<p class="why">${esc(gate)}</p>`).join("")}
         ${section("Items", items)}
@@ -429,7 +466,7 @@ function renderGuide() {
       </div>
     </details>`;
   }).join("");
-  el.innerHTML = `<button class="primary" id="jumpHere" style="width:100%;margin-bottom:10px">Jump to current step</button>${blocks}`;
+  el.innerHTML = `${hmCoverageStrip(here)}<button class="primary" id="jumpHere" style="width:100%;margin-bottom:10px">Jump to current step</button>${blocks}`;
   const jump = $("jumpHere");
   if (jump) {
     jump.addEventListener("click", () => {

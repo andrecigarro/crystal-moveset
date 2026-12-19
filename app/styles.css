@@ -217,6 +217,59 @@ h2 { font-size: 0.95rem; margin: 18px 0 8px; color: var(--muted); text-transform
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
+.hm-strip {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 0 0 10px;
+  overflow: hidden;
+}
+.hm-strip > summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-weight: 650;
+  list-style: none;
+}
+.hm-strip > summary::-webkit-details-marker { display: none; }
+.hm-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 12px 12px;
+}
+.hm-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+  max-width: 100%;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 650;
+  background: var(--bg-chip);
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.hm-pill.ok { color: var(--accent); border-color: var(--accent-dim); }
+.hm-pill.miss { color: var(--warn); border-color: #6a5720; }
+.hm-pill .who { font-weight: 500; color: var(--muted); }
+.hm-catch {
+  background: #2a2412;
+  border: 1px solid #6a5720;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 0 0 10px;
+}
+.hm-catch strong { color: var(--warn); }
+.hm-catch p { margin: 4px 0 0; overflow-wrap: anywhere; }
+.hm-ok {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
 details.area { scroll-margin-top: 72px; }
 details.area, details.fold {
   background: var(--bg-elev);

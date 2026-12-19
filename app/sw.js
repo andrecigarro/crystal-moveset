@@ -1,12 +1,13 @@
 // URLs are relative to this script, so the same list works at the site root
 // (python -m http.server inside app/) and under /crystal-moveset/ on Pages.
-const CACHE = "crystal-moveset-v15";
+const CACHE = "crystal-moveset-v16";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./advisor.js",
   "./progress.js",
+  "./hm_planner.js",
   "./app.js",
   "./manifest.webmanifest",
   "./data/crystal.json",
