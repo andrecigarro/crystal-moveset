@@ -59,6 +59,57 @@ function saveParty() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(party));
 }
 
+function hmRoleOf(entry) {
+  return CrystalHmPlanner && CrystalHmPlanner.hmRoleOf
+    ? CrystalHmPlanner.hmRoleOf(entry)
+    : (entry && (entry.hmRole === "helper" || entry.hmRole === "no-hms") ? entry.hmRole : "main");
+}
+
+function setHmRole(id, role) {
+  const entry = entryById(id);
+  if (!entry) return;
+  entry.hmRole = role === "helper" || role === "no-hms" ? role : "main";
+  saveParty();
+  if (view === "party") renderParty();
+  if (view === "guide") renderGuide();
+  if (view === "detail") renderDetail();
+}
+
+function hmRoleControl(entry) {
+  const role = hmRoleOf(entry);
+  const options = [
+    ["main", "Main"],
+    ["helper", "HM helper"],
+    ["no-hms", "No HMs"],
+  ];
+  return `<div class="hm-role" role="group" aria-label="HM role">
+    ${options.map(([value, label]) => `<button type="button" class="${role === value ? "on" : ""}" data-hm-role="${esc(entry.id)}" data-role="${value}">${label}</button>`).join("")}
+  </div>`;
+}
+
+function hmActionButtons(people) {
+  if (!people || !people.length) return "";
+  return `<div class="hm-actions">${people.map((person) => {
+    const skip = person.role !== "no-hms"
+      ? `<button type="button" data-hm-role="${esc(person.id)}" data-role="no-hms">Skip ${esc(person.name)}</button>`
+      : "";
+    const helper = person.role !== "helper"
+      ? `<button type="button" data-hm-role="${esc(person.id)}" data-role="helper">Use as HM helper</button>`
+      : "";
+    return skip + helper;
+  }).join("")}</div>`;
+}
+
+function bindHmRoleButtons(root) {
+  (root || document).querySelectorAll("[data-hm-role]").forEach((btn) => {
+    btn.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      setHmRole(btn.dataset.hmRole, btn.dataset.role);
+    });
+  });
+}
+
 function entryById(id) {
   return party.find((row) => row.id === id);
 }
@@ -145,6 +196,7 @@ function renderParty() {
         <div class="types">${species.types.map((type) => typeChip(type)).join("")}</div>
       </div>
       <p class="why">${esc(moves)}</p>
+      ${hmRoleControl(row)}
       ${waiting}
       <div style="display:flex;gap:8px;margin-top:10px">
         <button class="primary grow" data-open="${esc(row.id)}">Level up</button>
@@ -152,6 +204,7 @@ function renderParty() {
       </div>
     </article>`;
   }).join("");
+  bindHmRoleButtons(el);
   el.querySelectorAll("[data-open]").forEach((btn) => {
     btn.addEventListener("click", () => setView("detail", { detailId: btn.dataset.open }));
   });
@@ -205,6 +258,7 @@ function promptAdd(speciesId) {
     level: Math.min(100, Math.max(1, Math.round(level))),
     game: "crystal",
     selectedMoves: [],
+    hmRole: "main",
     createdAt: new Date().toISOString(),
   }, species);
   const evo = CrystalAdvisor.levelEvolution(speciesId, EVOS);
@@ -403,12 +457,14 @@ function hmCoverageStrip(here) {
   if (!GUIDE || !DATA || !window.CrystalHmPlanner) return "";
   const rows = CrystalHmPlanner.coverage({ data: DATA, party });
   const pills = rows.map((row) => {
-    const who = row.covered ? row.by.join(", ") : "uncovered";
+    const who = CrystalHmPlanner.coverageWho(row);
     return `<span class="hm-pill ${row.covered ? "ok" : "miss"}">${esc(row.short)}<span class="who">${esc(who)}</span></span>`;
   }).join("");
+  const actions = hmActionButtons(CrystalHmPlanner.canLearnActions(rows));
   return `<details class="hm-strip" open>
     <summary>HM coverage</summary>
     <div class="hm-pills">${pills}</div>
+    ${actions}
   </details>`;
 }
 
@@ -421,13 +477,15 @@ function hmStepCallouts(stepIndex) {
         ${(plan.groups || plan.uncovered).map((group) => {
           const labels = group.labels || [group.label];
           const lines = group.lines || [];
+          const notes = (group.notes || (group.note ? [group.note] : [])).map((note) => `<p>${esc(note)}</p>`).join("");
           const recs = lines.length
             ? lines.map((line) => `<p>${esc(line)}</p>`).join("")
             : `<p>No reachable catch for ${esc(labels.join(", "))} is listed yet.</p>`;
           const when = group.upcoming ? " and coming up" : " and needed here";
           const verb = labels.length > 1 ? " are" : " is";
-          return `<p>${esc(labels.join(", "))}${verb} uncovered${when}.</p>${recs}`;
+          return `<p>${esc(labels.join(", "))}${verb} uncovered${when}.</p>${notes}${recs}`;
         }).join("")}
+        ${hmActionButtons(plan.actions || [])}
       </div>`
     : "";
   const covered = plan.covered.map((row) => `<p class="hm-ok">${esc(row.line)}</p>`).join("");
@@ -467,6 +525,7 @@ function renderGuide() {
     </details>`;
   }).join("");
   el.innerHTML = `${hmCoverageStrip(here)}<button class="primary" id="jumpHere" style="width:100%;margin-bottom:10px">Jump to current step</button>${blocks}`;
+  bindHmRoleButtons(el);
   const jump = $("jumpHere");
   if (jump) {
     jump.addEventListener("click", () => {

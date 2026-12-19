@@ -17,6 +17,21 @@
 
   const LOOKAHEAD = 5;
   const LAND_TIMES = ["morning", "day", "night"];
+  const UTILITY_CODES = { HM01: true, HM05: true, HM06: true, TM08: true };
+  const HM_ROLES = ["main", "helper", "no-hms"];
+
+  function hmRoleOf(entry) {
+    const role = entry && entry.hmRole;
+    return role === "helper" || role === "no-hms" ? role : "main";
+  }
+
+  function knowsMove(entry, moveId) {
+    return !!(entry && Array.isArray(entry.moves) && entry.moves.indexOf(moveId) >= 0);
+  }
+
+  function isUtility(code) {
+    return !!UTILITY_CODES[code];
+  }
 
   function fold(value) {
     return String(value || "").toLowerCase().replace(/[-_]/g, "");
@@ -72,19 +87,65 @@
     const index = speciesIndex(data);
     return FIELD_MOVES.map((field) => {
       const meta = moveMeta(data, field.code);
-      const by = [];
+      const machine = data.machines && data.machines[field.code];
+      const moveId = machine ? machine.move : null;
+      const learned = [];
+      const covering = [];
+      const soft = [];
       for (const entry of party) {
         const species = index.byId.get(entry.speciesId);
-        if (species && learns(species, field.code)) by.push(partyName(entry, species));
+        if (!species) continue;
+        const person = {
+          id: entry.id,
+          name: partyName(entry, species),
+          role: hmRoleOf(entry),
+        };
+        if (moveId != null && knowsMove(entry, moveId)) {
+          learned.push(person);
+          continue;
+        }
+        if (person.role === "no-hms" || !learns(species, field.code)) continue;
+        if (person.role === "helper" || !isUtility(field.code)) covering.push(person);
+        else soft.push(person);
       }
+      const by = learned.concat(covering).map((row) => row.name);
+      const status = learned.length ? "learned" : covering.length ? "can-learn" : "uncovered";
       return {
         code: field.code,
         short: meta.short,
         label: meta.label,
         covered: by.length > 0,
+        status,
         by,
+        learned,
+        covering,
+        soft,
+        utility: isUtility(field.code),
       };
     });
+  }
+
+  function coverageWho(row) {
+    if (row.learned && row.learned.length) {
+      return row.learned.map((person) => person.name).join(", ") + " (learned)";
+    }
+    if (row.covering && row.covering.length) {
+      return row.covering.map((person) => person.name).join(", ") + " (can learn)";
+    }
+    if (row.soft && row.soft.length) {
+      return "uncovered · " + row.soft.map((person) => person.name).join(", ") + " can learn";
+    }
+    return "uncovered";
+  }
+
+  function canLearnActions(coverRows) {
+    const seen = new Map();
+    for (const row of coverRows || []) {
+      for (const person of (row.covering || []).concat(row.soft || [])) {
+        if (!seen.has(person.id)) seen.set(person.id, person);
+      }
+    }
+    return Array.from(seen.values());
   }
 
   function stepIndexById(steps, id) {
@@ -267,7 +328,17 @@
   }
 
   function coveredLine(row) {
-    return row.label + " covered by " + row.by.join(", ");
+    if (row.status === "learned") {
+      return row.label + " · " + row.learned.map((person) => person.name).join(", ") + " (learned)";
+    }
+    const names = (row.covering && row.covering.length ? row.covering : []).map((person) => person.name);
+    return row.label + " · " + (names.length ? names.join(", ") : row.by.join(", ")) + " (can learn)";
+  }
+
+  function softNote(row) {
+    if (!row.soft || !row.soft.length) return "";
+    const names = row.soft.map((person) => person.name).join(", ");
+    return names + " can learn " + row.label + ", or catch an HM helper:";
   }
 
   function planStep(opts) {
@@ -306,6 +377,10 @@
           label: meta.label,
           covered: true,
           by: coverRow.by,
+          status: coverRow.status,
+          learned: coverRow.learned,
+          covering: coverRow.covering,
+          soft: coverRow.soft,
           line: coveredLine(coverRow),
           catches: [],
         });
@@ -318,6 +393,11 @@
         label: meta.label,
         covered: false,
         by: [],
+        status: "uncovered",
+        learned: coverRow.learned,
+        covering: coverRow.covering,
+        soft: coverRow.soft,
+        note: softNote(coverRow),
         upcoming: stepIndex < stepIndexById(steps, field.needId),
         catches,
         lines: catches.map(formatCatch),
@@ -335,6 +415,7 @@
       uncovered,
       covered,
       groups: groupUncovered(uncovered),
+      actions: canLearnActions(cover),
       showCatchBox: uncovered.length > 0,
     };
   }
@@ -342,12 +423,16 @@
   function groupUncovered(uncovered) {
     const groups = [];
     for (const row of uncovered) {
-      const key = (row.lines || []).join("|") || ("none:" + row.code);
+      const key = ((row.lines || []).join("|") || ("none:" + row.code)) + "|" + (row.note || "");
       const existing = groups.find((group) => group.key === key);
       if (existing) {
         existing.rows.push(row);
         existing.labels.push(row.label);
         existing.upcoming = existing.upcoming && row.upcoming;
+        if (row.note && existing.notes.indexOf(row.note) < 0) existing.notes.push(row.note);
+        for (const person of row.soft || []) {
+          if (!existing.soft.some((item) => item.id === person.id)) existing.soft.push(person);
+        }
       } else {
         groups.push({
           key,
@@ -355,6 +440,8 @@
           labels: [row.label],
           upcoming: !!row.upcoming,
           lines: row.lines || [],
+          notes: row.note ? [row.note] : [],
+          soft: row.soft || [],
         });
       }
     }
@@ -368,7 +455,12 @@
 
   root.CrystalHmPlanner = {
     FIELD_MOVES,
+    HM_ROLES,
+    UTILITY_CODES,
+    hmRoleOf,
     coverage,
+    coverageWho,
+    canLearnActions,
     planStep,
     planGuide,
     formatCatch,
@@ -376,6 +468,7 @@
     levelLabel,
     fieldCodes,
     learns,
+    isUtility,
     surfAvailable,
     surfObtained,
   };

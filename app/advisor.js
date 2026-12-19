@@ -351,6 +351,7 @@
       createdAt: entry.createdAt || new Date().toISOString(),
       history: Array.isArray(entry.history) ? entry.history : [],
       pending: Array.isArray(entry.pending) ? entry.pending : [],
+      hmRole: entry.hmRole === "helper" || entry.hmRole === "no-hms" ? entry.hmRole : "main",
       schema: 2,
     };
     if (Array.isArray(entry.moves) && entry.moves.length) {

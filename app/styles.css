@@ -270,6 +270,25 @@ h2 { font-size: 0.95rem; margin: 18px 0 8px; color: var(--muted); text-transform
   font-size: 0.82rem;
   overflow-wrap: anywhere;
 }
+.hm-role, .hm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+}
+.hm-actions { padding: 0 12px 12px; }
+.hm-catch .hm-actions { padding: 8px 0 0; }
+.hm-role button, .hm-actions button {
+  min-height: 40px;
+  padding: 0 10px;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+.hm-role button.on {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: #f4fff9;
+}
 details.area { scroll-margin-top: 72px; }
 details.area, details.fold {
   background: var(--bg-elev);
