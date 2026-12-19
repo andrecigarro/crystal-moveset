@@ -1104,6 +1104,7 @@ class StepWalker:
                 else:
                     lines.append({"text": "The remaining warp does not connect to this entrance in the map data.", "ref": None})
                 lines.extend(self._optional(partial, tools))
+                lines.extend(self._unvisited_gifts(partial))
                 return {"reachedExit": True, "goalReached": bool(person) or bool(partial), "goal": goal_name, "tools": sorted(tools), "lines": lines}
             if missing:
                 return self._fail(f"The goal is blocked until {missing}. Come back later with {missing}.")
@@ -1132,6 +1133,7 @@ class StepWalker:
         if note:
             lines.append({"text": note, "ref": None})
         lines.extend(self._optional(path, tools))
+        lines.extend(self._unvisited_gifts(path))
         dark = any(self.world.palette_of.get(self.script_of[m], "") == "PALETTE_DARK" for m in self.maps)
         if dark:
             lines.insert(0, {"text": "The map palette is dark, so Flash is needed to see.", "ref": None})
@@ -1688,6 +1690,34 @@ class StepWalker:
                     "dest": dest, "inside": inside,
                 })
         return rows
+
+    def _unvisited_gifts(self, path) -> list[dict]:
+        """Gift rooms whose outdoor door never landed on this step's path."""
+        visited = {cell[0] for cell in path}
+        lines = []
+        for row in self.step["maps"]:
+            map_id = row["id"]
+            if map_id in visited:
+                continue
+            bits = [f"{npc['name']}: {npc['line']}" for npc in row.get("npcs", []) if npc.get("line")]
+            if not bits:
+                continue
+            sources = [
+                src
+                for src, warps in self.warps.items()
+                for warp in warps
+                if warp["dest"] == map_id
+            ]
+            if any(src in visited for src in sources):
+                continue
+            name = readable_map(map_id)
+            if name:
+                name = name[0].upper() + name[1:]
+            lines.append({
+                "text": f"{name}: {' '.join(bits)}",
+                "ref": None,
+            })
+        return lines
 
     def _inside_line(self, map_id: str) -> str:
         parsed = next((row for row in self.step["maps"] if row["id"] == map_id), None)

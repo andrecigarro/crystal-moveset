@@ -95,6 +95,32 @@ check("Sprout Tower elder gives Flash", elder && /flash/i.test(elder.line));
 const kurt = guide.steps.find((step) => step.id === "azalea").maps.flatMap((map) => map.npcs).find((npc) => npc.name === "Kurt");
 check("Kurt is in Azalea", !!kurt);
 
+function rodHit(item) {
+  for (const step of guide.steps) {
+    for (const map of step.maps) {
+      for (const npc of map.npcs) {
+        if ((npc.gifts || []).some((gift) => gift.item === item)) return { step, map, npc };
+      }
+    }
+  }
+  return null;
+}
+const rods = [
+  ["OLD_ROD", "route-32", "ROUTE_32_POKECENTER_1F"],
+  ["GOOD_ROD", "olivine", "OLIVINE_GOOD_ROD_HOUSE"],
+  ["SUPER_ROD", "lavender", "ROUTE_12_SUPER_ROD_HOUSE"],
+];
+for (const [item, stepId, mapId] of rods) {
+  const hit = rodHit(item);
+  check(item + " appears in guide.json", !!hit, hit && hit.map.id);
+  check(item + " is on the " + stepId + " step", hit && hit.step.id === stepId, hit && hit.step.id);
+  check(item + " is on map " + mapId, hit && hit.map.id === mapId, hit && hit.map.id);
+  check(item + " NPC name is readable", hit && hit.npc.name === "Fishing Guru", hit && hit.npc.name);
+  check(item + " NPC name is not concatenated", hit && !/1FFishing|Pokecenter1F|[A-Za-z]{2,}\d/.test(hit.npc.name), hit && hit.npc.name);
+  check(item + " has a step entry", hit && hit.step.id && hit.step.title && hit.step.maps.length > 0);
+  check(item + " walkthrough names the rod", hit && hit.step.walk.some((row) => row.text.includes(hit.npc.gifts.find((gift) => gift.item === item).name)), hit && hit.step.id);
+}
+
 for (const step of guide.steps) {
   check(step.id + " walk reaches its exit", step.reachedExit === true && step.walk && step.walk.length > 0);
   const trainers = new Set(step.maps.flatMap((map) => map.trainers.map((trainer) => trainer.class + ":" + trainer.id)));

@@ -391,7 +391,7 @@ PLACE_WORDS = {
 def readable_map(map_id: str) -> str:
     parts = map_id.split("_")
     if len(parts) >= 4 and parts[0] == "ROUTE" and parts[1].isdigit() and parts[-1] == "HOUSE":
-        rest = " ".join(token_word(part) for part in parts[2:-1]).lower()
+        rest = " ".join(token_word(part) for part in parts[2:-1])
         return f"the {rest} house on Route {parts[1]}"
     words = [token_word(part) for part in parts]
     return " ".join(words)
@@ -407,9 +407,12 @@ def token_word(part: str) -> str:
 
 def human_script(script: str) -> str:
     text = re.sub(r"(Script|Text)$", "", script)
+    text = text.replace("_", " ")
     text = re.sub(r"([a-z])([A-Z])", r"\1 \2", text)
+    text = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1 \2", text)
     text = re.sub(r"([A-Za-z])(\d)", r"\1 \2", text)
-    return text.strip()
+    text = re.sub(r"(\d[A-Z]?)([A-Z][a-z])", r"\1 \2", text)
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def title_person(text: str) -> str:
@@ -769,6 +772,8 @@ def parse_map(path: Path, map_id: str, tile_w: int, tile_h: int, fruit: dict[str
             return "daycare-lady"
         if "MoveTutor" in script:
             return "tutor"
+        if sprite == "SPRITE_FISHING_GURU" or "FishingGuru" in script or script == "GoodRodGuru":
+            return "fishing-guru"
         if map_id.endswith("BERRY_HOUSE") and any(gift["item"] == "BERRY" for gift in gifts):
             return "berry"
         if elder_text and any(gift["item"].startswith("HM_") for gift in gifts):
@@ -778,7 +783,7 @@ def parse_map(path: Path, map_id: str, tile_w: int, tile_h: int, fruit: dict[str
     def add_npc(script: str, sprite: str, x, y, gifts: list[dict], flags: list[str]):
         role = role_for(script, sprite, gifts)
         interesting = gifts or flags or role in {
-            "mr-pokemon", "oak", "elm", "mom", "guide", "kurt", "elder", "daycare-man", "daycare-lady", "tutor", "berry",
+            "mr-pokemon", "oak", "elm", "mom", "guide", "kurt", "elder", "daycare-man", "daycare-lady", "tutor", "berry", "fishing-guru",
         }
         if not interesting:
             return
@@ -1068,12 +1073,12 @@ def main() -> int:
             parts.append("Runs the Day-Care.")
         return " ".join(parts)
 
-    def person_name(npc: dict, map_id: str) -> str:
+    def person_name(npc: dict, map_id: str, map_script: str) -> str:
         role = npc["role"]
         if role == "berry":
             parent = map_id.removesuffix("_BERRY_HOUSE")
             return f"Berry man (house on {readable_map(parent)})"
-        return {
+        named = {
             "mr-pokemon": "Mr. Pokémon",
             "oak": "Prof. Oak",
             "elm": "Prof. Elm",
@@ -1084,7 +1089,14 @@ def main() -> int:
             "daycare-man": "Day-Care man",
             "daycare-lady": "Day-Care lady",
             "tutor": "Move tutor",
-        }.get(role, human_script(npc["script"]))
+            "fishing-guru": "Fishing Guru",
+        }.get(role)
+        if named:
+            return named
+        script = npc.get("script") or ""
+        if map_script and script.startswith(map_script) and script != map_script:
+            script = script[len(map_script):]
+        return human_script(script) or human_script(npc.get("script") or "")
     steps_in = json.loads(STEPS_PATH.read_text(encoding="utf-8"))
     steps = []
     for step in steps_in:
@@ -1123,7 +1135,7 @@ def main() -> int:
                 item["name"] = pretty_item(item["item"]) if item["kind"] != "pokemon" else pretty_species(item["item"], names)
             for npc in parsed["npcs"]:
                 npc["gifts"] = decorate_gifts(npc.get("gifts", []))
-                npc["name"] = person_name(npc, map_id)
+                npc["name"] = person_name(npc, map_id, script)
                 npc["line"] = gift_line(npc["gifts"], npc.get("flags", []), npc.get("role", ""))
                 npc.pop("sprite", None)
                 npc.pop("role", None)
