@@ -289,6 +289,44 @@ h2 { font-size: 0.95rem; margin: 18px 0 8px; color: var(--muted); text-transform
   border-color: var(--accent);
   color: #f4fff9;
 }
+.rod-strip { max-width: 100%; }
+.rod-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 12px 12px;
+  max-width: 100%;
+}
+.rod-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "name state"
+    "meta meta";
+  gap: 2px 8px;
+  width: 100%;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 8px 10px;
+  text-align: left;
+  overflow: hidden;
+}
+.rod-name { grid-area: name; font-weight: 650; overflow-wrap: anywhere; }
+.rod-meta {
+  grid-area: meta;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.rod-state {
+  grid-area: state;
+  font-size: 0.75rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.rod-row.ok .rod-state { color: var(--accent); }
+.rod-row.later .rod-state { color: var(--warn); }
 details.area { scroll-margin-top: 72px; }
 details.area, details.fold {
   background: var(--bg-elev);

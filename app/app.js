@@ -492,6 +492,62 @@ function hmStepCallouts(stepIndex) {
   return box + covered;
 }
 
+const ROD_ITEMS = ["OLD_ROD", "GOOD_ROD", "SUPER_ROD"];
+
+function rodEntries() {
+  const found = [];
+  guideSteps().forEach((step, index) => {
+    for (const map of step.maps || []) {
+      for (const npc of map.npcs || []) {
+        for (const gift of npc.gifts || []) {
+          if (!ROD_ITEMS.includes(gift.item)) continue;
+          if (found.some((row) => row.item === gift.item)) continue;
+          found.push({
+            item: gift.item,
+            name: gift.name,
+            npc: npc.name,
+            where: npc.where,
+            stepId: step.id,
+            stepTitle: step.title,
+            stepIndex: index,
+            progress: step.progress,
+          });
+        }
+      }
+    }
+  });
+  return ROD_ITEMS.map((item) => found.find((row) => row.item === item)).filter(Boolean);
+}
+
+function rodsStrip() {
+  const rows = rodEntries();
+  if (!rows.length) return "";
+  const items = rows.map((row) => {
+    const reached = CrystalProgress.isReached(PROGRESS, checkpointId, row.progress);
+    return `<button type="button" class="rod-row ${reached ? "ok" : "later"}" data-jump-step="${esc(row.stepId)}">
+      <span class="rod-name">${esc(row.name)}</span>
+      <span class="rod-meta">${esc(row.npc)} · ${esc(row.where)} · ${esc(row.stepTitle)}</span>
+      <span class="rod-state">${reached ? "Reached" : "Ahead"}</span>
+    </button>`;
+  }).join("");
+  return `<details class="hm-strip rod-strip">
+    <summary>Rods &amp; Key Gear</summary>
+    <div class="rod-list">${items}</div>
+  </details>`;
+}
+
+function jumpToGuideStep(stepId) {
+  const node = document.getElementById("step-" + stepId);
+  if (!node) return;
+  guideStepId = stepId;
+  saveProgress();
+  document.querySelectorAll("#view-guide details.area").forEach((area) => {
+    area.classList.toggle("here", area.id === "step-" + stepId);
+    if (area.id === "step-" + stepId) area.open = true;
+  });
+  node.scrollIntoView({ block: "start" });
+}
+
 function renderGuide() {
   const el = $("view-guide");
   const steps = guideSteps();
@@ -524,7 +580,7 @@ function renderGuide() {
       </div>
     </details>`;
   }).join("");
-  el.innerHTML = `${hmCoverageStrip(here)}<button class="primary" id="jumpHere" style="width:100%;margin-bottom:10px">Jump to current step</button>${blocks}`;
+  el.innerHTML = `${hmCoverageStrip(here)}${rodsStrip()}<button class="primary" id="jumpHere" style="width:100%;margin-bottom:10px">Jump to current step</button>${blocks}`;
   bindHmRoleButtons(el);
   const jump = $("jumpHere");
   if (jump) {
@@ -533,6 +589,9 @@ function renderGuide() {
       if (node) node.scrollIntoView({ block: "start" });
     });
   }
+  el.querySelectorAll("[data-jump-step]").forEach((btn) => {
+    btn.addEventListener("click", () => jumpToGuideStep(btn.dataset.jumpStep));
+  });
 }
 
 function loadProgress() {

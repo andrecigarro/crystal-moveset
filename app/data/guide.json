@@ -57,6 +57,13 @@
                   "note": "level 5, holding Berry"
                 },
                 {
+                  "item": "CHIKORITA",
+                  "name": "Chikorita",
+                  "kind": "pokemon",
+                  "when": "",
+                  "note": "level 5, holding Berry"
+                },
+                {
                   "item": "MASTER_BALL",
                   "name": "Master Ball",
                   "kind": "item",
@@ -71,13 +78,6 @@
                   "note": "level 5, holding Berry"
                 },
                 {
-                  "item": "CHIKORITA",
-                  "name": "Chikorita",
-                  "kind": "pokemon",
-                  "when": "",
-                  "note": "level 5, holding Berry"
-                },
-                {
                   "item": "EVERSTONE",
                   "name": "Everstone",
                   "kind": "item",
@@ -86,7 +86,7 @@
                 }
               ],
               "name": "Prof. Elm",
-              "line": "Gives Cyndaquil (level 5, holding Berry), Totodile (level 5, holding Berry), Chikorita (level 5, holding Berry). Later: S.S. Ticket, after the Elite Four. Later: Master Ball, after the Rising Badge. Later: Everstone, after Togepi was shown."
+              "line": "Gives Cyndaquil (level 5, holding Berry), Chikorita (level 5, holding Berry), Totodile (level 5, holding Berry). Later: S.S. Ticket, after the Elite Four. Later: Master Ball, after the Rising Badge. Later: Everstone, after Togepi was shown."
             }
           ],
           "marts": [],
@@ -127,7 +127,7 @@
           "ref": null
         },
         {
-          "text": "Door into Elm's lab. Prof. Elm: Gives Cyndaquil (level 5, holding Berry), Totodile (level 5, holding Berry), Chikorita (level 5, holding Berry). Later: S.S. Ticket, after the Elite Four. Later: Master Ball, after the Rising Badge. Later: Everstone, after Togepi was shown.",
+          "text": "Door into Elm's lab. Prof. Elm: Gives Cyndaquil (level 5, holding Berry), Chikorita (level 5, holding Berry), Totodile (level 5, holding Berry). Later: S.S. Ticket, after the Elite Four. Later: Master Ball, after the Rising Badge. Later: Everstone, after Togepi was shown.",
           "ref": null
         },
         {
@@ -1112,7 +1112,7 @@
                   "note": ""
                 }
               ],
-              "name": "Route 31Mail Recipient",
+              "name": "Mail Recipient",
               "line": "Later: TM Nightmare, after got kenya."
             }
           ],
@@ -2171,7 +2171,7 @@
       "id": "route-32",
       "title": "Route 32 and the ruins",
       "progress": "route-32",
-      "next": "Follow Route 32 south toward the coast. Where the route widens, you can follow the grass or cross the boardwalk past the fishermen. Both paths lead toward the Pokémon Center. Heal there if you need to, then enter Union Cave nearby.",
+      "next": "Follow Route 32 south toward the coast. Where the route widens, you can follow the grass or cross the boardwalk past the fishermen. Both paths lead toward the Pokémon Center at the south end, right before Union Cave. The Fishing Guru inside gives the Old Rod. Heal there if you need to, then enter Union Cave nearby.",
       "gates": [],
       "maps": [
         {
@@ -2390,7 +2390,7 @@
                   "note": ""
                 }
               ],
-              "name": "Route 32Roar TMGuy",
+              "name": "Roar TM Guy",
               "line": "Gives TM Roar."
             },
             {
@@ -2561,7 +2561,7 @@
                   "note": ""
                 }
               ],
-              "name": "Route 32Pokecenter 1FFishing Guru",
+              "name": "Fishing Guru",
               "line": "Gives Old Rod."
             }
           ],
@@ -2899,7 +2899,7 @@
           "ref": null
         },
         {
-          "text": "Door into Route 32 Pokémon Center 1F. Route 32Pokecenter 1FFishing Guru: Gives Old Rod.",
+          "text": "Door into Route 32 Pokémon Center 1F. Fishing Guru: Gives Old Rod.",
           "ref": null
         },
         {
@@ -4540,7 +4540,7 @@
                   "note": ""
                 }
               ],
-              "name": "Slowpoke Well B 2FGym Guide",
+              "name": "Gym Guide",
               "line": "Gives Kings Rock."
             }
           ],
@@ -4806,7 +4806,7 @@
                   "note": ""
                 }
               ],
-              "name": "Ilex Forest Charcoal Master",
+              "name": "Charcoal Master",
               "line": "Gives HM Cut."
             },
             {
@@ -4820,7 +4820,7 @@
                   "note": ""
                 }
               ],
-              "name": "Ilex Forest Headbutt Guy",
+              "name": "Headbutt Guy",
               "line": "Gives TM Headbutt."
             }
           ],
@@ -4985,7 +4985,7 @@
                   "note": ""
                 }
               ],
-              "name": "Route 34Ilex Forest Gate Teacher",
+              "name": "Teacher",
               "line": "Gives TM Sweet Scent."
             }
           ],
@@ -5032,7 +5032,7 @@
           "ref": null
         },
         {
-          "text": "Ilex Forest Charcoal Master is here. This finishes the step. He gives HM Cut.",
+          "text": "Charcoal Master is here. This finishes the step. He gives HM Cut.",
           "ref": null
         },
         {
@@ -5846,7 +5846,7 @@
                   "note": ""
                 }
               ],
-              "name": "Goldenrod Pokecenter 1FPokefan F",
+              "name": "Pokefan F",
               "line": "Gives Revive, Eon Mail."
             }
           ],
@@ -5958,7 +5958,7 @@
                   "note": ""
                 }
               ],
-              "name": "Goldenrod Dept Store 5FReceptionist",
+              "name": "Receptionist",
               "line": "Gives TM Return, TM Frustration."
             }
           ],
@@ -6100,7 +6100,7 @@
                   "note": "level 15"
                 }
               ],
-              "name": "Goldenrod Game Corner Prize Mon Vendor",
+              "name": "Prize Mon Vendor",
               "line": "Gives Abra (level 5), Cubone (level 15), Wobbuffet (level 15)."
             },
             {
@@ -6145,7 +6145,7 @@
           "ref": null
         },
         {
-          "text": "Door into Goldenrod Pokémon Center 1F. Goldenrod Pokecenter 1FPokefan F: Gives Revive, Eon Mail.",
+          "text": "Door into Goldenrod Pokémon Center 1F. Pokefan F: Gives Revive, Eon Mail.",
           "ref": null
         },
         {
@@ -6153,7 +6153,7 @@
           "ref": null
         },
         {
-          "text": "Door into Goldenrod Game Corner. Goldenrod Game Corner Prize Mon Vendor: Gives Abra (level 5), Cubone (level 15), Wobbuffet (level 15). Move tutor: Teaches a move.",
+          "text": "Door into Goldenrod Game Corner. Prize Mon Vendor: Gives Abra (level 5), Cubone (level 15), Wobbuffet (level 15). Move tutor: Teaches a move.",
           "ref": null
         },
         {
@@ -6181,6 +6181,10 @@
           "text": "Optional detour: Goldenrod Dept. Store 2F. It is off the story path.",
           "ref": null,
           "optional": true
+        },
+        {
+          "text": "Goldenrod Dept. Store 5F: Receptionist: Gives TM Return, TM Frustration.",
+          "ref": null
         }
       ],
       "reachedExit": true,
@@ -6612,7 +6616,7 @@
                   "note": ""
                 }
               ],
-              "name": "National Park Teacher 1",
+              "name": "Teacher 1",
               "line": "Gives Quick Claw."
             }
           ],
@@ -7303,6 +7307,10 @@
           "text": "Optional detour: National Park. It is off the story path.",
           "ref": null,
           "optional": true
+        },
+        {
+          "text": "National Park: Teacher 1: Gives Quick Claw.",
+          "ref": null
         }
       ],
       "reachedExit": true,
@@ -7397,7 +7405,7 @@
                   "note": ""
                 }
               ],
-              "name": "Route 36Rock Smash Guy",
+              "name": "Rock Smash Guy",
               "line": "Later: TM Rock Smash, after fought sudowoodo."
             },
             {
@@ -7541,7 +7549,7 @@
                   "note": ""
                 }
               ],
-              "name": "Route 36Officer Script Contest",
+              "name": "Route 36 Officer Script Contest",
               "line": "Later: Sun Stone, after contest officer has sun stone and after daily bug contest. Later: Everstone, after contest officer has everstone and after daily bug contest. Later: Gold Berry, after contest officer has gold berry and after daily bug contest. Later: Berry, after contest officer has berry and after daily bug contest."
             },
             {
@@ -7576,7 +7584,7 @@
                   "note": ""
                 }
               ],
-              "name": "Route 36National Park Gate Officer",
+              "name": "Officer",
               "line": "Later: Sun Stone, after contest officer has sun stone and after daily bug contest. Later: Everstone, after contest officer has everstone and after daily bug contest. Later: Gold Berry, after contest officer has gold berry and after daily bug contest. Later: Berry, after contest officer has berry and after daily bug contest."
             }
           ],
@@ -7815,7 +7823,7 @@
                   "note": ""
                 }
               ],
-              "name": "Dance Theater Surf Guy",
+              "name": "Surf Guy",
               "line": "Gives HM Surf."
             }
           ],
@@ -8159,7 +8167,7 @@
           "ref": null
         },
         {
-          "text": "Door into Dance Theatre. Dance Theater Surf Guy: Gives HM Surf.",
+          "text": "Door into Dance Theatre. Surf Guy: Gives HM Surf.",
           "ref": null
         },
         {
@@ -9049,7 +9057,7 @@
                   "note": ""
                 }
               ],
-              "name": "Pokefan M_Dairy Farmer",
+              "name": "Pokefan M Dairy Farmer",
               "line": "Later: Moomoo Milk, after healed moomoo."
             },
             {
@@ -9063,7 +9071,7 @@
                   "note": ""
                 }
               ],
-              "name": "Pokefan F_Snore Farmer",
+              "name": "Pokefan F Snore Farmer",
               "line": "Later: TM Snore, after healed moomoo."
             }
           ],
@@ -9194,7 +9202,7 @@
           }
         },
         {
-          "text": "Door into Route 39 Farmhouse. Pokefan M_Dairy Farmer: Later: Moomoo Milk, after healed moomoo. Pokefan F_Snore Farmer: Later: TM Snore, after healed moomoo.",
+          "text": "Door into Route 39 Farmhouse. Pokefan M Dairy Farmer: Later: Moomoo Milk, after healed moomoo. Pokefan F Snore Farmer: Later: TM Snore, after healed moomoo.",
           "ref": null
         },
         {
@@ -9288,7 +9296,7 @@
       "id": "olivine",
       "title": "Olivine City",
       "progress": "olivine",
-      "next": "Jasmine is upstairs in the lighthouse in the southeast, looking after Amphy. As you work your way up, look on the east side of 5F for a Rare Candy. After Jasmine explains what Amphy needs, leave Olivine to the west and Surf south along Routes 40 and 41 to Cianwood.",
+      "next": "The house next to the Pokémon Center is home to a Fishing Guru who gives the Good Rod. Jasmine is upstairs in the lighthouse in the southeast, looking after Amphy. As you work your way up, look on the east side of 5F for a Rare Candy. After Jasmine explains what Amphy needs, leave Olivine to the west and Surf south along Routes 40 and 41 to Cianwood.",
       "gates": [],
       "maps": [
         {
@@ -9321,6 +9329,29 @@
           "marts": [],
           "wild": [],
           "id": "OLIVINE_POKECENTER_1F"
+        },
+        {
+          "items": [],
+          "trainers": [],
+          "npcs": [
+            {
+              "where": "in Olivine Good Rod house (west side of Olivine City)",
+              "gifts": [
+                {
+                  "item": "GOOD_ROD",
+                  "name": "Good Rod",
+                  "kind": "item",
+                  "when": "",
+                  "note": ""
+                }
+              ],
+              "name": "Fishing Guru",
+              "line": "Gives Good Rod."
+            }
+          ],
+          "marts": [],
+          "wild": [],
+          "id": "OLIVINE_GOOD_ROD_HOUSE"
         },
         {
           "items": [],
@@ -9360,7 +9391,7 @@
                   "note": ""
                 }
               ],
-              "name": "Olivine Cafe Strength Sailor",
+              "name": "Strength Sailor",
               "line": "Gives HM Strength."
             }
           ],
@@ -9696,7 +9727,15 @@
           "ref": null
         },
         {
-          "text": "Go west about 11 steps.",
+          "text": "Go west about 7 steps.",
+          "ref": null
+        },
+        {
+          "text": "Door into Olivine Good Rod house. Fishing Guru: Gives Good Rod.",
+          "ref": null
+        },
+        {
+          "text": "Go west about 4 steps.",
           "ref": null
         },
         {
@@ -9704,7 +9743,7 @@
           "ref": null
         },
         {
-          "text": "Door into Olivine café. Olivine Cafe Strength Sailor: Gives HM Strength.",
+          "text": "Door into Olivine café. Strength Sailor: Gives HM Strength.",
           "ref": null
         },
         {
@@ -9868,7 +9907,7 @@
                   "note": ""
                 }
               ],
-              "name": "Cianwood City Chucks Wife",
+              "name": "Chucks Wife",
               "line": "Later: HM Fly, after beat chuck."
             }
           ],
@@ -9972,7 +10011,7 @@
           "ref": null
         },
         {
-          "text": "Cianwood City Chucks Wife is here. This finishes the step. He gives HM Fly.",
+          "text": "Chucks Wife is here. This finishes the step. He gives HM Fly.",
           "ref": null
         },
         {
@@ -11533,7 +11572,7 @@
                   "note": ""
                 }
               ],
-              "name": "Officer Script_Guard With Sludge Bomb",
+              "name": "Officer Script Guard With Sludge Bomb",
               "line": "Gives TM Sludge Bomb."
             }
           ],
@@ -11573,6 +11612,10 @@
           "text": "Optional detour: Route 43 Mahogany gate. It is off the story path, 6 steps from the route.",
           "ref": null,
           "optional": true
+        },
+        {
+          "text": "Route 43 gate: Officer Script Guard With Sludge Bomb: Gives TM Sludge Bomb.",
+          "ref": null
         }
       ],
       "reachedExit": true,
@@ -12189,6 +12232,14 @@
         },
         {
           "text": "Leave toward Lake of Rage.",
+          "ref": null
+        },
+        {
+          "text": "Lake of Rage: Red Gyarados: Gives Red Scale. Wesley: Gives Blackbelt I.",
+          "ref": null
+        },
+        {
+          "text": "Lake of Rage Hidden Power house: Hidden Power Guy: Gives TM Hidden Power.",
           "ref": null
         }
       ],
@@ -12840,7 +12891,7 @@
                   "note": ""
                 }
               ],
-              "name": "Radio Tower 1FLucky Number Man",
+              "name": "Lucky Number Man",
               "line": "Gives Master Ball, Exp. Share, Pp Up."
             }
           ],
@@ -13089,7 +13140,7 @@
                   "note": ""
                 }
               ],
-              "name": "Radio Tower 3FCooltrainer F",
+              "name": "Cooltrainer F",
               "line": "Later: TM Sunny Day, after Radio Tower is cleared."
             }
           ],
@@ -13206,7 +13257,7 @@
                   "note": ""
                 }
               ],
-              "name": "Radio Tower 4FDJMary",
+              "name": "DJ Mary",
               "line": "Later: Pink Bow, after Radio Tower is cleared."
             }
           ],
@@ -13688,6 +13739,14 @@
           "text": "Optional detour: Radio Tower 3F. It is off the story path.",
           "ref": null,
           "optional": true
+        },
+        {
+          "text": "Radio Tower 3F: Cooltrainer F: Later: TM Sunny Day, after Radio Tower is cleared.",
+          "ref": null
+        },
+        {
+          "text": "Radio Tower 4F: DJ Mary: Later: Pink Bow, after Radio Tower is cleared.",
+          "ref": null
         }
       ],
       "reachedExit": true,
@@ -16294,7 +16353,7 @@
           "trainers": [],
           "npcs": [
             {
-              "where": "in the sandstorm house on Route 27 (middle of Route 27)",
+              "where": "in the Sandstorm house on Route 27 (middle of Route 27)",
               "gifts": [
                 {
                   "item": "TM_SANDSTORM",
@@ -16506,7 +16565,7 @@
           "ref": null
         },
         {
-          "text": "Door into the sandstorm house on Route 27. Sandstorm House Woman: Gives TM Sandstorm.",
+          "text": "Door into the Sandstorm house on Route 27. Sandstorm House Woman: Gives TM Sandstorm.",
           "ref": null
         },
         {
@@ -17664,7 +17723,7 @@
                   "note": ""
                 }
               ],
-              "name": "Pokemon Fan Club Chairman",
+              "name": "Chairman",
               "line": "Gives Rare Candy."
             },
             {
@@ -17678,7 +17737,7 @@
                   "note": ""
                 }
               ],
-              "name": "Pokemon Fan Club Clefairy Guy",
+              "name": "Clefairy Guy",
               "line": "Later: Lost Item, after met copycat found out about lost item."
             }
           ],
@@ -17705,7 +17764,7 @@
           "ref": null
         },
         {
-          "text": "Door into Pokémon Fan Club. Pokemon Fan Club Chairman: Gives Rare Candy. Pokemon Fan Club Clefairy Guy: Later: Lost Item, after met copycat found out about lost item.",
+          "text": "Door into Pokémon Fan Club. Chairman: Gives Rare Candy. Clefairy Guy: Later: Lost Item, after met copycat found out about lost item.",
           "ref": null
         },
         {
@@ -17753,7 +17812,7 @@
       "id": "lavender",
       "title": "Lavender Town",
       "progress": "kanto",
-      "next": "Visit the Radio Tower in Lavender after restoring power to the Power Plant. The EXPN Card lets you tune to the Poké Flute broadcast. Return to the sleeping Snorlax in Vermilion when you’re ready to wake it.",
+      "next": "Visit the Radio Tower in Lavender after restoring power to the Power Plant. The EXPN Card lets you tune to the Poké Flute broadcast. South of town, Route 12 has a house where the Fishing Guru’s younger brother gives the Super Rod. Return to the sleeping Snorlax in Vermilion when you’re ready to wake it.",
       "gates": [],
       "maps": [
         {
@@ -17787,6 +17846,190 @@
           "marts": [],
           "wild": [],
           "id": "LAVENDER_NAME_RATER"
+        },
+        {
+          "items": [
+            {
+              "item": "CALCIUM",
+              "kind": "ball",
+              "where": "toward the south west",
+              "note": "",
+              "name": "Calcium"
+            },
+            {
+              "item": "NUGGET",
+              "kind": "ball",
+              "where": "toward the south west",
+              "note": "",
+              "name": "Nugget"
+            },
+            {
+              "item": "ELIXER",
+              "kind": "hidden",
+              "where": "toward the north east",
+              "note": "",
+              "name": "Elixer"
+            }
+          ],
+          "trainers": [
+            {
+              "class": "FISHER",
+              "id": "KYLE",
+              "where": "toward the north west",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Fisher Kyle",
+              "team": [
+                {
+                  "species": "Seaking",
+                  "level": 28,
+                  "symbol": "SEAKING"
+                },
+                {
+                  "species": "Poliwhirl",
+                  "level": 31,
+                  "symbol": "POLIWHIRL"
+                },
+                {
+                  "species": "Seaking",
+                  "level": 31,
+                  "symbol": "SEAKING"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "FISHER",
+              "id": "MARTIN",
+              "where": "toward the north west",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Fisher Martin",
+              "team": [
+                {
+                  "species": "Remoraid",
+                  "level": 32,
+                  "symbol": "REMORAID"
+                },
+                {
+                  "species": "Remoraid",
+                  "level": 32,
+                  "symbol": "REMORAID"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "FISHER",
+              "id": "STEPHEN",
+              "where": "on the east side",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Fisher Stephen",
+              "team": [
+                {
+                  "species": "Magikarp",
+                  "level": 25,
+                  "symbol": "MAGIKARP"
+                },
+                {
+                  "species": "Magikarp",
+                  "level": 25,
+                  "symbol": "MAGIKARP"
+                },
+                {
+                  "species": "Qwilfish",
+                  "level": 31,
+                  "symbol": "QWILFISH"
+                },
+                {
+                  "species": "Tentacruel",
+                  "level": 31,
+                  "symbol": "TENTACRUEL"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "FISHER",
+              "id": "BARNEY",
+              "where": "toward the south",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Fisher Barney",
+              "team": [
+                {
+                  "species": "Gyarados",
+                  "level": 30,
+                  "symbol": "GYARADOS"
+                },
+                {
+                  "species": "Gyarados",
+                  "level": 30,
+                  "symbol": "GYARADOS"
+                },
+                {
+                  "species": "Gyarados",
+                  "level": 30,
+                  "symbol": "GYARADOS"
+                }
+              ],
+              "line": ""
+            }
+          ],
+          "npcs": [],
+          "marts": [],
+          "wild": [
+            {
+              "time": "surfing",
+              "species": "Tentacool",
+              "symbol": "TENTACOOL",
+              "min": 25,
+              "max": 25
+            },
+            {
+              "time": "surfing",
+              "species": "Quagsire",
+              "symbol": "QUAGSIRE",
+              "min": 25,
+              "max": 25
+            },
+            {
+              "time": "surfing",
+              "species": "Tentacruel",
+              "symbol": "TENTACRUEL",
+              "min": 25,
+              "max": 25
+            }
+          ],
+          "id": "ROUTE_12"
+        },
+        {
+          "items": [],
+          "trainers": [],
+          "npcs": [
+            {
+              "where": "in the Super Rod house on Route 12 (middle of Route 12)",
+              "gifts": [
+                {
+                  "item": "SUPER_ROD",
+                  "name": "Super Rod",
+                  "kind": "item",
+                  "when": "",
+                  "note": ""
+                }
+              ],
+              "name": "Fishing Guru",
+              "line": "Gives Super Rod."
+            }
+          ],
+          "marts": [],
+          "wild": [],
+          "id": "ROUTE_12_SUPER_ROD_HOUSE"
         }
       ],
       "walk": [
@@ -17812,6 +18055,10 @@
         },
         {
           "text": "Leave toward Route 10 south.",
+          "ref": null
+        },
+        {
+          "text": "The Super Rod house on Route 12: Fishing Guru: Gives Super Rod.",
           "ref": null
         }
       ],
@@ -17999,7 +18246,7 @@
                   "note": ""
                 }
               ],
-              "name": "Celadon Mansion Roof House Pharmacist",
+              "name": "Pharmacist",
               "line": "Gives TM Curse."
             }
           ],
@@ -18082,6 +18329,10 @@
           "text": "Optional detour: Celadon Dept. Store 2F. It is off the story path.",
           "ref": null,
           "optional": true
+        },
+        {
+          "text": "Celadon Mansion roof house: Pharmacist: Gives TM Curse.",
+          "ref": null
         }
       ],
       "reachedExit": true,
@@ -18126,7 +18377,7 @@
                   "note": ""
                 }
               ],
-              "name": "Mr Psychic",
+              "name": "Fishing Guru",
               "line": "Gives TM Psychic M."
             }
           ],
@@ -18175,7 +18426,7 @@
           "ref": null
         },
         {
-          "text": "Door into Mr. Psychics house. Mr Psychic: Gives TM Psychic M.",
+          "text": "Door into Mr. Psychics house. Fishing Guru: Gives TM Psychic M.",
           "ref": null
         },
         {
@@ -18261,7 +18512,7 @@
                   "note": ""
                 }
               ],
-              "name": "Pewter City Gramps",
+              "name": "Gramps",
               "line": "Gives Silver Wing."
             }
           ],
@@ -20246,7 +20497,7 @@
                   "note": ""
                 }
               ],
-              "name": "Viridian City Dream Eater Fisher",
+              "name": "Dream Eater Fisher",
               "line": "Gives TM Dream Eater."
             }
           ],
