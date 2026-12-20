@@ -50,15 +50,8 @@
                   "note": ""
                 },
                 {
-                  "item": "CYNDAQUIL",
-                  "name": "Cyndaquil",
-                  "kind": "pokemon",
-                  "when": "",
-                  "note": "level 5, holding Berry"
-                },
-                {
-                  "item": "CHIKORITA",
-                  "name": "Chikorita",
+                  "item": "TOTODILE",
+                  "name": "Totodile",
                   "kind": "pokemon",
                   "when": "",
                   "note": "level 5, holding Berry"
@@ -71,22 +64,29 @@
                   "note": ""
                 },
                 {
-                  "item": "TOTODILE",
-                  "name": "Totodile",
-                  "kind": "pokemon",
-                  "when": "",
-                  "note": "level 5, holding Berry"
-                },
-                {
                   "item": "EVERSTONE",
                   "name": "Everstone",
                   "kind": "item",
                   "when": "after Togepi was shown",
                   "note": ""
+                },
+                {
+                  "item": "CHIKORITA",
+                  "name": "Chikorita",
+                  "kind": "pokemon",
+                  "when": "",
+                  "note": "level 5, holding Berry"
+                },
+                {
+                  "item": "CYNDAQUIL",
+                  "name": "Cyndaquil",
+                  "kind": "pokemon",
+                  "when": "",
+                  "note": "level 5, holding Berry"
                 }
               ],
               "name": "Prof. Elm",
-              "line": "Gives Cyndaquil (level 5, holding Berry), Chikorita (level 5, holding Berry), Totodile (level 5, holding Berry). Later: S.S. Ticket, after the Elite Four. Later: Master Ball, after the Rising Badge. Later: Everstone, after Togepi was shown."
+              "line": "Gives Totodile (level 5, holding Berry), Chikorita (level 5, holding Berry), Cyndaquil (level 5, holding Berry). Later: S.S. Ticket, after the Elite Four. Later: Master Ball, after the Rising Badge. Later: Everstone, after Togepi was shown."
             }
           ],
           "marts": [],
@@ -127,7 +127,7 @@
           "ref": null
         },
         {
-          "text": "Door into Elm's lab. Prof. Elm: Gives Cyndaquil (level 5, holding Berry), Chikorita (level 5, holding Berry), Totodile (level 5, holding Berry). Later: S.S. Ticket, after the Elite Four. Later: Master Ball, after the Rising Badge. Later: Everstone, after Togepi was shown.",
+          "text": "Door into Elm's lab. Prof. Elm: Gives Totodile (level 5, holding Berry), Chikorita (level 5, holding Berry), Cyndaquil (level 5, holding Berry). Later: S.S. Ticket, after the Elite Four. Later: Master Ball, after the Rising Badge. Later: Everstone, after Togepi was shown.",
           "ref": null
         },
         {
@@ -11289,11 +11289,15 @@
       ],
       "walk": [
         {
-          "text": "Field moves already available: Cut, Rock Smash.",
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf.",
           "ref": null
         },
         {
           "text": "Enter from Ecruteak City.",
+          "ref": null
+        },
+        {
+          "text": "Go north 3 steps.",
           "ref": null
         },
         {
@@ -11321,26 +11325,6 @@
           "ref": null
         },
         {
-          "text": "Go north 3 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go east about 6 steps.",
-          "ref": null
-        },
-        {
-          "text": "Max Potion (hidden) is here. Detour of 9 steps.",
-          "ref": {
-            "type": "item",
-            "item": "MAX_POTION",
-            "map": "ROUTE_42"
-          }
-        },
-        {
-          "text": "Go east about 5 steps.",
-          "ref": null
-        },
-        {
           "text": "Go south about 4 steps.",
           "ref": null
         },
@@ -11349,7 +11333,27 @@
           "ref": null
         },
         {
-          "text": "Pink Apricorn (tree) is here. Detour of 10 steps.",
+          "text": "Max Potion (hidden) is here. Detour of 2 steps.",
+          "ref": {
+            "type": "item",
+            "item": "MAX_POTION",
+            "map": "ROUTE_42"
+          }
+        },
+        {
+          "text": "Go east 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head south-east.",
+          "ref": null
+        },
+        {
+          "text": "Go east about 8 steps.",
+          "ref": null
+        },
+        {
+          "text": "Pink Apricorn (tree) is here. Detour of 6 steps.",
           "ref": {
             "type": "item",
             "item": "PNK_APRICORN",
@@ -11361,7 +11365,7 @@
           "ref": null
         },
         {
-          "text": "Green Apricorn (tree) is here. Detour of 10 steps.",
+          "text": "Green Apricorn (tree) is here. Detour of 6 steps.",
           "ref": {
             "type": "item",
             "item": "GRN_APRICORN",
@@ -11373,7 +11377,7 @@
           "ref": null
         },
         {
-          "text": "Yellow Apricorn (tree) is here. Detour of 10 steps.",
+          "text": "Yellow Apricorn (tree) is here. Detour of 6 steps.",
           "ref": {
             "type": "item",
             "item": "YLW_APRICORN",
@@ -11381,19 +11385,19 @@
           }
         },
         {
-          "text": "Head north-east.",
-          "ref": null
-        },
-        {
-          "text": "Go north one step.",
-          "ref": null
-        },
-        {
           "text": "Go east 3 steps.",
           "ref": null
         },
         {
-          "text": "Super Potion (item ball) is here. Detour of 4 steps.",
+          "text": "Go north 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go east one step.",
+          "ref": null
+        },
+        {
+          "text": "Super Potion (item ball) is here.",
           "ref": {
             "type": "item",
             "item": "SUPER_POTION",
@@ -11405,7 +11409,7 @@
           "ref": null
         },
         {
-          "text": "Fisher Tully is off the path, 6 steps aside. Qwilfish Lv18. He gives his phone number.",
+          "text": "Fisher Tully is off the path, 2 steps aside. Qwilfish Lv18. He gives his phone number.",
           "ref": {
             "type": "trainer",
             "class": "FISHER",
@@ -11417,7 +11421,7 @@
           "ref": null
         },
         {
-          "text": "Poké Maniac Shane is off the path, 4 steps aside. Nidorina Lv16, Nidorino Lv16.",
+          "text": "Poké Maniac Shane is here. Nidorina Lv16, Nidorino Lv16.",
           "ref": {
             "type": "trainer",
             "class": "POKEMANIAC",
@@ -11425,24 +11429,16 @@
           }
         },
         {
-          "text": "Go east one step.",
+          "text": "Go east 3 steps.",
           "ref": null
         },
         {
-          "text": "Hiker Benjamin is off the path, 8 steps aside. Diglett Lv14, Geodude Lv14, Dugtrio Lv16.",
+          "text": "Hiker Benjamin is off the path, 2 steps aside. Diglett Lv14, Geodude Lv14, Dugtrio Lv16.",
           "ref": {
             "type": "trainer",
             "class": "HIKER",
             "id": "BENJAMIN"
           }
-        },
-        {
-          "text": "Go north 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go east 2 steps.",
-          "ref": null
         },
         {
           "text": "Optional detour: Hyper Potion (hidden) is here. Detour of 33 steps.",
@@ -11491,7 +11487,9 @@
       "goal": "MAHOGANY_TOWN",
       "walkTools": [
         "Cut",
-        "Rock Smash"
+        "Rock Smash",
+        "Strength",
+        "Surf"
       ]
     },
     {
@@ -12257,9 +12255,9 @@
       "id": "rocket-hq",
       "title": "Team Rocket HQ",
       "progress": "rocket-hq",
-      "next": "Follow Lance beneath the Mahogany shop. The Grunts give you passwords that open the boss’s room. After the fight there, follow Murkrow back to the generator door. Clear out the Electrode with Lance and he’ll give you HM Whirlpool.",
+      "next": "Follow Lance beneath the Mahogany shop. The Grunts give you passwords that open the boss’s room. After the fight there, follow Murkrow back to the generator door. Clear out the Electrode with Lance and he’ll give you HM Whirlpool. Mahogany Gym is open after the hideout is cleared, so challenge Pryce there next.",
       "gates": [
-        "Clearing this base is what sends you back to the Goldenrod Radio Tower."
+        "The Mahogany Gym door stays blocked until this hideout is cleared."
       ],
       "maps": [
         {
@@ -12831,12 +12829,271 @@
       ]
     },
     {
+      "id": "glacier",
+      "title": "Mahogany Gym",
+      "progress": "glacier",
+      "next": "Cross the ice in Mahogany Gym and defeat Pryce for the Glacier Badge, your seventh Johto badge. That win is what makes Prof. Elm call about Team Rocket taking over the Goldenrod Radio Tower. Head back to Goldenrod City and the Radio Tower.",
+      "gates": [
+        "The Glacier Badge lets Whirlpool work in the field.",
+        "Beating Pryce for the seventh badge is what starts the Radio Tower takeover."
+      ],
+      "maps": [
+        {
+          "items": [],
+          "trainers": [
+            {
+              "class": "PRYCE",
+              "id": "PRYCE1",
+              "where": "in Mahogany Gym (south end, west side of Mahogany Town)",
+              "phone": false,
+              "starter": "",
+              "gifts": [
+                {
+                  "item": "TM_ICY_WIND",
+                  "name": "TM Icy Wind",
+                  "kind": "item",
+                  "when": "",
+                  "note": ""
+                }
+              ],
+              "name": "Leader Pryce",
+              "team": [
+                {
+                  "species": "Seel",
+                  "level": 27,
+                  "symbol": "SEEL"
+                },
+                {
+                  "species": "Dewgong",
+                  "level": 29,
+                  "symbol": "DEWGONG"
+                },
+                {
+                  "species": "Piloswine",
+                  "level": 31,
+                  "symbol": "PILOSWINE"
+                }
+              ],
+              "line": "Gives TM Icy Wind."
+            },
+            {
+              "class": "SKIER",
+              "id": "ROXANNE",
+              "where": "in Mahogany Gym (south end, west side of Mahogany Town)",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Skier Roxanne",
+              "team": [
+                {
+                  "species": "Jynx",
+                  "level": 28,
+                  "symbol": "JYNX"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "SKIER",
+              "id": "CLARISSA",
+              "where": "in Mahogany Gym (south end, west side of Mahogany Town)",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Skier Clarissa",
+              "team": [
+                {
+                  "species": "Dewgong",
+                  "level": 28,
+                  "symbol": "DEWGONG"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "BOARDER",
+              "id": "RONALD",
+              "where": "in Mahogany Gym (south end, west side of Mahogany Town)",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Boarder Ronald",
+              "team": [
+                {
+                  "species": "Seel",
+                  "level": 24,
+                  "symbol": "SEEL"
+                },
+                {
+                  "species": "Dewgong",
+                  "level": 25,
+                  "symbol": "DEWGONG"
+                },
+                {
+                  "species": "Seel",
+                  "level": 24,
+                  "symbol": "SEEL"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "BOARDER",
+              "id": "BRAD",
+              "where": "in Mahogany Gym (south end, west side of Mahogany Town)",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Boarder Brad",
+              "team": [
+                {
+                  "species": "Swinub",
+                  "level": 26,
+                  "symbol": "SWINUB"
+                },
+                {
+                  "species": "Swinub",
+                  "level": 26,
+                  "symbol": "SWINUB"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "BOARDER",
+              "id": "DOUGLAS",
+              "where": "in Mahogany Gym (south end, west side of Mahogany Town)",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Boarder Douglas",
+              "team": [
+                {
+                  "species": "Shellder",
+                  "level": 24,
+                  "symbol": "SHELLDER"
+                },
+                {
+                  "species": "Cloyster",
+                  "level": 25,
+                  "symbol": "CLOYSTER"
+                },
+                {
+                  "species": "Shellder",
+                  "level": 24,
+                  "symbol": "SHELLDER"
+                }
+              ],
+              "line": ""
+            }
+          ],
+          "npcs": [],
+          "marts": [],
+          "wild": [],
+          "id": "MAHOGANY_GYM"
+        }
+      ],
+      "walk": [
+        {
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf, Whirlpool.",
+          "ref": null
+        },
+        {
+          "text": "Enter from Mahogany Town.",
+          "ref": null
+        },
+        {
+          "text": "Boarder Ronald is off the path, 4 steps aside. Seel Lv24, Dewgong Lv25, Seel Lv24.",
+          "ref": {
+            "type": "trainer",
+            "class": "BOARDER",
+            "id": "RONALD"
+          }
+        },
+        {
+          "text": "Skier Clarissa is off the path, 5 steps aside. Dewgong Lv28.",
+          "ref": {
+            "type": "trainer",
+            "class": "SKIER",
+            "id": "CLARISSA"
+          }
+        },
+        {
+          "text": "Go north 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head north-east.",
+          "ref": null
+        },
+        {
+          "text": "Boarder Brad is here. Swinub Lv26, Swinub Lv26.",
+          "ref": {
+            "type": "trainer",
+            "class": "BOARDER",
+            "id": "BRAD"
+          }
+        },
+        {
+          "text": "Go north one step.",
+          "ref": null
+        },
+        {
+          "text": "Leader Pryce is here. Seel Lv27, Dewgong Lv29, Piloswine Lv31.",
+          "ref": {
+            "type": "trainer",
+            "class": "PRYCE",
+            "id": "PRYCE1"
+          }
+        },
+        {
+          "text": "Skier Roxanne is off the path, 3 steps aside. Jynx Lv28.",
+          "ref": {
+            "type": "trainer",
+            "class": "SKIER",
+            "id": "ROXANNE"
+          }
+        },
+        {
+          "text": "Boarder Douglas is off the path, 3 steps aside. Shellder Lv24, Cloyster Lv25, Shellder Lv24.",
+          "ref": {
+            "type": "trainer",
+            "class": "BOARDER",
+            "id": "DOUGLAS"
+          }
+        },
+        {
+          "text": "Leader Pryce is here. This finishes the step. Seel Lv27, Dewgong Lv29, Piloswine Lv31.",
+          "ref": {
+            "type": "trainer",
+            "class": "PRYCE",
+            "id": "PRYCE1"
+          }
+        },
+        {
+          "text": "Head back toward Mahogany Town.",
+          "ref": null
+        }
+      ],
+      "reachedExit": true,
+      "goalReached": true,
+      "goal": "PRYCE1",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf",
+        "Whirlpool"
+      ]
+    },
+    {
       "id": "radio-tower",
       "title": "Radio Tower",
       "progress": "radio-tower",
-      "next": "Climb the Radio Tower until the impostor Director drops the Basement Key. Use it in the Goldenrod Underground and work through the switch room to find the real Director. He gives you the Card Key. Back in the Radio Tower, use it on the third-floor shutter and continue upstairs to stop the takeover.",
+      "next": "Climb the Radio Tower until the impostor Director drops the Basement Key. Use it in the Goldenrod Underground and work through the switch room to find the real Director. He gives you the Card Key. Back in the Radio Tower, use it on the third-floor shutter and continue upstairs to stop the takeover. The Director then gives you the Clear Bell. After the tower is clear, return to Mahogany and follow Route 44 east to Ice Path.",
       "gates": [
-        "The EXPN Card is the radio upgrade from the Lavender Radio Tower later. This tower is the Rocket takeover."
+        "The EXPN Card is the radio upgrade from the Lavender Radio Tower later. This tower is the Rocket takeover.",
+        "Blackthorn Gym stays blocked until this takeover is cleared."
       ],
       "maps": [
         {
@@ -13752,263 +14009,6 @@
       "reachedExit": true,
       "goalReached": true,
       "goal": "EXECUTIVEM_1",
-      "walkTools": [
-        "Cut",
-        "Rock Smash",
-        "Strength",
-        "Surf",
-        "Whirlpool"
-      ]
-    },
-    {
-      "id": "glacier",
-      "title": "Mahogany Gym",
-      "progress": "glacier",
-      "next": "Cross the ice in Mahogany Gym and defeat Pryce. Once Team Rocket’s takeover is over and the exit east is clear, follow Route 44 from Mahogany to Ice Path.",
-      "gates": [
-        "The Glacier Badge lets Whirlpool work in the field."
-      ],
-      "maps": [
-        {
-          "items": [],
-          "trainers": [
-            {
-              "class": "PRYCE",
-              "id": "PRYCE1",
-              "where": "in Mahogany Gym (south end, west side of Mahogany Town)",
-              "phone": false,
-              "starter": "",
-              "gifts": [
-                {
-                  "item": "TM_ICY_WIND",
-                  "name": "TM Icy Wind",
-                  "kind": "item",
-                  "when": "",
-                  "note": ""
-                }
-              ],
-              "name": "Leader Pryce",
-              "team": [
-                {
-                  "species": "Seel",
-                  "level": 27,
-                  "symbol": "SEEL"
-                },
-                {
-                  "species": "Dewgong",
-                  "level": 29,
-                  "symbol": "DEWGONG"
-                },
-                {
-                  "species": "Piloswine",
-                  "level": 31,
-                  "symbol": "PILOSWINE"
-                }
-              ],
-              "line": "Gives TM Icy Wind."
-            },
-            {
-              "class": "SKIER",
-              "id": "ROXANNE",
-              "where": "in Mahogany Gym (south end, west side of Mahogany Town)",
-              "phone": false,
-              "starter": "",
-              "gifts": [],
-              "name": "Skier Roxanne",
-              "team": [
-                {
-                  "species": "Jynx",
-                  "level": 28,
-                  "symbol": "JYNX"
-                }
-              ],
-              "line": ""
-            },
-            {
-              "class": "SKIER",
-              "id": "CLARISSA",
-              "where": "in Mahogany Gym (south end, west side of Mahogany Town)",
-              "phone": false,
-              "starter": "",
-              "gifts": [],
-              "name": "Skier Clarissa",
-              "team": [
-                {
-                  "species": "Dewgong",
-                  "level": 28,
-                  "symbol": "DEWGONG"
-                }
-              ],
-              "line": ""
-            },
-            {
-              "class": "BOARDER",
-              "id": "RONALD",
-              "where": "in Mahogany Gym (south end, west side of Mahogany Town)",
-              "phone": false,
-              "starter": "",
-              "gifts": [],
-              "name": "Boarder Ronald",
-              "team": [
-                {
-                  "species": "Seel",
-                  "level": 24,
-                  "symbol": "SEEL"
-                },
-                {
-                  "species": "Dewgong",
-                  "level": 25,
-                  "symbol": "DEWGONG"
-                },
-                {
-                  "species": "Seel",
-                  "level": 24,
-                  "symbol": "SEEL"
-                }
-              ],
-              "line": ""
-            },
-            {
-              "class": "BOARDER",
-              "id": "BRAD",
-              "where": "in Mahogany Gym (south end, west side of Mahogany Town)",
-              "phone": false,
-              "starter": "",
-              "gifts": [],
-              "name": "Boarder Brad",
-              "team": [
-                {
-                  "species": "Swinub",
-                  "level": 26,
-                  "symbol": "SWINUB"
-                },
-                {
-                  "species": "Swinub",
-                  "level": 26,
-                  "symbol": "SWINUB"
-                }
-              ],
-              "line": ""
-            },
-            {
-              "class": "BOARDER",
-              "id": "DOUGLAS",
-              "where": "in Mahogany Gym (south end, west side of Mahogany Town)",
-              "phone": false,
-              "starter": "",
-              "gifts": [],
-              "name": "Boarder Douglas",
-              "team": [
-                {
-                  "species": "Shellder",
-                  "level": 24,
-                  "symbol": "SHELLDER"
-                },
-                {
-                  "species": "Cloyster",
-                  "level": 25,
-                  "symbol": "CLOYSTER"
-                },
-                {
-                  "species": "Shellder",
-                  "level": 24,
-                  "symbol": "SHELLDER"
-                }
-              ],
-              "line": ""
-            }
-          ],
-          "npcs": [],
-          "marts": [],
-          "wild": [],
-          "id": "MAHOGANY_GYM"
-        }
-      ],
-      "walk": [
-        {
-          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf, Whirlpool.",
-          "ref": null
-        },
-        {
-          "text": "Enter from Mahogany Town.",
-          "ref": null
-        },
-        {
-          "text": "Boarder Ronald is off the path, 4 steps aside. Seel Lv24, Dewgong Lv25, Seel Lv24.",
-          "ref": {
-            "type": "trainer",
-            "class": "BOARDER",
-            "id": "RONALD"
-          }
-        },
-        {
-          "text": "Skier Clarissa is off the path, 5 steps aside. Dewgong Lv28.",
-          "ref": {
-            "type": "trainer",
-            "class": "SKIER",
-            "id": "CLARISSA"
-          }
-        },
-        {
-          "text": "Go north 3 steps.",
-          "ref": null
-        },
-        {
-          "text": "Head north-east.",
-          "ref": null
-        },
-        {
-          "text": "Boarder Brad is here. Swinub Lv26, Swinub Lv26.",
-          "ref": {
-            "type": "trainer",
-            "class": "BOARDER",
-            "id": "BRAD"
-          }
-        },
-        {
-          "text": "Go north one step.",
-          "ref": null
-        },
-        {
-          "text": "Leader Pryce is here. Seel Lv27, Dewgong Lv29, Piloswine Lv31.",
-          "ref": {
-            "type": "trainer",
-            "class": "PRYCE",
-            "id": "PRYCE1"
-          }
-        },
-        {
-          "text": "Skier Roxanne is off the path, 3 steps aside. Jynx Lv28.",
-          "ref": {
-            "type": "trainer",
-            "class": "SKIER",
-            "id": "ROXANNE"
-          }
-        },
-        {
-          "text": "Boarder Douglas is off the path, 3 steps aside. Shellder Lv24, Cloyster Lv25, Shellder Lv24.",
-          "ref": {
-            "type": "trainer",
-            "class": "BOARDER",
-            "id": "DOUGLAS"
-          }
-        },
-        {
-          "text": "Leader Pryce is here. This finishes the step. Seel Lv27, Dewgong Lv29, Piloswine Lv31.",
-          "ref": {
-            "type": "trainer",
-            "class": "PRYCE",
-            "id": "PRYCE1"
-          }
-        },
-        {
-          "text": "Head back toward Mahogany Town.",
-          "ref": null
-        }
-      ],
-      "reachedExit": true,
-      "goalReached": true,
-      "goal": "PRYCE1",
       "walkTools": [
         "Cut",
         "Rock Smash",

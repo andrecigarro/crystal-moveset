@@ -210,6 +210,12 @@ for (let i = 0; i < guide.steps.length; i++) {
 }
 check("National Park stays at or after Plain Badge", guide.steps.find((step) => step.id === "national-park").progress === "plain");
 check("Route 42 stays at or after Mineral Badge", guide.steps.find((step) => step.id === "route-42").progress === "mineral");
+const rocketHqStep = guide.steps.findIndex((step) => step.id === "rocket-hq");
+const glacierStep = guide.steps.findIndex((step) => step.id === "glacier");
+const radioTowerStep = guide.steps.findIndex((step) => step.id === "radio-tower");
+check("Mahogany Gym comes after Team Rocket HQ", glacierStep > rocketHqStep, rocketHqStep + " -> " + glacierStep);
+check("Mahogany Gym comes before Radio Tower", glacierStep < radioTowerStep, glacierStep + " -> " + radioTowerStep);
+check("Ice Path stays after Radio Tower", guide.steps.findIndex((step) => step.id === "ice-path") > radioTowerStep);
 
 for (let i = 0; i < guide.steps.length - 1; i++) {
   const done = Progress.checkGuideStep(guide.steps, progress, i, true);

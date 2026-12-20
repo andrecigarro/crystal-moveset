@@ -28,6 +28,19 @@ for (const code of codes) {
   check(code + " is in the progress file", !!progress.machines[code]);
 }
 check("16 badges are in the checkpoint list", progress.checkpoints.filter((row) => row.kind === "badge").length === 16);
+function checkpointIndex(id) {
+  return progress.checkpoints.findIndex((row) => row.id === id);
+}
+check("Glacier Badge comes after Team Rocket HQ", checkpointIndex("glacier") > checkpointIndex("rocket-hq"), checkpointIndex("rocket-hq") + " -> " + checkpointIndex("glacier"));
+check("Glacier Badge comes before Radio Tower", checkpointIndex("glacier") < checkpointIndex("radio-tower"), checkpointIndex("glacier") + " -> " + checkpointIndex("radio-tower"));
+check("Ice Path stays after Radio Tower", checkpointIndex("ice-path") > checkpointIndex("radio-tower"));
+check("Icy Wind unlocks at the Glacier Badge", progress.machines.TM16.checkpoint === "glacier");
+check("Sunny Day unlocks after the Radio Tower is cleared", progress.machines.TM11.checkpoint === "radio-tower");
+check("Sleep Talk is a Radio Tower takeover pickup", progress.machines.TM35.checkpoint === "radio-tower");
+check("Whirlpool is obtained in Team Rocket HQ", progress.machines.HM06.checkpoint === "rocket-hq");
+check("Sunny Day is still locked at Mahogany Gym", Progress.possession(progress, "TM11", "glacier", { auto: true, overrides: {} }) === "missing");
+check("Icy Wind is in the bag at Mahogany Gym", Progress.possession(progress, "TM16", "glacier", { auto: true, overrides: {} }) === "have");
+check("Sunny Day is in the bag after Radio Tower", Progress.possession(progress, "TM11", "radio-tower", { auto: true, overrides: {} }) === "have");
 
 const sample = {
   HM05: "Sprout Tower",
