@@ -118,6 +118,81 @@ function show(key, checkpoint) {
 show("cyndaquil", "goldenrod");
 show("magnemite", "goldenrod");
 
+const html = fs.readFileSync(path.join(root, "app/index.html"), "utf8");
+const appJs = fs.readFileSync(path.join(root, "app/app.js"), "utf8");
+check("Progress tab is removed from the nav", !/data-view="progress"/.test(html) && !/>Progress</.test(html));
+check("standalone Progress view is removed", !/id="view-progress"/.test(html) && !/function renderProgress\(/.test(appJs));
+check("TM / HM Bag stays available on Party", /TM \/ HM Bag/.test(appJs) && /data-bag=/.test(appJs) && /id="autoBag"/.test(appJs));
+
+const guide = JSON.parse(fs.readFileSync(path.join(root, "app/data/guide.json"), "utf8"));
+vm.runInContext(fs.readFileSync(path.join(root, "app/hm_planner.js"), "utf8"), context);
+const Planner = context.CrystalHmPlanner;
+const steps = guide.steps;
+const ilexIndex = steps.findIndex((step) => step.id === "ilex");
+const route34Index = steps.findIndex((step) => step.id === "route-34");
+const goldenrodIndex = steps.findIndex((step) => step.id === "goldenrod");
+
+const savedIlex = { checkpointId: "ilex", stepId: "ilex" };
+check("saved Ilex checkpoint maps to the Ilex Forest step", Progress.guideStepIndexFromSaved(steps, progress, savedIlex) === ilexIndex);
+check("saved Ilex checkpoint without a step id still maps to Ilex Forest", Progress.guideStepIndexFromSaved(steps, progress, { checkpointId: "ilex" }) === ilexIndex);
+check("saved Route 34 step stays on Route 34", Progress.guideStepIndexFromSaved(steps, progress, { checkpointId: "ilex", stepId: "route-34" }) === route34Index);
+
+const afterIlex = Progress.checkGuideStep(steps, progress, ilexIndex, true);
+check("checking Ilex Forest moves to Route 34", afterIlex.stepId === "route-34" && afterIlex.stepIndex === route34Index, JSON.stringify(afterIlex));
+check("checking Ilex Forest keeps the Ilex checkpoint", afterIlex.checkpointId === "ilex", afterIlex.checkpointId);
+check("Cut stays available after checking Ilex", Progress.possession(progress, "HM01", afterIlex.checkpointId, bag) === "have");
+check("Headbutt stays available after checking Ilex", Progress.possession(progress, "TM02", afterIlex.checkpointId, bag) === "have");
+check("Sweet Scent stays available after checking Ilex", Progress.isReached(progress, afterIlex.checkpointId, progress.machines.TM12.checkpoint));
+
+const afterRoute34 = Progress.checkGuideStep(steps, progress, route34Index, true);
+check("checking Route 34 moves to Goldenrod City", afterRoute34.stepId === "goldenrod" && afterRoute34.checkpointId === "goldenrod", JSON.stringify(afterRoute34));
+check("Goldenrod TMs unlock after Route 34 is checked", Progress.possession(progress, "TM04", afterRoute34.checkpointId, bag) === "have");
+check("Fire Blast is still later than Goldenrod arrival", Progress.obtainLabel(progress, "TM38", afterRoute34.checkpointId).startsWith("Available · "));
+
+const backToIlex = Progress.checkGuideStep(steps, progress, ilexIndex, false);
+check("unchecking Ilex Forest returns to Ilex", backToIlex.stepId === "ilex" && backToIlex.checkpointId === "ilex", JSON.stringify(backToIlex));
+check("Goldenrod TMs lock again after moving back to Ilex", Progress.possession(progress, "TM04", backToIlex.checkpointId, bag) === "missing");
+
+const hereGoldenrod = Progress.applyGuideHere(steps, progress, goldenrodIndex);
+check("I'm here on Goldenrod City sets the Goldenrod checkpoint", hereGoldenrod.checkpointId === "goldenrod" && hereGoldenrod.stepId === "goldenrod");
+
+const party = [{ id: "p0", speciesId: data.species.find((row) => row.key === "pidgey").id, moves: [null, null, null, null] }];
+const ilexPlan = Planner.planStep({ guide, data, party, stepIndex: ilexIndex });
+const route34Plan = Planner.planStep({ guide, data, party, stepIndex: afterIlex.stepIndex });
+check("HM planner follows the Guide step after Ilex is checked", ilexPlan.stepId === "ilex" && route34Plan.stepId === "route-34", ilexPlan.stepId + " -> " + route34Plan.stepId);
+check("Ilex still asks for a Cut catcher", ilexPlan.uncovered.some((row) => row.code === "HM01"));
+
+const oldRod = steps.find((step) => step.id === "route-32");
+check("Old Rod stays reached at Ilex", Progress.isReached(progress, "ilex", oldRod.progress));
+check("Good Rod is still ahead at Ilex", !Progress.isReached(progress, afterIlex.checkpointId, "olivine"));
+check("Good Rod unlocks at Olivine", Progress.isReached(progress, "olivine", "olivine"));
+
+const cynda = data.species.find((row) => row.key === "cyndaquil");
+const atIlex = Progress.suggestions({
+  advisor: Advisor,
+  species: cynda,
+  moves: [null, null, null, null],
+  party: [{ speciesId: cynda.id, moves: [null, null, null, null] }],
+  checkpointId: "ilex",
+  bag,
+  data,
+  progress,
+  hmMoveIds: hm,
+});
+const atGoldenrod = Progress.suggestions({
+  advisor: Advisor,
+  species: cynda,
+  moves: [null, null, null, null],
+  party: [{ speciesId: cynda.id, moves: [null, null, null, null] }],
+  checkpointId: afterRoute34.checkpointId,
+  bag,
+  data,
+  progress,
+  hmMoveIds: hm,
+});
+check("advisor hides Goldenrod TMs at Ilex", !atIlex.teach.some((row) => row.code === "TM04" || row.code === "TM38"));
+check("advisor offers Goldenrod TMs after Route 34", atGoldenrod.listed.some((row) => row.code === "TM38" && row.reached));
+
 if (failed) {
   console.error(failed + " failed");
   process.exit(1);

@@ -161,6 +161,73 @@
     return helpful;
   }
 
+  function furthestCheckpoint(steps, progress, throughIndex) {
+    let best = 0;
+    let id = (progress.checkpoints[0] && progress.checkpoints[0].id) || "new-bark";
+    const last = Math.min(throughIndex, (steps || []).length - 1);
+    for (let i = 0; i <= last; i++) {
+      const at = indexOf(progress, steps[i].progress);
+      if (at > best) {
+        best = at;
+        id = steps[i].progress;
+      }
+    }
+    return id;
+  }
+
+  function guideStepIndexFromSaved(steps, progress, saved) {
+    const list = steps || [];
+    if (!list.length) return 0;
+    const checkpointId = (saved && saved.checkpointId) || "new-bark";
+    const stepId = (saved && saved.stepId) || "";
+    const savedIndex = list.findIndex((step) => step.id === stepId);
+    const current = indexOf(progress, checkpointId);
+    if (savedIndex >= 0 && indexOf(progress, list[savedIndex].progress) === current) return savedIndex;
+    const exact = list.findIndex((step) => step.progress === checkpointId);
+    if (exact >= 0) return exact;
+    let fallback = 0;
+    list.forEach((step, index) => {
+      if (indexOf(progress, step.progress) <= current) fallback = index;
+    });
+    return fallback;
+  }
+
+  function applyGuideHere(steps, progress, stepIndex) {
+    const list = steps || [];
+    if (!list.length) {
+      return { stepIndex: 0, stepId: "", checkpointId: "new-bark", finished: false };
+    }
+    const index = Math.max(0, Math.min(Number(stepIndex) || 0, list.length - 1));
+    return {
+      stepIndex: index,
+      stepId: list[index].id,
+      checkpointId: furthestCheckpoint(list, progress, index),
+      finished: false,
+    };
+  }
+
+  function checkGuideStep(steps, progress, stepIndex, checked) {
+    const list = steps || [];
+    if (!list.length) {
+      return { stepIndex: 0, stepId: "", checkpointId: "new-bark", finished: false };
+    }
+    const index = Math.max(0, Math.min(Number(stepIndex) || 0, list.length - 1));
+    if (checked) {
+      if (index >= list.length - 1) {
+        const last = applyGuideHere(list, progress, list.length - 1);
+        last.finished = true;
+        return last;
+      }
+      return applyGuideHere(list, progress, index + 1);
+    }
+    return applyGuideHere(list, progress, index);
+  }
+
+  function isGuideStepDone(stepIndex, currentIndex, finished) {
+    if (finished && stepIndex <= currentIndex) return true;
+    return stepIndex < currentIndex;
+  }
+
   root.CrystalProgress = {
     indexOf,
     isReached,
@@ -173,5 +240,10 @@
     suggestions,
     bestRecipient,
     helpfulTypes,
+    furthestCheckpoint,
+    guideStepIndexFromSaved,
+    applyGuideHere,
+    checkGuideStep,
+    isGuideStepDone,
   };
 })(typeof globalThis !== "undefined" ? globalThis : this);
