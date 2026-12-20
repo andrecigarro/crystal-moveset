@@ -9,6 +9,7 @@ const PROG_URL = "./data/progress.json";
 const GUIDE_URL = "./data/guide.json";
 const PROGRESS_KEY = "crystal-moveset-progress-v1";
 const BAG_KEY = "crystal-moveset-tm-bag-v1";
+const WALK_KEY = "crystal-moveset-walk-v1";
 
 let DATA = null;
 let EVOS = {};
@@ -16,6 +17,8 @@ let PROGRESS = null;
 let GUIDE = null;
 let checkpointId = "new-bark";
 let bag = { auto: true, overrides: {} };
+let walkTicks = {};
+let guideFinished = false;
 let MOVES = null;
 let SPECIES = [];
 let SPECIES_BY_ID = new Map();
@@ -143,10 +146,10 @@ function setView(name, opts) {
     name = entry.pending[0].kind === "learn" ? "learn" : "evolve";
   }
   view = name;
-  for (const id of ["party", "add", "detail", "learn", "evolve", "progress", "guide"]) {
+  for (const id of ["party", "add", "detail", "learn", "evolve", "guide"]) {
     $("view-" + id).classList.toggle("hidden", name !== id);
   }
-  $("backBtn").classList.toggle("hidden", name === "party" || name === "add" || name === "progress" || name === "guide");
+  $("backBtn").classList.toggle("hidden", name === "party" || name === "add" || name === "guide");
   $("tabbar").classList.toggle("hidden", name === "learn" || name === "evolve");
   document.querySelectorAll(".tab").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.view === name);
@@ -165,24 +168,72 @@ function setView(name, opts) {
     renderLearn();
   } else if (name === "evolve") {
     renderEvolve();
-  } else if (name === "progress") {
-    $("screenTitle").textContent = "Progress";
-    $("screenSub").textContent = CrystalProgress.checkpointName(PROGRESS, checkpointId);
-    renderProgress();
   } else if (name === "guide") {
     $("screenTitle").textContent = "Guide";
     $("screenSub").textContent = CrystalProgress.checkpointName(PROGRESS, checkpointId);
     renderGuide();
+    scrollGuideToCurrent();
   }
+}
+
+function tmBagSection() {
+  if (!PROGRESS || !DATA) return "";
+  const owned = Object.entries(PROGRESS.machines).filter(([code, info]) => {
+    return CrystalProgress.possession(PROGRESS, code, checkpointId, bag) !== "missing" || CrystalProgress.isReached(PROGRESS, checkpointId, info.checkpoint);
+  });
+  const rows = owned.map(([code, info]) => {
+    const machine = DATA.machines[code];
+    const move = machine ? moveOf(machine.move) : null;
+    const state = CrystalProgress.possession(PROGRESS, code, checkpointId, bag);
+    return `<div class="bag-row">
+      <strong>${esc(code)} ${esc(move ? move.name : "")}</strong>
+      <p class="why">${esc(info.where)}</p>
+      <div class="bag-actions">
+        <button data-bag="${esc(code)}" data-state="have" ${state === "have" ? "class=\"primary\"" : ""}>Have</button>
+        <button data-bag="${esc(code)}" data-state="used" ${state === "used" ? "class=\"primary\"" : ""}>Used</button>
+        <button data-bag="${esc(code)}" data-state="missing" ${state === "missing" ? "class=\"primary\"" : ""}>Don't have</button>
+      </div>
+    </div>`;
+  }).join("");
+  return `<details class="hm-strip tm-bag">
+    <summary>TM / HM Bag</summary>
+    <div class="bag-body">
+      <p class="why">Mark single-use TMs used after you teach them. Auto bag treats reached TMs as owned until you change them.</p>
+      <button id="autoBag" class="${bag.auto ? "primary" : ""}">${bag.auto ? "Auto bag: on" : "Auto bag: off"}</button>
+      ${rows || `<p class="why">Nothing at this point yet.</p>`}
+    </div>
+  </details>`;
+}
+
+function bindTmBag(root) {
+  const el = root || document;
+  const auto = el.querySelector("#autoBag");
+  if (auto) {
+    auto.addEventListener("click", () => {
+      bag.auto = !bag.auto;
+      saveProgress();
+      if (view === "party") renderParty();
+    });
+  }
+  el.querySelectorAll("[data-bag]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      bag.overrides = bag.overrides || {};
+      bag.overrides[btn.dataset.bag] = btn.dataset.state;
+      saveProgress();
+      if (view === "party") renderParty();
+    });
+  });
 }
 
 function renderParty() {
   const el = $("view-party");
+  const bagHtml = tmBagSection();
   if (!party.length) {
-    el.innerHTML = `<div class="empty">No Pokémon yet. Add one, then raise its level when it does in the game.</div>`;
+    el.innerHTML = `${bagHtml}<div class="empty">No Pokémon yet. Add one, then raise its level when it does in the game.</div>`;
+    bindTmBag(el);
     return;
   }
-  el.innerHTML = party.map((row) => {
+  el.innerHTML = bagHtml + party.map((row) => {
     const species = speciesOf(row);
     if (!species) return "";
     const moves = (row.moves || []).map(moveLine).join(" · ");
@@ -204,6 +255,7 @@ function renderParty() {
       </div>
     </article>`;
   }).join("");
+  bindTmBag(el);
   bindHmRoleButtons(el);
   el.querySelectorAll("[data-open]").forEach((btn) => {
     btn.addEventListener("click", () => setView("detail", { detailId: btn.dataset.open }));
@@ -407,17 +459,60 @@ function guideSteps() {
 }
 
 function stepIndexFromProgress() {
-  const steps = guideSteps();
-  const saved = steps.findIndex((step) => step.id === guideStepId);
-  const current = CrystalProgress.indexOf(PROGRESS, checkpointId);
-  if (saved >= 0 && CrystalProgress.indexOf(PROGRESS, steps[saved].progress) === current) return saved;
-  const exact = steps.findIndex((step) => step.progress === checkpointId);
-  if (exact >= 0) return exact;
-  let fallback = 0;
-  steps.forEach((step, index) => {
-    if (CrystalProgress.indexOf(PROGRESS, step.progress) <= current) fallback = index;
+  return CrystalProgress.guideStepIndexFromSaved(guideSteps(), PROGRESS, {
+    checkpointId,
+    stepId: guideStepId,
   });
-  return fallback;
+}
+
+function applyGuideState(state) {
+  guideStepId = state.stepId || "";
+  checkpointId = state.checkpointId || checkpointId;
+  guideFinished = !!state.finished;
+  saveProgress();
+}
+
+function setGuideHere(stepId) {
+  const steps = guideSteps();
+  const index = steps.findIndex((step) => step.id === stepId);
+  if (index < 0) return;
+  applyGuideState(CrystalProgress.applyGuideHere(steps, PROGRESS, index));
+  if (view === "guide") {
+    $("screenSub").textContent = CrystalProgress.checkpointName(PROGRESS, checkpointId);
+    renderGuide();
+    scrollGuideToCurrent();
+  } else if (view === "party") {
+    renderParty();
+  }
+}
+
+function setGuideChecked(stepId, checked) {
+  const steps = guideSteps();
+  const index = steps.findIndex((step) => step.id === stepId);
+  if (index < 0) return;
+  applyGuideState(CrystalProgress.checkGuideStep(steps, PROGRESS, index, checked));
+  if (view === "guide") {
+    $("screenSub").textContent = CrystalProgress.checkpointName(PROGRESS, checkpointId);
+    renderGuide();
+    scrollGuideToCurrent();
+  } else if (view === "party") {
+    renderParty();
+  }
+}
+
+function scrollGuideToCurrent() {
+  const stepId = guideStepId || (guideSteps()[stepIndexFromProgress()] || {}).id;
+  const node = stepId ? document.getElementById("step-" + stepId) : null;
+  if (!node) return;
+  document.querySelectorAll("#view-guide details.area").forEach((area) => {
+    const isHere = area.id === "step-" + stepId;
+    area.classList.toggle("here", isHere);
+    if (isHere) area.open = true;
+    else if (area.classList.contains("done")) area.open = false;
+  });
+  const jump = () => node.scrollIntoView({ block: "start", inline: "nearest" });
+  jump();
+  requestAnimationFrame(jump);
 }
 
 function flattenTrainers(step) {
@@ -539,10 +634,7 @@ function rodsStrip() {
 function jumpToGuideStep(stepId) {
   const node = document.getElementById("step-" + stepId);
   if (!node) return;
-  guideStepId = stepId;
-  saveProgress();
   document.querySelectorAll("#view-guide details.area").forEach((area) => {
-    area.classList.toggle("here", area.id === "step-" + stepId);
     if (area.id === "step-" + stepId) area.open = true;
   });
   node.scrollIntoView({ block: "start" });
@@ -566,9 +658,20 @@ function renderGuide() {
     const section = (title, rows) => rows.length
       ? `<details class="fold"><summary>${title} (${rows.length})</summary><div class="body">${rows.map((row) => `<p class="where">${esc(row)}</p>`).join("")}</div></details>`
       : "";
-    return `<details class="area ${index === here ? "here" : ""}" id="step-${esc(step.id)}" ${index === here ? "open" : ""}>
-      <summary>${esc(step.title)}${index === here ? " · you are here" : ""}</summary>
+    const done = CrystalProgress.isGuideStepDone(index, here, guideFinished);
+    const hereLabel = index === here ? (guideFinished && index === steps.length - 1 ? " · done" : " · you are here") : "";
+    return `<details class="area ${index === here ? "here" : ""} ${done ? "done" : ""}" id="step-${esc(step.id)}" ${index === here ? "open" : ""}>
+      <summary>
+        <label class="step-check">
+          <input type="checkbox" data-step-check="${esc(step.id)}" ${done ? "checked" : ""} aria-label="Mark ${esc(step.title)} done">
+        </label>
+        <span class="step-title">${esc(step.title)}${hereLabel}</span>
+      </summary>
       <div class="body">
+        <div class="step-actions">
+          <button type="button" data-here="${esc(step.id)}">I'm here</button>
+          <button type="button" class="primary" data-done="${esc(step.id)}">${done ? "Done" : "Mark done"}</button>
+        </div>
         ${hmStepCallouts(index)}
         ${step.next.split("\n\n").map((paragraph) => `<p>${esc(paragraph)}</p>`).join("")}
         ${(step.gates || []).map((gate) => `<p class="why">${esc(gate)}</p>`).join("")}
@@ -584,89 +687,58 @@ function renderGuide() {
   bindHmRoleButtons(el);
   const jump = $("jumpHere");
   if (jump) {
-    jump.addEventListener("click", () => {
-      const node = document.getElementById("step-" + guideStepId);
-      if (node) node.scrollIntoView({ block: "start" });
-    });
+    jump.addEventListener("click", () => scrollGuideToCurrent());
   }
   el.querySelectorAll("[data-jump-step]").forEach((btn) => {
     btn.addEventListener("click", () => jumpToGuideStep(btn.dataset.jumpStep));
   });
+  el.querySelectorAll(".step-check").forEach((label) => {
+    label.addEventListener("click", (ev) => ev.stopPropagation());
+  });
+  el.querySelectorAll("[data-step-check]").forEach((box) => {
+    box.addEventListener("click", (ev) => ev.stopPropagation());
+    box.addEventListener("change", () => setGuideChecked(box.dataset.stepCheck, box.checked));
+  });
+  el.querySelectorAll("[data-here]").forEach((btn) => {
+    btn.addEventListener("click", () => setGuideHere(btn.dataset.here));
+  });
+  el.querySelectorAll("[data-done]").forEach((btn) => {
+    btn.addEventListener("click", () => setGuideChecked(btn.dataset.done, true));
+  });
 }
 
 function loadProgress() {
+  try {
+    walkTicks = JSON.parse(localStorage.getItem(WALK_KEY) || "{}") || {};
+  } catch { walkTicks = {}; }
   try {
     const raw = localStorage.getItem(PROGRESS_KEY);
     if (raw) {
       const saved = JSON.parse(raw);
       checkpointId = saved.checkpointId || checkpointId;
       guideStepId = saved.stepId || "";
+      guideFinished = !!saved.finished;
     }
   } catch { /* keep default */ }
   try {
     const raw = localStorage.getItem(BAG_KEY);
     if (raw) bag = Object.assign({ auto: true, overrides: {} }, JSON.parse(raw));
   } catch { /* keep default */ }
+  if (GUIDE && PROGRESS) {
+    const steps = guideSteps();
+    const here = stepIndexFromProgress();
+    if (steps[here]) guideStepId = steps[here].id;
+  }
 }
 
 function saveProgress() {
-  localStorage.setItem(PROGRESS_KEY, JSON.stringify({ checkpointId, stepId: guideStepId }));
+  localStorage.setItem(PROGRESS_KEY, JSON.stringify({
+    checkpointId,
+    stepId: guideStepId,
+    finished: guideFinished,
+  }));
   localStorage.setItem(BAG_KEY, JSON.stringify(bag));
-}
-
-function renderProgress() {
-  const el = $("view-progress");
-  const here = PROGRESS.checkpoints.map((row) => {
-    const current = row.id === checkpointId;
-    return `<button class="move checkpoint ${current ? "current" : ""}" data-cp="${esc(row.id)}">
-      <div class="grow"><div class="name">${esc(row.name)}${current ? " · you are here" : ""}</div><div class="why">${esc(row.detail)}</div></div>
-    </button>`;
-  }).join("");
-  const owned = Object.entries(PROGRESS.machines).filter(([code, info]) => {
-    return CrystalProgress.possession(PROGRESS, code, checkpointId, bag) !== "missing" || CrystalProgress.isReached(PROGRESS, checkpointId, info.checkpoint);
-  });
-  const rows = owned.map(([code, info]) => {
-    const machine = DATA.machines[code];
-    const move = machine ? moveOf(machine.move) : null;
-    const state = CrystalProgress.possession(PROGRESS, code, checkpointId, bag);
-    return `<div class="card">
-      <strong>${esc(code)} ${esc(move ? move.name : "")}</strong>
-      <p class="why">${esc(info.where)}</p>
-      <div style="display:flex;gap:8px;margin-top:8px">
-        <button data-bag="${esc(code)}" data-state="have" ${state === "have" ? "class=\"primary\"" : ""}>Have</button>
-        <button data-bag="${esc(code)}" data-state="used" ${state === "used" ? "class=\"primary\"" : ""}>Used</button>
-        <button data-bag="${esc(code)}" data-state="missing" ${state === "missing" ? "class=\"primary\"" : ""}>Don't have</button>
-      </div>
-    </div>`;
-  }).join("");
-  el.innerHTML = `
-    <p class="why">Pick the furthest point you've reached. With auto on, TMs up to there count as in the bag until you mark them used or missing.</p>
-    <button id="autoBag" class="${bag.auto ? "primary" : ""}" style="width:100%;margin-bottom:12px">${bag.auto ? "Auto bag: on" : "Auto bag: off"}</button>
-    <h2>Where you are</h2>
-    ${here}
-    <h2>Bag</h2>
-    ${rows || `<p class="why">Nothing at this point yet.</p>`}
-  `;
-  $("autoBag").addEventListener("click", () => {
-    bag.auto = !bag.auto;
-    saveProgress();
-    renderProgress();
-  });
-  el.querySelectorAll("[data-cp]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      checkpointId = btn.dataset.cp;
-      saveProgress();
-      renderProgress();
-    });
-  });
-  el.querySelectorAll("[data-bag]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      bag.overrides = bag.overrides || {};
-      bag.overrides[btn.dataset.bag] = btn.dataset.state;
-      saveProgress();
-      renderProgress();
-    });
-  });
+  localStorage.setItem(WALK_KEY, JSON.stringify(walkTicks));
 }
 
 function historyText(row) {

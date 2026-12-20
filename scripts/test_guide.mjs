@@ -176,6 +176,24 @@ for (const step of rivalSteps) {
   check(step.id + " rival has three starters", ["Chikorita", "Cyndaquil", "Totodile"].every((name) => starters.has(name)), [...starters].join(","));
 }
 
+const html = fs.readFileSync(path.join(root, "app/index.html"), "utf8");
+const appJs = fs.readFileSync(path.join(root, "app/app.js"), "utf8");
+check("Progress tab is gone from Guide navigation", !html.includes('data-view="progress"') && html.includes('data-view="guide"'));
+check("Guide steps have a done checkbox", appJs.includes("data-step-check") && appJs.includes("Mark done") && appJs.includes("I'm here"));
+check("switching to Guide scrolls to the current step", /name === "guide"[\s\S]*scrollGuideToCurrent\(\)/.test(appJs));
+check("scroll targets the current Guide step under the sticky header", appJs.includes('document.getElementById("step-" + stepId)') && appJs.includes("scrollIntoView"));
+check("completed Guide steps stay collapsed by default", appJs.includes('index === here ? "open" : ""') && appJs.includes("isGuideStepDone"));
+
+const ilexIndex = guide.steps.findIndex((step) => step.id === "ilex");
+check("legacy Ilex save opens Ilex Forest", Progress.guideStepIndexFromSaved(guide.steps, progress, { checkpointId: "ilex", stepId: "ilex" }) === ilexIndex);
+check("legacy Ilex save without stepId opens Ilex Forest", Progress.guideStepIndexFromSaved(guide.steps, progress, { checkpointId: "ilex" }) === ilexIndex);
+const checked = Progress.checkGuideStep(guide.steps, progress, ilexIndex, true);
+check("checking Ilex Forest makes Route 34 current", checked.stepId === "route-34");
+check("steps before the current Guide step count as done", Progress.isGuideStepDone(ilexIndex, checked.stepIndex, false) === true);
+check("the current Guide step is not done yet", Progress.isGuideStepDone(checked.stepIndex, checked.stepIndex, false) === false);
+const unchecked = Progress.checkGuideStep(guide.steps, progress, ilexIndex, false);
+check("unchecking Ilex Forest restores Ilex as current", unchecked.stepId === "ilex" && unchecked.checkpointId === "ilex");
+
 if (failed) {
   console.error(failed + " failed");
   process.exit(1);
