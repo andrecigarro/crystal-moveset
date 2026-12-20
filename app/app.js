@@ -174,6 +174,15 @@ function setView(name, opts) {
     renderGuide();
     scrollGuideToCurrent();
   }
+  if (name !== "guide") resetViewScroll();
+}
+
+function resetViewScroll() {
+  window.scrollTo(0, 0);
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+  const main = document.querySelector("main");
+  if (main) main.scrollTop = 0;
 }
 
 function tmBagSection() {
@@ -296,7 +305,7 @@ function renderAdd() {
   };
   search.addEventListener("input", paint);
   paint();
-  setTimeout(() => search.focus(), 50);
+  setTimeout(() => search.focus({ preventScroll: true }), 50);
 }
 
 function promptAdd(speciesId) {
