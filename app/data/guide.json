@@ -50,27 +50,6 @@
                   "note": ""
                 },
                 {
-                  "item": "TOTODILE",
-                  "name": "Totodile",
-                  "kind": "pokemon",
-                  "when": "",
-                  "note": "level 5, holding Berry"
-                },
-                {
-                  "item": "MASTER_BALL",
-                  "name": "Master Ball",
-                  "kind": "item",
-                  "when": "after the Rising Badge",
-                  "note": ""
-                },
-                {
-                  "item": "EVERSTONE",
-                  "name": "Everstone",
-                  "kind": "item",
-                  "when": "after Togepi was shown",
-                  "note": ""
-                },
-                {
                   "item": "CHIKORITA",
                   "name": "Chikorita",
                   "kind": "pokemon",
@@ -83,10 +62,31 @@
                   "kind": "pokemon",
                   "when": "",
                   "note": "level 5, holding Berry"
+                },
+                {
+                  "item": "TOTODILE",
+                  "name": "Totodile",
+                  "kind": "pokemon",
+                  "when": "",
+                  "note": "level 5, holding Berry"
+                },
+                {
+                  "item": "EVERSTONE",
+                  "name": "Everstone",
+                  "kind": "item",
+                  "when": "after Togepi was shown",
+                  "note": ""
+                },
+                {
+                  "item": "MASTER_BALL",
+                  "name": "Master Ball",
+                  "kind": "item",
+                  "when": "after the Rising Badge",
+                  "note": ""
                 }
               ],
               "name": "Prof. Elm",
-              "line": "Gives Totodile (level 5, holding Berry), Chikorita (level 5, holding Berry), Cyndaquil (level 5, holding Berry). Later: S.S. Ticket, after the Elite Four. Later: Master Ball, after the Rising Badge. Later: Everstone, after Togepi was shown."
+              "line": "Gives Chikorita (level 5, holding Berry), Cyndaquil (level 5, holding Berry), Totodile (level 5, holding Berry). Later: S.S. Ticket, after the Elite Four. Later: Everstone, after Togepi was shown. Later: Master Ball, after the Rising Badge."
             }
           ],
           "marts": [],
@@ -127,7 +127,7 @@
           "ref": null
         },
         {
-          "text": "Door into Elm's lab. Prof. Elm: Gives Totodile (level 5, holding Berry), Chikorita (level 5, holding Berry), Cyndaquil (level 5, holding Berry). Later: S.S. Ticket, after the Elite Four. Later: Master Ball, after the Rising Badge. Later: Everstone, after Togepi was shown.",
+          "text": "Door into Elm's lab. Prof. Elm: Gives Chikorita (level 5, holding Berry), Cyndaquil (level 5, holding Berry), Totodile (level 5, holding Berry). Later: S.S. Ticket, after the Elite Four. Later: Everstone, after Togepi was shown. Later: Master Ball, after the Rising Badge.",
           "ref": null
         },
         {
@@ -17627,9 +17627,10 @@
       "id": "kanto-arrival",
       "title": "S.S. Aqua and Vermilion",
       "progress": "kanto",
-      "next": "Collect the S.S. Ticket from Elm and board the ship in Olivine. It brings you to Vermilion. Snorlax is asleep across the eastern way out, so leave north toward Saffron while you work on the radio upgrade.",
+      "next": "Collect the S.S. Ticket from Elm and board the ship in Olivine. It brings you to Vermilion. Snorlax is asleep in front of Diglett’s Cave, so the road west is closed for now. Leave north toward Saffron, then continue toward Cerulean and the Power Plant.",
       "gates": [
-        "Snorlax sleeps in Vermilion until the EXPN Card from the Lavender Radio Tower is in the radio."
+        "Snorlax sleeps in Vermilion until the Poké Flute channel is playing.",
+        "Diglett’s Cave, Pewter, Viridian, Pallet, and Cinnabar stay on the far side of that sleeping Snorlax."
       ],
       "maps": [
         {
@@ -17809,10 +17810,10 @@
       ]
     },
     {
-      "id": "lavender",
-      "title": "Lavender Town",
+      "id": "saffron",
+      "title": "Saffron City",
       "progress": "kanto",
-      "next": "Visit the Radio Tower in Lavender after restoring power to the Power Plant. The EXPN Card lets you tune to the Poké Flute broadcast. South of town, Route 12 has a house where the Fishing Guru’s younger brother gives the Super Rod. Return to the sleeping Snorlax in Vermilion when you’re ready to wake it.",
+      "next": "Saffron’s gates connect the eastern Kanto routes. While you’re in town, you can visit Mr. Psychic’s house for TM Psychic. From here, Celadon is west and Cerulean is north. Head north when you are ready for the Power Plant.",
       "gates": [],
       "maps": [
         {
@@ -17821,215 +17822,60 @@
           "npcs": [],
           "marts": [],
           "wild": [],
-          "id": "LAVENDER_TOWN"
-        },
-        {
-          "items": [],
-          "trainers": [],
-          "npcs": [],
-          "marts": [],
-          "wild": [],
-          "id": "LAV_RADIO_TOWER_1F"
-        },
-        {
-          "items": [],
-          "trainers": [],
-          "npcs": [],
-          "marts": [],
-          "wild": [],
-          "id": "MR_FUJIS_HOUSE"
-        },
-        {
-          "items": [],
-          "trainers": [],
-          "npcs": [],
-          "marts": [],
-          "wild": [],
-          "id": "LAVENDER_NAME_RATER"
-        },
-        {
-          "items": [
-            {
-              "item": "CALCIUM",
-              "kind": "ball",
-              "where": "toward the south west",
-              "note": "",
-              "name": "Calcium"
-            },
-            {
-              "item": "NUGGET",
-              "kind": "ball",
-              "where": "toward the south west",
-              "note": "",
-              "name": "Nugget"
-            },
-            {
-              "item": "ELIXER",
-              "kind": "hidden",
-              "where": "toward the north east",
-              "note": "",
-              "name": "Elixer"
-            }
-          ],
-          "trainers": [
-            {
-              "class": "FISHER",
-              "id": "KYLE",
-              "where": "toward the north west",
-              "phone": false,
-              "starter": "",
-              "gifts": [],
-              "name": "Fisher Kyle",
-              "team": [
-                {
-                  "species": "Seaking",
-                  "level": 28,
-                  "symbol": "SEAKING"
-                },
-                {
-                  "species": "Poliwhirl",
-                  "level": 31,
-                  "symbol": "POLIWHIRL"
-                },
-                {
-                  "species": "Seaking",
-                  "level": 31,
-                  "symbol": "SEAKING"
-                }
-              ],
-              "line": ""
-            },
-            {
-              "class": "FISHER",
-              "id": "MARTIN",
-              "where": "toward the north west",
-              "phone": false,
-              "starter": "",
-              "gifts": [],
-              "name": "Fisher Martin",
-              "team": [
-                {
-                  "species": "Remoraid",
-                  "level": 32,
-                  "symbol": "REMORAID"
-                },
-                {
-                  "species": "Remoraid",
-                  "level": 32,
-                  "symbol": "REMORAID"
-                }
-              ],
-              "line": ""
-            },
-            {
-              "class": "FISHER",
-              "id": "STEPHEN",
-              "where": "on the east side",
-              "phone": false,
-              "starter": "",
-              "gifts": [],
-              "name": "Fisher Stephen",
-              "team": [
-                {
-                  "species": "Magikarp",
-                  "level": 25,
-                  "symbol": "MAGIKARP"
-                },
-                {
-                  "species": "Magikarp",
-                  "level": 25,
-                  "symbol": "MAGIKARP"
-                },
-                {
-                  "species": "Qwilfish",
-                  "level": 31,
-                  "symbol": "QWILFISH"
-                },
-                {
-                  "species": "Tentacruel",
-                  "level": 31,
-                  "symbol": "TENTACRUEL"
-                }
-              ],
-              "line": ""
-            },
-            {
-              "class": "FISHER",
-              "id": "BARNEY",
-              "where": "toward the south",
-              "phone": false,
-              "starter": "",
-              "gifts": [],
-              "name": "Fisher Barney",
-              "team": [
-                {
-                  "species": "Gyarados",
-                  "level": 30,
-                  "symbol": "GYARADOS"
-                },
-                {
-                  "species": "Gyarados",
-                  "level": 30,
-                  "symbol": "GYARADOS"
-                },
-                {
-                  "species": "Gyarados",
-                  "level": 30,
-                  "symbol": "GYARADOS"
-                }
-              ],
-              "line": ""
-            }
-          ],
-          "npcs": [],
-          "marts": [],
-          "wild": [
-            {
-              "time": "surfing",
-              "species": "Tentacool",
-              "symbol": "TENTACOOL",
-              "min": 25,
-              "max": 25
-            },
-            {
-              "time": "surfing",
-              "species": "Quagsire",
-              "symbol": "QUAGSIRE",
-              "min": 25,
-              "max": 25
-            },
-            {
-              "time": "surfing",
-              "species": "Tentacruel",
-              "symbol": "TENTACRUEL",
-              "min": 25,
-              "max": 25
-            }
-          ],
-          "id": "ROUTE_12"
+          "id": "SAFFRON_CITY"
         },
         {
           "items": [],
           "trainers": [],
           "npcs": [
             {
-              "where": "in the Super Rod house on Route 12 (middle of Route 12)",
+              "where": "in Mr. Psychics house (south end, east side of Saffron City)",
               "gifts": [
                 {
-                  "item": "SUPER_ROD",
-                  "name": "Super Rod",
+                  "item": "TM_PSYCHIC_M",
+                  "name": "TM Psychic M",
                   "kind": "item",
                   "when": "",
                   "note": ""
                 }
               ],
               "name": "Fishing Guru",
-              "line": "Gives Super Rod."
+              "line": "Gives TM Psychic M."
             }
           ],
           "marts": [],
           "wild": [],
-          "id": "ROUTE_12_SUPER_ROD_HOUSE"
+          "id": "MR_PSYCHICS_HOUSE"
+        },
+        {
+          "items": [],
+          "trainers": [],
+          "npcs": [],
+          "marts": [],
+          "wild": [],
+          "id": "SAFFRON_POKECENTER_1F"
+        },
+        {
+          "items": [],
+          "trainers": [],
+          "npcs": [],
+          "marts": [
+            {
+              "id": "MART_SAFFRON",
+              "items": [
+                "Great Ball",
+                "Ultra Ball",
+                "Hyper Potion",
+                "Max Potion",
+                "Full Heal",
+                "X Attack",
+                "X Defend",
+                "Flower Mail"
+              ]
+            }
+          ],
+          "wild": [],
+          "id": "SAFFRON_MART"
         }
       ],
       "walk": [
@@ -18038,33 +17884,50 @@
           "ref": null
         },
         {
-          "text": "Enter from Route 12.",
+          "text": "Enter from Route 6.",
           "ref": null
         },
         {
-          "text": "Door into Mr. Fujis house.",
+          "text": "Door into Mr. Psychics house. Fishing Guru: Gives TM Psychic M.",
           "ref": null
         },
         {
-          "text": "Door into Lavender name rater.",
+          "text": "Go north about 4 steps.",
           "ref": null
         },
         {
-          "text": "Door into Lav Radio Tower 1F.",
+          "text": "Go east about 10 steps.",
           "ref": null
         },
         {
-          "text": "Leave toward Route 10 south.",
+          "text": "Go north about 10 steps.",
           "ref": null
         },
         {
-          "text": "The Super Rod house on Route 12: Fishing Guru: Gives Super Rod.",
+          "text": "Door into Saffron Mart.",
           "ref": null
+        },
+        {
+          "text": "Go east 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go north 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Leave toward Route 5.",
+          "ref": null
+        },
+        {
+          "text": "Optional detour: Saffron Pokémon Center 1F. It is off the story path, 18 steps from the route.",
+          "ref": null,
+          "optional": true
         }
       ],
       "reachedExit": true,
       "goalReached": true,
-      "goal": "ROUTE_10_SOUTH",
+      "goal": "ROUTE_5",
       "walkTools": [
         "Cut",
         "Rock Smash",
@@ -18078,7 +17941,7 @@
       "id": "celadon",
       "title": "Celadon City",
       "progress": "kanto",
-      "next": "The department store and Game Corner are easy to spot as you cross Celadon. When you’re ready to challenge Erika, look for the gym at the south side of town. Cycling Road starts west of Celadon and heads south to Fuchsia.",
+      "next": "The department store and Game Corner are easy to spot as you cross Celadon. Erika’s gym can wait. When you are ready for the Power Plant story, return through Saffron and head north to Cerulean.",
       "gates": [],
       "maps": [
         {
@@ -18348,50 +18211,160 @@
       ]
     },
     {
-      "id": "saffron",
-      "title": "Saffron City",
-      "progress": "kanto",
-      "next": "Saffron’s gates connect several Kanto routes. While you’re in town, you can visit Mr. Psychic’s house for TM Psychic. For the gym, head inside and use the warp panels to find Sabrina.",
-      "gates": [],
+      "id": "power-plant",
+      "title": "Power Plant and the Machine Part",
+      "progress": "power-plant",
+      "next": "From Cerulean, take Route 9 east and Route 10 north to the Power Plant. Talk to the manager about the stolen Machine Part. Then return to Cerulean Gym, where the Rocket Grunt runs out and the Machine Part is hidden in the pool. Take the part back to the Power Plant manager to restore Kanto’s power and receive TM Zap Cannon.",
+      "gates": [
+        "The Machine Part appears in Cerulean Gym only after you talk to the Power Plant manager.",
+        "Lavender Radio Tower stays off the air until the Machine Part is returned."
+      ],
       "maps": [
         {
-          "items": [],
-          "trainers": [],
-          "npcs": [],
-          "marts": [],
-          "wild": [],
-          "id": "SAFFRON_CITY"
-        },
-        {
-          "items": [],
-          "trainers": [],
-          "npcs": [
+          "items": [
             {
-              "where": "in Mr. Psychics house (south end, east side of Saffron City)",
-              "gifts": [
-                {
-                  "item": "TM_PSYCHIC_M",
-                  "name": "TM Psychic M",
-                  "kind": "item",
-                  "when": "",
-                  "note": ""
-                }
-              ],
-              "name": "Fishing Guru",
-              "line": "Gives TM Psychic M."
+              "item": "BERSERK_GENE",
+              "kind": "hidden",
+              "where": "on the west side",
+              "note": "",
+              "name": "Berserk Gene"
             }
           ],
-          "marts": [],
-          "wild": [],
-          "id": "MR_PSYCHICS_HOUSE"
-        },
-        {
-          "items": [],
           "trainers": [],
           "npcs": [],
           "marts": [],
+          "wild": [
+            {
+              "time": "surfing",
+              "species": "Goldeen",
+              "symbol": "GOLDEEN",
+              "min": 5,
+              "max": 10
+            },
+            {
+              "time": "surfing",
+              "species": "Seaking",
+              "symbol": "SEAKING",
+              "min": 10,
+              "max": 10
+            }
+          ],
+          "id": "CERULEAN_CITY"
+        },
+        {
+          "items": [
+            {
+              "item": "MACHINE_PART",
+              "kind": "hidden",
+              "where": "in Cerulean Gym (east side of Cerulean City)",
+              "note": "",
+              "name": "Machine Part"
+            }
+          ],
+          "trainers": [
+            {
+              "class": "MISTY",
+              "id": "MISTY1",
+              "where": "in Cerulean Gym (east side of Cerulean City)",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Leader Misty",
+              "team": [
+                {
+                  "species": "Golduck",
+                  "level": 42,
+                  "symbol": "GOLDUCK"
+                },
+                {
+                  "species": "Quagsire",
+                  "level": 42,
+                  "symbol": "QUAGSIRE"
+                },
+                {
+                  "species": "Lapras",
+                  "level": 44,
+                  "symbol": "LAPRAS"
+                },
+                {
+                  "species": "Starmie",
+                  "level": 47,
+                  "symbol": "STARMIE"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "SWIMMERF",
+              "id": "DIANA",
+              "where": "in Cerulean Gym (east side of Cerulean City)",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Swimmer♀ Diana",
+              "team": [
+                {
+                  "species": "Golduck",
+                  "level": 37,
+                  "symbol": "GOLDUCK"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "SWIMMERF",
+              "id": "BRIANA",
+              "where": "in Cerulean Gym (east side of Cerulean City)",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Swimmer♀ Briana",
+              "team": [
+                {
+                  "species": "Seaking",
+                  "level": 35,
+                  "symbol": "SEAKING"
+                },
+                {
+                  "species": "Seaking",
+                  "level": 35,
+                  "symbol": "SEAKING"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "SWIMMERM",
+              "id": "PARKER",
+              "where": "in Cerulean Gym (east side of Cerulean City)",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Swimmer♂ Parker",
+              "team": [
+                {
+                  "species": "Horsea",
+                  "level": 32,
+                  "symbol": "HORSEA"
+                },
+                {
+                  "species": "Horsea",
+                  "level": 32,
+                  "symbol": "HORSEA"
+                },
+                {
+                  "species": "Seadra",
+                  "level": 35,
+                  "symbol": "SEADRA"
+                }
+              ],
+              "line": ""
+            }
+          ],
+          "npcs": [],
+          "marts": [],
           "wild": [],
-          "id": "SAFFRON_POKECENTER_1F"
+          "id": "CERULEAN_GYM"
         },
         {
           "items": [],
@@ -18399,21 +18372,624 @@
           "npcs": [],
           "marts": [
             {
-              "id": "MART_SAFFRON",
+              "id": "MART_CERULEAN",
               "items": [
                 "Great Ball",
                 "Ultra Ball",
-                "Hyper Potion",
-                "Max Potion",
+                "Super Potion",
+                "Super Repel",
                 "Full Heal",
-                "X Attack",
                 "X Defend",
-                "Flower Mail"
+                "X Attack",
+                "Dire Hit",
+                "Surf Mail"
               ]
             }
           ],
           "wild": [],
-          "id": "SAFFRON_MART"
+          "id": "CERULEAN_MART"
+        },
+        {
+          "items": [],
+          "trainers": [],
+          "npcs": [],
+          "marts": [],
+          "wild": [],
+          "id": "CERULEAN_POKECENTER_1F"
+        },
+        {
+          "items": [
+            {
+              "item": "ETHER",
+              "kind": "hidden",
+              "where": "toward the south east",
+              "note": "",
+              "name": "Ether"
+            }
+          ],
+          "trainers": [
+            {
+              "class": "CAMPER",
+              "id": "DEAN",
+              "where": "near the middle of the area",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Camper Dean",
+              "team": [
+                {
+                  "species": "Golduck",
+                  "level": 33,
+                  "symbol": "GOLDUCK"
+                },
+                {
+                  "species": "Sandslash",
+                  "level": 31,
+                  "symbol": "SANDSLASH"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "PICNICKER",
+              "id": "HEIDI",
+              "where": "near the middle of the area",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Picnicker Heidi",
+              "team": [
+                {
+                  "species": "Skiploom",
+                  "level": 32,
+                  "symbol": "SKIPLOOM"
+                },
+                {
+                  "species": "Skiploom",
+                  "level": 32,
+                  "symbol": "SKIPLOOM"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "CAMPER",
+              "id": "SID",
+              "where": "toward the north west",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Camper Sid",
+              "team": [
+                {
+                  "species": "Dugtrio",
+                  "level": 32,
+                  "symbol": "DUGTRIO"
+                },
+                {
+                  "species": "Primeape",
+                  "level": 29,
+                  "symbol": "PRIMEAPE"
+                },
+                {
+                  "species": "Poliwrath",
+                  "level": 29,
+                  "symbol": "POLIWRATH"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "PICNICKER",
+              "id": "EDNA",
+              "where": "toward the south west",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Picnicker Edna",
+              "team": [
+                {
+                  "species": "Nidorina",
+                  "level": 30,
+                  "symbol": "NIDORINA"
+                },
+                {
+                  "species": "Raichu",
+                  "level": 34,
+                  "symbol": "RAICHU"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "HIKER",
+              "id": "TIM",
+              "where": "toward the north",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Hiker Tim",
+              "team": [
+                {
+                  "species": "Graveler",
+                  "level": 31,
+                  "symbol": "GRAVELER"
+                },
+                {
+                  "species": "Graveler",
+                  "level": 31,
+                  "symbol": "GRAVELER"
+                },
+                {
+                  "species": "Graveler",
+                  "level": 31,
+                  "symbol": "GRAVELER"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "HIKER",
+              "id": "SIDNEY",
+              "where": "toward the south",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Hiker Sidney",
+              "team": [
+                {
+                  "species": "Dugtrio",
+                  "level": 34,
+                  "symbol": "DUGTRIO"
+                },
+                {
+                  "species": "Onix",
+                  "level": 32,
+                  "symbol": "ONIX"
+                }
+              ],
+              "line": ""
+            }
+          ],
+          "npcs": [],
+          "marts": [],
+          "wild": [
+            {
+              "time": "morning",
+              "species": "Rattata",
+              "symbol": "RATTATA",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "morning",
+              "species": "Spearow",
+              "symbol": "SPEAROW",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "morning",
+              "species": "Raticate",
+              "symbol": "RATICATE",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "morning",
+              "species": "Fearow",
+              "symbol": "FEAROW",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "morning",
+              "species": "Marowak",
+              "symbol": "MAROWAK",
+              "min": 18,
+              "max": 18
+            },
+            {
+              "time": "day",
+              "species": "Rattata",
+              "symbol": "RATTATA",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "day",
+              "species": "Spearow",
+              "symbol": "SPEAROW",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "day",
+              "species": "Raticate",
+              "symbol": "RATICATE",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "day",
+              "species": "Fearow",
+              "symbol": "FEAROW",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "day",
+              "species": "Marowak",
+              "symbol": "MAROWAK",
+              "min": 18,
+              "max": 18
+            },
+            {
+              "time": "night",
+              "species": "Rattata",
+              "symbol": "RATTATA",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "night",
+              "species": "Venonat",
+              "symbol": "VENONAT",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "night",
+              "species": "Raticate",
+              "symbol": "RATICATE",
+              "min": 15,
+              "max": 18
+            },
+            {
+              "time": "night",
+              "species": "Venomoth",
+              "symbol": "VENOMOTH",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "night",
+              "species": "Zubat",
+              "symbol": "ZUBAT",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "surfing",
+              "species": "Goldeen",
+              "symbol": "GOLDEEN",
+              "min": 10,
+              "max": 15
+            },
+            {
+              "time": "surfing",
+              "species": "Seaking",
+              "symbol": "SEAKING",
+              "min": 15,
+              "max": 15
+            }
+          ],
+          "id": "ROUTE_9"
+        },
+        {
+          "items": [],
+          "trainers": [],
+          "npcs": [],
+          "marts": [],
+          "wild": [
+            {
+              "time": "morning",
+              "species": "Spearow",
+              "symbol": "SPEAROW",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "morning",
+              "species": "Voltorb",
+              "symbol": "VOLTORB",
+              "min": 17,
+              "max": 17
+            },
+            {
+              "time": "morning",
+              "species": "Raticate",
+              "symbol": "RATICATE",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "morning",
+              "species": "Fearow",
+              "symbol": "FEAROW",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "morning",
+              "species": "Marowak",
+              "symbol": "MAROWAK",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "morning",
+              "species": "Electabuzz",
+              "symbol": "ELECTABUZZ",
+              "min": 16,
+              "max": 16
+            },
+            {
+              "time": "day",
+              "species": "Spearow",
+              "symbol": "SPEAROW",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "day",
+              "species": "Voltorb",
+              "symbol": "VOLTORB",
+              "min": 17,
+              "max": 17
+            },
+            {
+              "time": "day",
+              "species": "Raticate",
+              "symbol": "RATICATE",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "day",
+              "species": "Fearow",
+              "symbol": "FEAROW",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "day",
+              "species": "Marowak",
+              "symbol": "MAROWAK",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "day",
+              "species": "Electabuzz",
+              "symbol": "ELECTABUZZ",
+              "min": 18,
+              "max": 18
+            },
+            {
+              "time": "night",
+              "species": "Venonat",
+              "symbol": "VENONAT",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "night",
+              "species": "Voltorb",
+              "symbol": "VOLTORB",
+              "min": 17,
+              "max": 17
+            },
+            {
+              "time": "night",
+              "species": "Raticate",
+              "symbol": "RATICATE",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "night",
+              "species": "Venomoth",
+              "symbol": "VENOMOTH",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "night",
+              "species": "Zubat",
+              "symbol": "ZUBAT",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "night",
+              "species": "Electabuzz",
+              "symbol": "ELECTABUZZ",
+              "min": 16,
+              "max": 16
+            },
+            {
+              "time": "surfing",
+              "species": "Goldeen",
+              "symbol": "GOLDEEN",
+              "min": 10,
+              "max": 15
+            },
+            {
+              "time": "surfing",
+              "species": "Seaking",
+              "symbol": "SEAKING",
+              "min": 15,
+              "max": 15
+            }
+          ],
+          "id": "ROUTE_10_NORTH"
+        },
+        {
+          "items": [],
+          "trainers": [],
+          "npcs": [
+            {
+              "where": "in Power Plant (west side of Route 10 north)",
+              "gifts": [
+                {
+                  "item": "TM_ZAP_CANNON",
+                  "name": "TM Zap Cannon",
+                  "kind": "item",
+                  "when": "",
+                  "note": ""
+                }
+              ],
+              "name": "Manager",
+              "line": "Gives TM Zap Cannon."
+            }
+          ],
+          "marts": [],
+          "wild": [],
+          "id": "POWER_PLANT"
+        },
+        {
+          "items": [
+            {
+              "item": "ELIXER",
+              "kind": "ball",
+              "where": "on the west side of Rock Tunnel 1F",
+              "note": "",
+              "name": "Elixer"
+            },
+            {
+              "item": "TM_STEEL_WING",
+              "kind": "ball",
+              "where": "near the middle of the area of Rock Tunnel 1F",
+              "note": "",
+              "name": "TM Steel Wing"
+            },
+            {
+              "item": "X_ACCURACY",
+              "kind": "hidden",
+              "where": "toward the north east of Rock Tunnel 1F",
+              "note": "",
+              "name": "X Accuracy"
+            },
+            {
+              "item": "X_DEFEND",
+              "kind": "hidden",
+              "where": "on the east side of Rock Tunnel 1F",
+              "note": "",
+              "name": "X Defend"
+            }
+          ],
+          "trainers": [],
+          "npcs": [],
+          "marts": [],
+          "wild": [
+            {
+              "time": "morning",
+              "species": "Cubone",
+              "symbol": "CUBONE",
+              "min": 10,
+              "max": 10
+            },
+            {
+              "time": "morning",
+              "species": "Geodude",
+              "symbol": "GEODUDE",
+              "min": 11,
+              "max": 11
+            },
+            {
+              "time": "morning",
+              "species": "Machop",
+              "symbol": "MACHOP",
+              "min": 12,
+              "max": 12
+            },
+            {
+              "time": "morning",
+              "species": "Zubat",
+              "symbol": "ZUBAT",
+              "min": 12,
+              "max": 12
+            },
+            {
+              "time": "morning",
+              "species": "Machoke",
+              "symbol": "MACHOKE",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "morning",
+              "species": "Marowak",
+              "symbol": "MAROWAK",
+              "min": 12,
+              "max": 12
+            },
+            {
+              "time": "day",
+              "species": "Cubone",
+              "symbol": "CUBONE",
+              "min": 10,
+              "max": 10
+            },
+            {
+              "time": "day",
+              "species": "Geodude",
+              "symbol": "GEODUDE",
+              "min": 11,
+              "max": 11
+            },
+            {
+              "time": "day",
+              "species": "Machop",
+              "symbol": "MACHOP",
+              "min": 12,
+              "max": 12
+            },
+            {
+              "time": "day",
+              "species": "Zubat",
+              "symbol": "ZUBAT",
+              "min": 12,
+              "max": 12
+            },
+            {
+              "time": "day",
+              "species": "Machoke",
+              "symbol": "MACHOKE",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "day",
+              "species": "Marowak",
+              "symbol": "MAROWAK",
+              "min": 12,
+              "max": 12
+            },
+            {
+              "time": "night",
+              "species": "Zubat",
+              "symbol": "ZUBAT",
+              "min": 12,
+              "max": 15
+            },
+            {
+              "time": "night",
+              "species": "Geodude",
+              "symbol": "GEODUDE",
+              "min": 11,
+              "max": 12
+            },
+            {
+              "time": "night",
+              "species": "Haunter",
+              "symbol": "HAUNTER",
+              "min": 17,
+              "max": 17
+            }
+          ],
+          "id": "ROCK_TUNNEL_1F"
         }
       ],
       "walk": [
@@ -18422,27 +18998,2001 @@
           "ref": null
         },
         {
-          "text": "Enter from Route 6.",
+          "text": "The map palette is dark, so Flash is needed to see.",
           "ref": null
         },
         {
-          "text": "Door into Mr. Psychics house. Fishing Guru: Gives TM Psychic M.",
+          "text": "Enter from Route 5.",
           "ref": null
         },
         {
-          "text": "Go north about 4 steps.",
+          "text": "Door into Cerulean Pokémon Center 1F.",
           "ref": null
         },
         {
-          "text": "Go east about 10 steps.",
+          "text": "Go east about 6 steps.",
           "ref": null
         },
         {
-          "text": "Go north about 10 steps.",
+          "text": "Door into Cerulean Mart.",
           "ref": null
         },
         {
-          "text": "Door into Saffron Mart.",
+          "text": "Go east about 9 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go north about 7 steps.",
+          "ref": null
+        },
+        {
+          "text": "Door into Cerulean Gym. Machine Part (hidden)",
+          "ref": null
+        },
+        {
+          "text": "Head north-east.",
+          "ref": null
+        },
+        {
+          "text": "Go east about 4 steps.",
+          "ref": null
+        },
+        {
+          "text": "Continue into Route 9.",
+          "ref": null
+        },
+        {
+          "text": "Head north-east.",
+          "ref": null
+        },
+        {
+          "text": "Go east one step.",
+          "ref": null
+        },
+        {
+          "text": "Camper Sid is off the path, 12 steps aside. Dugtrio Lv32, Primeape Lv29, Poliwrath Lv29.",
+          "ref": {
+            "type": "trainer",
+            "class": "CAMPER",
+            "id": "SID"
+          }
+        },
+        {
+          "text": "Go east one step.",
+          "ref": null
+        },
+        {
+          "text": "Picnicker Edna is beside the path. Nidorina Lv30, Raichu Lv34.",
+          "ref": {
+            "type": "trainer",
+            "class": "PICNICKER",
+            "id": "EDNA"
+          }
+        },
+        {
+          "text": "Go east about 11 steps.",
+          "ref": null
+        },
+        {
+          "text": "Camper Dean is off the path, 5 steps aside. Golduck Lv33, Sandslash Lv31.",
+          "ref": {
+            "type": "trainer",
+            "class": "CAMPER",
+            "id": "DEAN"
+          }
+        },
+        {
+          "text": "Go east about 13 steps.",
+          "ref": null
+        },
+        {
+          "text": "Hiker Sidney is beside the path. Dugtrio Lv34, Onix Lv32.",
+          "ref": {
+            "type": "trainer",
+            "class": "HIKER",
+            "id": "SIDNEY"
+          }
+        },
+        {
+          "text": "Go east 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Picnicker Heidi is off the path, 8 steps aside. Skiploom Lv32, Skiploom Lv32.",
+          "ref": {
+            "type": "trainer",
+            "class": "PICNICKER",
+            "id": "HEIDI"
+          }
+        },
+        {
+          "text": "Go east 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Ether (hidden) is here. One step aside.",
+          "ref": {
+            "type": "item",
+            "item": "ETHER",
+            "map": "ROUTE_9"
+          }
+        },
+        {
+          "text": "Go east 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go north 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go east about 5 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go south one step.",
+          "ref": null
+        },
+        {
+          "text": "Door to Rock Tunnel 1F.",
+          "ref": null
+        },
+        {
+          "text": "X Accuracy (hidden) is here. Detour of 10 steps.",
+          "ref": {
+            "type": "item",
+            "item": "X_ACCURACY",
+            "map": "ROCK_TUNNEL_1F"
+          }
+        },
+        {
+          "text": "Exit to Route 9.",
+          "ref": null
+        },
+        {
+          "text": "Go south 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Continue into Route 10 north.",
+          "ref": null
+        },
+        {
+          "text": "Go south about 5 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go west about 19 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go north about 5 steps.",
+          "ref": null
+        },
+        {
+          "text": "Door into Power Plant. Manager: Gives TM Zap Cannon.",
+          "ref": null
+        },
+        {
+          "text": "Go north about 9 steps.",
+          "ref": null
+        },
+        {
+          "text": "Continue into Route 9.",
+          "ref": null
+        },
+        {
+          "text": "Go north 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Continue into Cerulean City.",
+          "ref": null
+        },
+        {
+          "text": "Optional detour: Berserk Gene (hidden) is here. Detour of 35 steps.",
+          "ref": {
+            "type": "item",
+            "item": "BERSERK_GENE",
+            "map": "CERULEAN_CITY"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Hiker Tim is off the path, 13 steps aside. Graveler Lv31, Graveler Lv31, Graveler Lv31.",
+          "ref": {
+            "type": "trainer",
+            "class": "HIKER",
+            "id": "TIM"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: X Defend (hidden) is here. Detour of 18 steps.",
+          "ref": {
+            "type": "item",
+            "item": "X_DEFEND",
+            "map": "ROCK_TUNNEL_1F"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Elixer (item ball) is here. Detour of 26 steps.",
+          "ref": {
+            "type": "item",
+            "item": "ELIXER",
+            "map": "ROCK_TUNNEL_1F"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: TM Steel Wing (item ball) is here. Detour of 17 steps.",
+          "ref": {
+            "type": "item",
+            "item": "TM_STEEL_WING",
+            "map": "ROCK_TUNNEL_1F"
+          },
+          "optional": true
+        },
+        {
+          "text": "Leave toward Route 24.",
+          "ref": null
+        }
+      ],
+      "reachedExit": true,
+      "goalReached": true,
+      "goal": "ROUTE_24",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf",
+        "Waterfall",
+        "Whirlpool"
+      ]
+    },
+    {
+      "id": "cascade",
+      "title": "Cerulean Gym",
+      "progress": "cascade",
+      "next": "After the Rocket Grunt flees Cerulean Gym, Misty is on a date at the end of Route 25. Talk to her there so she returns to the gym. Then challenge her for the Cascade Badge. With power restored, Lavender Town is next for the Radio Tower.",
+      "gates": [
+        "Cerulean Gym stays empty until you talk to Misty on Route 25.",
+        "Misty goes to Route 25 only after the Rocket Grunt event in the gym."
+      ],
+      "maps": [
+        {
+          "items": [
+            {
+              "item": "BERSERK_GENE",
+              "kind": "hidden",
+              "where": "on the west side",
+              "note": "",
+              "name": "Berserk Gene"
+            }
+          ],
+          "trainers": [],
+          "npcs": [],
+          "marts": [],
+          "wild": [
+            {
+              "time": "surfing",
+              "species": "Goldeen",
+              "symbol": "GOLDEEN",
+              "min": 5,
+              "max": 10
+            },
+            {
+              "time": "surfing",
+              "species": "Seaking",
+              "symbol": "SEAKING",
+              "min": 10,
+              "max": 10
+            }
+          ],
+          "id": "CERULEAN_CITY"
+        },
+        {
+          "items": [
+            {
+              "item": "MACHINE_PART",
+              "kind": "hidden",
+              "where": "in Cerulean Gym (east side of Cerulean City)",
+              "note": "",
+              "name": "Machine Part"
+            }
+          ],
+          "trainers": [
+            {
+              "class": "MISTY",
+              "id": "MISTY1",
+              "where": "in Cerulean Gym (east side of Cerulean City)",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Leader Misty",
+              "team": [
+                {
+                  "species": "Golduck",
+                  "level": 42,
+                  "symbol": "GOLDUCK"
+                },
+                {
+                  "species": "Quagsire",
+                  "level": 42,
+                  "symbol": "QUAGSIRE"
+                },
+                {
+                  "species": "Lapras",
+                  "level": 44,
+                  "symbol": "LAPRAS"
+                },
+                {
+                  "species": "Starmie",
+                  "level": 47,
+                  "symbol": "STARMIE"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "SWIMMERF",
+              "id": "DIANA",
+              "where": "in Cerulean Gym (east side of Cerulean City)",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Swimmer♀ Diana",
+              "team": [
+                {
+                  "species": "Golduck",
+                  "level": 37,
+                  "symbol": "GOLDUCK"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "SWIMMERF",
+              "id": "BRIANA",
+              "where": "in Cerulean Gym (east side of Cerulean City)",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Swimmer♀ Briana",
+              "team": [
+                {
+                  "species": "Seaking",
+                  "level": 35,
+                  "symbol": "SEAKING"
+                },
+                {
+                  "species": "Seaking",
+                  "level": 35,
+                  "symbol": "SEAKING"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "SWIMMERM",
+              "id": "PARKER",
+              "where": "in Cerulean Gym (east side of Cerulean City)",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Swimmer♂ Parker",
+              "team": [
+                {
+                  "species": "Horsea",
+                  "level": 32,
+                  "symbol": "HORSEA"
+                },
+                {
+                  "species": "Horsea",
+                  "level": 32,
+                  "symbol": "HORSEA"
+                },
+                {
+                  "species": "Seadra",
+                  "level": 35,
+                  "symbol": "SEADRA"
+                }
+              ],
+              "line": ""
+            }
+          ],
+          "npcs": [],
+          "marts": [],
+          "wild": [],
+          "id": "CERULEAN_GYM"
+        },
+        {
+          "items": [],
+          "trainers": [
+            {
+              "class": "GRUNTM",
+              "id": "GRUNTM_31",
+              "where": "near the middle of the area",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Rocket Grunt",
+              "team": [
+                {
+                  "species": "Golbat",
+                  "level": 30,
+                  "symbol": "GOLBAT"
+                }
+              ],
+              "line": ""
+            }
+          ],
+          "npcs": [],
+          "marts": [],
+          "wild": [
+            {
+              "time": "morning",
+              "species": "Caterpie",
+              "symbol": "CATERPIE",
+              "min": 8,
+              "max": 10
+            },
+            {
+              "time": "morning",
+              "species": "Metapod",
+              "symbol": "METAPOD",
+              "min": 12,
+              "max": 12
+            },
+            {
+              "time": "morning",
+              "species": "Abra",
+              "symbol": "ABRA",
+              "min": 12,
+              "max": 12
+            },
+            {
+              "time": "morning",
+              "species": "Bellsprout",
+              "symbol": "BELLSPROUT",
+              "min": 10,
+              "max": 10
+            },
+            {
+              "time": "morning",
+              "species": "Butterfree",
+              "symbol": "BUTTERFREE",
+              "min": 14,
+              "max": 14
+            },
+            {
+              "time": "day",
+              "species": "Caterpie",
+              "symbol": "CATERPIE",
+              "min": 8,
+              "max": 10
+            },
+            {
+              "time": "day",
+              "species": "Sunkern",
+              "symbol": "SUNKERN",
+              "min": 12,
+              "max": 12
+            },
+            {
+              "time": "day",
+              "species": "Abra",
+              "symbol": "ABRA",
+              "min": 12,
+              "max": 12
+            },
+            {
+              "time": "day",
+              "species": "Bellsprout",
+              "symbol": "BELLSPROUT",
+              "min": 10,
+              "max": 10
+            },
+            {
+              "time": "day",
+              "species": "Butterfree",
+              "symbol": "BUTTERFREE",
+              "min": 14,
+              "max": 14
+            },
+            {
+              "time": "night",
+              "species": "Venonat",
+              "symbol": "VENONAT",
+              "min": 10,
+              "max": 10
+            },
+            {
+              "time": "night",
+              "species": "Oddish",
+              "symbol": "ODDISH",
+              "min": 10,
+              "max": 12
+            },
+            {
+              "time": "night",
+              "species": "Abra",
+              "symbol": "ABRA",
+              "min": 12,
+              "max": 12
+            },
+            {
+              "time": "night",
+              "species": "Bellsprout",
+              "symbol": "BELLSPROUT",
+              "min": 10,
+              "max": 10
+            },
+            {
+              "time": "night",
+              "species": "Gloom",
+              "symbol": "GLOOM",
+              "min": 14,
+              "max": 14
+            },
+            {
+              "time": "surfing",
+              "species": "Goldeen",
+              "symbol": "GOLDEEN",
+              "min": 5,
+              "max": 10
+            },
+            {
+              "time": "surfing",
+              "species": "Seaking",
+              "symbol": "SEAKING",
+              "min": 10,
+              "max": 10
+            }
+          ],
+          "id": "ROUTE_24"
+        },
+        {
+          "items": [
+            {
+              "item": "PROTEIN",
+              "kind": "ball",
+              "where": "toward the north",
+              "note": "",
+              "name": "Protein"
+            },
+            {
+              "item": "POTION",
+              "kind": "hidden",
+              "where": "toward the north west",
+              "note": "",
+              "name": "Potion"
+            }
+          ],
+          "trainers": [
+            {
+              "class": "SCHOOLBOY",
+              "id": "DUDLEY",
+              "where": "on the west side",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Schoolboy Dudley",
+              "team": [
+                {
+                  "species": "Oddish",
+                  "level": 35,
+                  "symbol": "ODDISH"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "LASS",
+              "id": "ELLEN",
+              "where": "on the west side",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Lass Ellen",
+              "team": [
+                {
+                  "species": "Wigglytuff",
+                  "level": 30,
+                  "symbol": "WIGGLYTUFF"
+                },
+                {
+                  "species": "Granbull",
+                  "level": 34,
+                  "symbol": "GRANBULL"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "SCHOOLBOY",
+              "id": "JOE",
+              "where": "near the middle of the area",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Schoolboy Joe",
+              "team": [
+                {
+                  "species": "Tangela",
+                  "level": 33,
+                  "symbol": "TANGELA"
+                },
+                {
+                  "species": "Vaporeon",
+                  "level": 33,
+                  "symbol": "VAPOREON"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "LASS",
+              "id": "LAURA",
+              "where": "near the middle of the area",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Lass Laura",
+              "team": [
+                {
+                  "species": "Gloom",
+                  "level": 28,
+                  "symbol": "GLOOM"
+                },
+                {
+                  "species": "Pidgeotto",
+                  "level": 31,
+                  "symbol": "PIDGEOTTO"
+                },
+                {
+                  "species": "Bellossom",
+                  "level": 31,
+                  "symbol": "BELLOSSOM"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "CAMPER",
+              "id": "LLOYD",
+              "where": "toward the north",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Camper Lloyd",
+              "team": [
+                {
+                  "species": "Nidoking",
+                  "level": 34,
+                  "symbol": "NIDOKING"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "LASS",
+              "id": "SHANNON",
+              "where": "near the middle of the area",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Lass Shannon",
+              "team": [
+                {
+                  "species": "Paras",
+                  "level": 29,
+                  "symbol": "PARAS"
+                },
+                {
+                  "species": "Paras",
+                  "level": 29,
+                  "symbol": "PARAS"
+                },
+                {
+                  "species": "Parasect",
+                  "level": 32,
+                  "symbol": "PARASECT"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "SUPER_NERD",
+              "id": "PAT",
+              "where": "near the middle of the area",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Super Nerd Pat",
+              "team": [
+                {
+                  "species": "Porygon",
+                  "level": 36,
+                  "symbol": "PORYGON"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "COOLTRAINERM",
+              "id": "KEVIN",
+              "where": "near the middle of the area",
+              "phone": false,
+              "starter": "",
+              "gifts": [
+                {
+                  "item": "NUGGET",
+                  "name": "Nugget",
+                  "kind": "item",
+                  "when": "",
+                  "note": ""
+                }
+              ],
+              "name": "Cooltrainer Kevin",
+              "team": [
+                {
+                  "species": "Rhyhorn",
+                  "level": 38,
+                  "symbol": "RHYHORN"
+                },
+                {
+                  "species": "Charmeleon",
+                  "level": 35,
+                  "symbol": "CHARMELEON"
+                },
+                {
+                  "species": "Wartortle",
+                  "level": 35,
+                  "symbol": "WARTORTLE"
+                }
+              ],
+              "line": "Gives Nugget."
+            }
+          ],
+          "npcs": [],
+          "marts": [],
+          "wild": [
+            {
+              "time": "morning",
+              "species": "Caterpie",
+              "symbol": "CATERPIE",
+              "min": 10,
+              "max": 10
+            },
+            {
+              "time": "morning",
+              "species": "Pidgey",
+              "symbol": "PIDGEY",
+              "min": 10,
+              "max": 10
+            },
+            {
+              "time": "morning",
+              "species": "Pidgeotto",
+              "symbol": "PIDGEOTTO",
+              "min": 12,
+              "max": 12
+            },
+            {
+              "time": "morning",
+              "species": "Metapod",
+              "symbol": "METAPOD",
+              "min": 12,
+              "max": 12
+            },
+            {
+              "time": "morning",
+              "species": "Bellsprout",
+              "symbol": "BELLSPROUT",
+              "min": 10,
+              "max": 10
+            },
+            {
+              "time": "morning",
+              "species": "Butterfree",
+              "symbol": "BUTTERFREE",
+              "min": 14,
+              "max": 14
+            },
+            {
+              "time": "day",
+              "species": "Caterpie",
+              "symbol": "CATERPIE",
+              "min": 10,
+              "max": 10
+            },
+            {
+              "time": "day",
+              "species": "Pidgey",
+              "symbol": "PIDGEY",
+              "min": 10,
+              "max": 10
+            },
+            {
+              "time": "day",
+              "species": "Pidgeotto",
+              "symbol": "PIDGEOTTO",
+              "min": 12,
+              "max": 12
+            },
+            {
+              "time": "day",
+              "species": "Metapod",
+              "symbol": "METAPOD",
+              "min": 12,
+              "max": 12
+            },
+            {
+              "time": "day",
+              "species": "Bellsprout",
+              "symbol": "BELLSPROUT",
+              "min": 10,
+              "max": 10
+            },
+            {
+              "time": "day",
+              "species": "Butterfree",
+              "symbol": "BUTTERFREE",
+              "min": 14,
+              "max": 14
+            },
+            {
+              "time": "night",
+              "species": "Oddish",
+              "symbol": "ODDISH",
+              "min": 10,
+              "max": 10
+            },
+            {
+              "time": "night",
+              "species": "Hoothoot",
+              "symbol": "HOOTHOOT",
+              "min": 10,
+              "max": 10
+            },
+            {
+              "time": "night",
+              "species": "Venonat",
+              "symbol": "VENONAT",
+              "min": 10,
+              "max": 10
+            },
+            {
+              "time": "night",
+              "species": "Noctowl",
+              "symbol": "NOCTOWL",
+              "min": 12,
+              "max": 14
+            },
+            {
+              "time": "night",
+              "species": "Bellsprout",
+              "symbol": "BELLSPROUT",
+              "min": 10,
+              "max": 10
+            },
+            {
+              "time": "surfing",
+              "species": "Goldeen",
+              "symbol": "GOLDEEN",
+              "min": 5,
+              "max": 10
+            },
+            {
+              "time": "surfing",
+              "species": "Seaking",
+              "symbol": "SEAKING",
+              "min": 10,
+              "max": 10
+            }
+          ],
+          "id": "ROUTE_25"
+        },
+        {
+          "items": [],
+          "trainers": [],
+          "npcs": [],
+          "marts": [
+            {
+              "id": "MART_CERULEAN",
+              "items": [
+                "Great Ball",
+                "Ultra Ball",
+                "Super Potion",
+                "Super Repel",
+                "Full Heal",
+                "X Defend",
+                "X Attack",
+                "Dire Hit",
+                "Surf Mail"
+              ]
+            }
+          ],
+          "wild": [],
+          "id": "CERULEAN_MART"
+        },
+        {
+          "items": [],
+          "trainers": [],
+          "npcs": [],
+          "marts": [],
+          "wild": [],
+          "id": "CERULEAN_POKECENTER_1F"
+        }
+      ],
+      "walk": [
+        {
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf, Waterfall, Whirlpool.",
+          "ref": null
+        },
+        {
+          "text": "Enter from Route 9.",
+          "ref": null
+        },
+        {
+          "text": "Go west 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head south-west.",
+          "ref": null
+        },
+        {
+          "text": "Go west one step.",
+          "ref": null
+        },
+        {
+          "text": "Door into Cerulean Mart.",
+          "ref": null
+        },
+        {
+          "text": "Go north one step.",
+          "ref": null
+        },
+        {
+          "text": "Door to Cerulean Gym.",
+          "ref": null
+        },
+        {
+          "text": "Go north about 6 steps.",
+          "ref": null
+        },
+        {
+          "text": "Swimmer♀ Briana is off the path, 3 steps aside. Seaking Lv35, Seaking Lv35.",
+          "ref": {
+            "type": "trainer",
+            "class": "SWIMMERF",
+            "id": "BRIANA"
+          }
+        },
+        {
+          "text": "Swimmer♂ Parker is off the path, 4 steps aside. Horsea Lv32, Horsea Lv32, Seadra Lv35.",
+          "ref": {
+            "type": "trainer",
+            "class": "SWIMMERM",
+            "id": "PARKER"
+          }
+        },
+        {
+          "text": "Go north one step.",
+          "ref": null
+        },
+        {
+          "text": "Machine Part (hidden) is here. One step aside.",
+          "ref": {
+            "type": "item",
+            "item": "MACHINE_PART",
+            "map": "CERULEAN_GYM"
+          }
+        },
+        {
+          "text": "Go north 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Swimmer♀ Diana is here. Golduck Lv37.",
+          "ref": {
+            "type": "trainer",
+            "class": "SWIMMERF",
+            "id": "DIANA"
+          }
+        },
+        {
+          "text": "Go north 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Leader Misty is here. Golduck Lv42, Quagsire Lv42, Lapras Lv44, Starmie Lv47.",
+          "ref": {
+            "type": "trainer",
+            "class": "MISTY",
+            "id": "MISTY1"
+          }
+        },
+        {
+          "text": "Optional detour: Berserk Gene (hidden) is here. Detour of 39 steps.",
+          "ref": {
+            "type": "item",
+            "item": "BERSERK_GENE",
+            "map": "CERULEAN_CITY"
+          },
+          "optional": true
+        },
+        {
+          "text": "Leader Misty is here. This finishes the step. Golduck Lv42, Quagsire Lv42, Lapras Lv44, Starmie Lv47.",
+          "ref": {
+            "type": "trainer",
+            "class": "MISTY",
+            "id": "MISTY1"
+          }
+        },
+        {
+          "text": "Leave toward Route 24.",
+          "ref": null
+        },
+        {
+          "text": "Optional detour: Cerulean Pokémon Center 1F. It is off the story path, 13 steps from the route.",
+          "ref": null,
+          "optional": true
+        }
+      ],
+      "reachedExit": true,
+      "goalReached": true,
+      "goal": "MISTY1",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf",
+        "Waterfall",
+        "Whirlpool"
+      ]
+    },
+    {
+      "id": "lavender",
+      "title": "Lavender Town",
+      "progress": "lavender",
+      "next": "Visit the Radio Tower in Lavender now that the Power Plant is running again. The gentleman there gives you the EXPN Card, which lets the Pokégear tune to the Poké Flute broadcast. South of town, Route 12 has a house where the Fishing Guru’s younger brother gives the Super Rod. Return to Vermilion when you are ready to wake Snorlax.",
+      "gates": [
+        "The EXPN Card is given only after the Machine Part is returned and Kanto power is restored."
+      ],
+      "maps": [
+        {
+          "items": [],
+          "trainers": [],
+          "npcs": [],
+          "marts": [],
+          "wild": [],
+          "id": "LAVENDER_TOWN"
+        },
+        {
+          "items": [],
+          "trainers": [],
+          "npcs": [],
+          "marts": [],
+          "wild": [],
+          "id": "LAV_RADIO_TOWER_1F"
+        },
+        {
+          "items": [],
+          "trainers": [],
+          "npcs": [],
+          "marts": [],
+          "wild": [],
+          "id": "MR_FUJIS_HOUSE"
+        },
+        {
+          "items": [],
+          "trainers": [],
+          "npcs": [],
+          "marts": [],
+          "wild": [],
+          "id": "LAVENDER_NAME_RATER"
+        },
+        {
+          "items": [
+            {
+              "item": "CALCIUM",
+              "kind": "ball",
+              "where": "toward the south west",
+              "note": "",
+              "name": "Calcium"
+            },
+            {
+              "item": "NUGGET",
+              "kind": "ball",
+              "where": "toward the south west",
+              "note": "",
+              "name": "Nugget"
+            },
+            {
+              "item": "ELIXER",
+              "kind": "hidden",
+              "where": "toward the north east",
+              "note": "",
+              "name": "Elixer"
+            }
+          ],
+          "trainers": [
+            {
+              "class": "FISHER",
+              "id": "KYLE",
+              "where": "toward the north west",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Fisher Kyle",
+              "team": [
+                {
+                  "species": "Seaking",
+                  "level": 28,
+                  "symbol": "SEAKING"
+                },
+                {
+                  "species": "Poliwhirl",
+                  "level": 31,
+                  "symbol": "POLIWHIRL"
+                },
+                {
+                  "species": "Seaking",
+                  "level": 31,
+                  "symbol": "SEAKING"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "FISHER",
+              "id": "MARTIN",
+              "where": "toward the north west",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Fisher Martin",
+              "team": [
+                {
+                  "species": "Remoraid",
+                  "level": 32,
+                  "symbol": "REMORAID"
+                },
+                {
+                  "species": "Remoraid",
+                  "level": 32,
+                  "symbol": "REMORAID"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "FISHER",
+              "id": "STEPHEN",
+              "where": "on the east side",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Fisher Stephen",
+              "team": [
+                {
+                  "species": "Magikarp",
+                  "level": 25,
+                  "symbol": "MAGIKARP"
+                },
+                {
+                  "species": "Magikarp",
+                  "level": 25,
+                  "symbol": "MAGIKARP"
+                },
+                {
+                  "species": "Qwilfish",
+                  "level": 31,
+                  "symbol": "QWILFISH"
+                },
+                {
+                  "species": "Tentacruel",
+                  "level": 31,
+                  "symbol": "TENTACRUEL"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "FISHER",
+              "id": "BARNEY",
+              "where": "toward the south",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Fisher Barney",
+              "team": [
+                {
+                  "species": "Gyarados",
+                  "level": 30,
+                  "symbol": "GYARADOS"
+                },
+                {
+                  "species": "Gyarados",
+                  "level": 30,
+                  "symbol": "GYARADOS"
+                },
+                {
+                  "species": "Gyarados",
+                  "level": 30,
+                  "symbol": "GYARADOS"
+                }
+              ],
+              "line": ""
+            }
+          ],
+          "npcs": [],
+          "marts": [],
+          "wild": [
+            {
+              "time": "surfing",
+              "species": "Tentacool",
+              "symbol": "TENTACOOL",
+              "min": 25,
+              "max": 25
+            },
+            {
+              "time": "surfing",
+              "species": "Quagsire",
+              "symbol": "QUAGSIRE",
+              "min": 25,
+              "max": 25
+            },
+            {
+              "time": "surfing",
+              "species": "Tentacruel",
+              "symbol": "TENTACRUEL",
+              "min": 25,
+              "max": 25
+            }
+          ],
+          "id": "ROUTE_12"
+        },
+        {
+          "items": [],
+          "trainers": [],
+          "npcs": [
+            {
+              "where": "in the Super Rod house on Route 12 (middle of Route 12)",
+              "gifts": [
+                {
+                  "item": "SUPER_ROD",
+                  "name": "Super Rod",
+                  "kind": "item",
+                  "when": "",
+                  "note": ""
+                }
+              ],
+              "name": "Fishing Guru",
+              "line": "Gives Super Rod."
+            }
+          ],
+          "marts": [],
+          "wild": [],
+          "id": "ROUTE_12_SUPER_ROD_HOUSE"
+        }
+      ],
+      "walk": [
+        {
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf, Waterfall, Whirlpool.",
+          "ref": null
+        },
+        {
+          "text": "Enter from Route 12.",
+          "ref": null
+        },
+        {
+          "text": "Door into Lavender name rater.",
+          "ref": null
+        },
+        {
+          "text": "Door into Mr. Fujis house.",
+          "ref": null
+        },
+        {
+          "text": "Continue into Route 12.",
+          "ref": null
+        },
+        {
+          "text": "Fisher Kyle is off the path, 5 steps aside. Seaking Lv28, Poliwhirl Lv31, Seaking Lv31.",
+          "ref": {
+            "type": "trainer",
+            "class": "FISHER",
+            "id": "KYLE"
+          }
+        },
+        {
+          "text": "Fisher Martin is off the path, 8 steps aside. Remoraid Lv32, Remoraid Lv32.",
+          "ref": {
+            "type": "trainer",
+            "class": "FISHER",
+            "id": "MARTIN"
+          }
+        },
+        {
+          "text": "Elixer (hidden) is here. Detour of 9 steps.",
+          "ref": {
+            "type": "item",
+            "item": "ELIXER",
+            "map": "ROUTE_12"
+          }
+        },
+        {
+          "text": "Optional detour: Fisher Stephen is off the path, 19 steps aside. Magikarp Lv25, Magikarp Lv25, Qwilfish Lv31, Tentacruel Lv31.",
+          "ref": {
+            "type": "trainer",
+            "class": "FISHER",
+            "id": "STEPHEN"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Fisher Barney is off the path, 30 steps aside. Gyarados Lv30, Gyarados Lv30, Gyarados Lv30.",
+          "ref": {
+            "type": "trainer",
+            "class": "FISHER",
+            "id": "BARNEY"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Calcium (item ball) is here. Detour of 38 steps.",
+          "ref": {
+            "type": "item",
+            "item": "CALCIUM",
+            "map": "ROUTE_12"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Nugget (item ball) is here. Detour of 46 steps.",
+          "ref": {
+            "type": "item",
+            "item": "NUGGET",
+            "map": "ROUTE_12"
+          },
+          "optional": true
+        },
+        {
+          "text": "Leave toward Route 11.",
+          "ref": null
+        },
+        {
+          "text": "Optional detour: Lav Radio Tower 1F. It is off the story path, 17 steps from the route.",
+          "ref": null,
+          "optional": true
+        },
+        {
+          "text": "Optional detour: the Super Rod house on Route 12. It is off the story path, 26 steps from the route.",
+          "ref": null,
+          "optional": true
+        }
+      ],
+      "reachedExit": true,
+      "goalReached": true,
+      "goal": "ROUTE_11",
+      "walkTools": [
+        "Cut",
+        "Rock Smash",
+        "Strength",
+        "Surf",
+        "Waterfall",
+        "Whirlpool"
+      ]
+    },
+    {
+      "id": "snorlax",
+      "title": "Snorlax and Diglett’s Cave",
+      "progress": "snorlax",
+      "next": "In Vermilion, stand beside Snorlax with the radio tuned to the Poké Flute channel. After the battle, Diglett’s Cave is open. Follow it to Route 2, then head north to Pewter City and Brock’s gym.",
+      "gates": [
+        "Snorlax wakes only when the Poké Flute is playing nearby.",
+        "Diglett’s Cave is the Vermilion entrance to western Kanto: Pewter, Viridian, Pallet, and Cinnabar."
+      ],
+      "maps": [
+        {
+          "items": [
+            {
+              "item": "FULL_HEAL",
+              "kind": "hidden",
+              "where": "on the west side",
+              "note": "",
+              "name": "Full Heal"
+            }
+          ],
+          "trainers": [],
+          "npcs": [
+            {
+              "where": "on the east side",
+              "gifts": [
+                {
+                  "item": "HP_UP",
+                  "name": "HP Up",
+                  "kind": "item",
+                  "when": "",
+                  "note": ""
+                }
+              ],
+              "name": "Vermilion Gym Badge Guy",
+              "line": "Gives HP Up."
+            }
+          ],
+          "marts": [],
+          "wild": [
+            {
+              "time": "surfing",
+              "species": "Tentacool",
+              "symbol": "TENTACOOL",
+              "min": 30,
+              "max": 35
+            },
+            {
+              "time": "surfing",
+              "species": "Tentacruel",
+              "symbol": "TENTACRUEL",
+              "min": 35,
+              "max": 35
+            }
+          ],
+          "id": "VERMILION_CITY"
+        },
+        {
+          "items": [
+            {
+              "item": "MAX_REVIVE",
+              "kind": "hidden",
+              "where": "toward the north west of Diglett's Cave",
+              "note": "",
+              "name": "Max Revive"
+            }
+          ],
+          "trainers": [],
+          "npcs": [],
+          "marts": [],
+          "wild": [
+            {
+              "time": "morning",
+              "species": "Diglett",
+              "symbol": "DIGLETT",
+              "min": 3,
+              "max": 24
+            },
+            {
+              "time": "morning",
+              "species": "Dugtrio",
+              "symbol": "DUGTRIO",
+              "min": 24,
+              "max": 24
+            },
+            {
+              "time": "day",
+              "species": "Diglett",
+              "symbol": "DIGLETT",
+              "min": 2,
+              "max": 16
+            },
+            {
+              "time": "day",
+              "species": "Dugtrio",
+              "symbol": "DUGTRIO",
+              "min": 16,
+              "max": 16
+            },
+            {
+              "time": "night",
+              "species": "Diglett",
+              "symbol": "DIGLETT",
+              "min": 4,
+              "max": 32
+            },
+            {
+              "time": "night",
+              "species": "Dugtrio",
+              "symbol": "DUGTRIO",
+              "min": 32,
+              "max": 32
+            }
+          ],
+          "id": "DIGLETTS_CAVE"
+        },
+        {
+          "items": [
+            {
+              "item": "DIRE_HIT",
+              "kind": "ball",
+              "where": "on the west side",
+              "note": "",
+              "name": "Dire Hit"
+            },
+            {
+              "item": "MAX_POTION",
+              "kind": "ball",
+              "where": "on the west side",
+              "note": "",
+              "name": "Max Potion"
+            },
+            {
+              "item": "CARBOS",
+              "kind": "ball",
+              "where": "toward the north east",
+              "note": "",
+              "name": "Carbos"
+            },
+            {
+              "item": "ELIXER",
+              "kind": "ball",
+              "where": "toward the south east",
+              "note": "",
+              "name": "Elixer"
+            },
+            {
+              "item": "PSNCUREBERRY",
+              "kind": "tree",
+              "where": "toward the north",
+              "note": "",
+              "name": "Psncure Berry"
+            },
+            {
+              "item": "MAX_ETHER",
+              "kind": "hidden",
+              "where": "near the middle of the area",
+              "note": "",
+              "name": "Max Ether"
+            },
+            {
+              "item": "FULL_HEAL",
+              "kind": "hidden",
+              "where": "toward the north west",
+              "note": "",
+              "name": "Full Heal"
+            },
+            {
+              "item": "FULL_RESTORE",
+              "kind": "hidden",
+              "where": "on the west side",
+              "note": "",
+              "name": "Full Restore"
+            },
+            {
+              "item": "REVIVE",
+              "kind": "hidden",
+              "where": "near the middle of the area",
+              "note": "",
+              "name": "Revive"
+            }
+          ],
+          "trainers": [
+            {
+              "class": "BUG_CATCHER",
+              "id": "ROB",
+              "where": "toward the south",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Bug Catcher Rob",
+              "team": [
+                {
+                  "species": "Beedrill",
+                  "level": 32,
+                  "symbol": "BEEDRILL"
+                },
+                {
+                  "species": "Butterfree",
+                  "level": 32,
+                  "symbol": "BUTTERFREE"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "BUG_CATCHER",
+              "id": "ED",
+              "where": "toward the north west",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Bug Catcher Ed",
+              "team": [
+                {
+                  "species": "Beedrill",
+                  "level": 30,
+                  "symbol": "BEEDRILL"
+                },
+                {
+                  "species": "Beedrill",
+                  "level": 30,
+                  "symbol": "BEEDRILL"
+                },
+                {
+                  "species": "Beedrill",
+                  "level": 30,
+                  "symbol": "BEEDRILL"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "BUG_CATCHER",
+              "id": "DOUG",
+              "where": "toward the south west",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Bug Catcher Doug",
+              "team": [
+                {
+                  "species": "Ariados",
+                  "level": 34,
+                  "symbol": "ARIADOS"
+                }
+              ],
+              "line": ""
+            }
+          ],
+          "npcs": [],
+          "marts": [],
+          "wild": [
+            {
+              "time": "morning",
+              "species": "Caterpie",
+              "symbol": "CATERPIE",
+              "min": 3,
+              "max": 3
+            },
+            {
+              "time": "morning",
+              "species": "Ledyba",
+              "symbol": "LEDYBA",
+              "min": 3,
+              "max": 3
+            },
+            {
+              "time": "morning",
+              "species": "Pidgey",
+              "symbol": "PIDGEY",
+              "min": 5,
+              "max": 5
+            },
+            {
+              "time": "morning",
+              "species": "Butterfree",
+              "symbol": "BUTTERFREE",
+              "min": 7,
+              "max": 7
+            },
+            {
+              "time": "morning",
+              "species": "Ledian",
+              "symbol": "LEDIAN",
+              "min": 7,
+              "max": 7
+            },
+            {
+              "time": "morning",
+              "species": "Pikachu",
+              "symbol": "PIKACHU",
+              "min": 4,
+              "max": 4
+            },
+            {
+              "time": "day",
+              "species": "Caterpie",
+              "symbol": "CATERPIE",
+              "min": 3,
+              "max": 3
+            },
+            {
+              "time": "day",
+              "species": "Pidgey",
+              "symbol": "PIDGEY",
+              "min": 3,
+              "max": 5
+            },
+            {
+              "time": "day",
+              "species": "Butterfree",
+              "symbol": "BUTTERFREE",
+              "min": 7,
+              "max": 7
+            },
+            {
+              "time": "day",
+              "species": "Pidgeotto",
+              "symbol": "PIDGEOTTO",
+              "min": 7,
+              "max": 7
+            },
+            {
+              "time": "day",
+              "species": "Pikachu",
+              "symbol": "PIKACHU",
+              "min": 4,
+              "max": 4
+            },
+            {
+              "time": "night",
+              "species": "Hoothoot",
+              "symbol": "HOOTHOOT",
+              "min": 3,
+              "max": 5
+            },
+            {
+              "time": "night",
+              "species": "Spinarak",
+              "symbol": "SPINARAK",
+              "min": 3,
+              "max": 3
+            },
+            {
+              "time": "night",
+              "species": "Noctowl",
+              "symbol": "NOCTOWL",
+              "min": 4,
+              "max": 7
+            },
+            {
+              "time": "night",
+              "species": "Ariados",
+              "symbol": "ARIADOS",
+              "min": 7,
+              "max": 7
+            }
+          ],
+          "id": "ROUTE_2"
+        },
+        {
+          "items": [
+            {
+              "item": "BERRY",
+              "kind": "tree",
+              "where": "toward the north east",
+              "note": "",
+              "name": "Berry"
+            },
+            {
+              "item": "REVIVE",
+              "kind": "hidden",
+              "where": "toward the north east",
+              "note": "",
+              "name": "Revive"
+            }
+          ],
+          "trainers": [
+            {
+              "class": "YOUNGSTER",
+              "id": "OWEN",
+              "where": "toward the south",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Youngster Owen",
+              "team": [
+                {
+                  "species": "Growlithe",
+                  "level": 35,
+                  "symbol": "GROWLITHE"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "YOUNGSTER",
+              "id": "JASON",
+              "where": "toward the north",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Youngster Jason",
+              "team": [
+                {
+                  "species": "Sandslash",
+                  "level": 33,
+                  "symbol": "SANDSLASH"
+                },
+                {
+                  "species": "Crobat",
+                  "level": 33,
+                  "symbol": "CROBAT"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "PSYCHIC_T",
+              "id": "HERMAN",
+              "where": "on the east side",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Psychic Herman",
+              "team": [
+                {
+                  "species": "Exeggcute",
+                  "level": 30,
+                  "symbol": "EXEGGCUTE"
+                },
+                {
+                  "species": "Exeggcute",
+                  "level": 30,
+                  "symbol": "EXEGGCUTE"
+                },
+                {
+                  "species": "Exeggutor",
+                  "level": 30,
+                  "symbol": "EXEGGUTOR"
+                }
+              ],
+              "line": ""
+            },
+            {
+              "class": "PSYCHIC_T",
+              "id": "FIDEL",
+              "where": "on the west side",
+              "phone": false,
+              "starter": "",
+              "gifts": [],
+              "name": "Psychic Fidel",
+              "team": [
+                {
+                  "species": "Xatu",
+                  "level": 34,
+                  "symbol": "XATU"
+                }
+              ],
+              "line": ""
+            }
+          ],
+          "npcs": [],
+          "marts": [],
+          "wild": [
+            {
+              "time": "morning",
+              "species": "Hoppip",
+              "symbol": "HOPPIP",
+              "min": 14,
+              "max": 16
+            },
+            {
+              "time": "morning",
+              "species": "Raticate",
+              "symbol": "RATICATE",
+              "min": 13,
+              "max": 13
+            },
+            {
+              "time": "morning",
+              "species": "Magnemite",
+              "symbol": "MAGNEMITE",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "morning",
+              "species": "Pidgeotto",
+              "symbol": "PIDGEOTTO",
+              "min": 16,
+              "max": 16
+            },
+            {
+              "time": "morning",
+              "species": "Rattata",
+              "symbol": "RATTATA",
+              "min": 16,
+              "max": 16
+            },
+            {
+              "time": "day",
+              "species": "Hoppip",
+              "symbol": "HOPPIP",
+              "min": 14,
+              "max": 16
+            },
+            {
+              "time": "day",
+              "species": "Raticate",
+              "symbol": "RATICATE",
+              "min": 13,
+              "max": 13
+            },
+            {
+              "time": "day",
+              "species": "Magnemite",
+              "symbol": "MAGNEMITE",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "day",
+              "species": "Pidgeotto",
+              "symbol": "PIDGEOTTO",
+              "min": 16,
+              "max": 16
+            },
+            {
+              "time": "day",
+              "species": "Rattata",
+              "symbol": "RATTATA",
+              "min": 16,
+              "max": 16
+            },
+            {
+              "time": "night",
+              "species": "Drowzee",
+              "symbol": "DROWZEE",
+              "min": 14,
+              "max": 14
+            },
+            {
+              "time": "night",
+              "species": "Meowth",
+              "symbol": "MEOWTH",
+              "min": 13,
+              "max": 13
+            },
+            {
+              "time": "night",
+              "species": "Magnemite",
+              "symbol": "MAGNEMITE",
+              "min": 15,
+              "max": 15
+            },
+            {
+              "time": "night",
+              "species": "Noctowl",
+              "symbol": "NOCTOWL",
+              "min": 16,
+              "max": 16
+            },
+            {
+              "time": "night",
+              "species": "Raticate",
+              "symbol": "RATICATE",
+              "min": 16,
+              "max": 16
+            },
+            {
+              "time": "night",
+              "species": "Hypno",
+              "symbol": "HYPNO",
+              "min": 16,
+              "max": 16
+            }
+          ],
+          "id": "ROUTE_11"
+        }
+      ],
+      "walk": [
+        {
+          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf, Waterfall, Whirlpool.",
+          "ref": null
+        },
+        {
+          "text": "Enter from Vermilion City.",
+          "ref": null
+        },
+        {
+          "text": "Psychic Fidel is off the path, 4 steps aside. Xatu Lv34.",
+          "ref": {
+            "type": "trainer",
+            "class": "PSYCHIC_T",
+            "id": "FIDEL"
+          }
+        },
+        {
+          "text": "Go west about 6 steps.",
+          "ref": null
+        },
+        {
+          "text": "Continue into Vermilion City.",
           "ref": null
         },
         {
@@ -18450,22 +21000,272 @@
           "ref": null
         },
         {
-          "text": "Go north 3 steps.",
+          "text": "Go north one step.",
           "ref": null
         },
         {
-          "text": "Leave toward Route 5.",
+          "text": "Door to Diglett's Cave.",
           "ref": null
         },
         {
-          "text": "Optional detour: Saffron Pokémon Center 1F. It is off the story path, 18 steps from the route.",
-          "ref": null,
+          "text": "Go north 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go east 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go south one step.",
+          "ref": null
+        },
+        {
+          "text": "Head north-west.",
+          "ref": null
+        },
+        {
+          "text": "Go west one step.",
+          "ref": null
+        },
+        {
+          "text": "Go north about 10 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head north-west.",
+          "ref": null
+        },
+        {
+          "text": "Head north-west.",
+          "ref": null
+        },
+        {
+          "text": "Go north 2 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head north-west.",
+          "ref": null
+        },
+        {
+          "text": "Go west 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head north-west.",
+          "ref": null
+        },
+        {
+          "text": "Go west one step.",
+          "ref": null
+        },
+        {
+          "text": "Go north about 5 steps.",
+          "ref": null
+        },
+        {
+          "text": "Max Revive (hidden) is here. One step aside.",
+          "ref": {
+            "type": "item",
+            "item": "MAX_REVIVE",
+            "map": "DIGLETTS_CAVE"
+          }
+        },
+        {
+          "text": "Head north-west.",
+          "ref": null
+        },
+        {
+          "text": "Go west 3 steps.",
+          "ref": null
+        },
+        {
+          "text": "Go north about 7 steps.",
+          "ref": null
+        },
+        {
+          "text": "Head south-east.",
+          "ref": null
+        },
+        {
+          "text": "Head south-west.",
+          "ref": null
+        },
+        {
+          "text": "Go west one step.",
+          "ref": null
+        },
+        {
+          "text": "Exit to Route 2.",
+          "ref": null
+        },
+        {
+          "text": "Bug Catcher Ed is off the path, 9 steps aside. Beedrill Lv30, Beedrill Lv30, Beedrill Lv30.",
+          "ref": {
+            "type": "trainer",
+            "class": "BUG_CATCHER",
+            "id": "ED"
+          }
+        },
+        {
+          "text": "Psncure Berry (tree) is here. Detour of 9 steps.",
+          "ref": {
+            "type": "item",
+            "item": "PSNCUREBERRY",
+            "map": "ROUTE_2"
+          }
+        },
+        {
+          "text": "Carbos (item ball) is here. Detour of 12 steps.",
+          "ref": {
+            "type": "item",
+            "item": "CARBOS",
+            "map": "ROUTE_2"
+          }
+        },
+        {
+          "text": "Optional detour: Full Heal (hidden) is here. Detour of 31 steps.",
+          "ref": {
+            "type": "item",
+            "item": "FULL_HEAL",
+            "map": "VERMILION_CITY"
+          },
           "optional": true
+        },
+        {
+          "text": "Optional detour: Bug Catcher Rob is off the path, 40 steps aside. Beedrill Lv32, Butterfree Lv32.",
+          "ref": {
+            "type": "trainer",
+            "class": "BUG_CATCHER",
+            "id": "ROB"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Bug Catcher Doug is off the path, 45 steps aside. Ariados Lv34.",
+          "ref": {
+            "type": "trainer",
+            "class": "BUG_CATCHER",
+            "id": "DOUG"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Max Ether (hidden) is here. Detour of 21 steps.",
+          "ref": {
+            "type": "item",
+            "item": "MAX_ETHER",
+            "map": "ROUTE_2"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Full Heal (hidden) is here. Detour of 15 steps.",
+          "ref": {
+            "type": "item",
+            "item": "FULL_HEAL",
+            "map": "ROUTE_2"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Full Restore (hidden) is here. Detour of 28 steps.",
+          "ref": {
+            "type": "item",
+            "item": "FULL_RESTORE",
+            "map": "ROUTE_2"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Revive (hidden) is here. Detour of 24 steps.",
+          "ref": {
+            "type": "item",
+            "item": "REVIVE",
+            "map": "ROUTE_2"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Dire Hit (item ball) is here. Detour of 34 steps.",
+          "ref": {
+            "type": "item",
+            "item": "DIRE_HIT",
+            "map": "ROUTE_2"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Max Potion (item ball) is here. Detour of 26 steps.",
+          "ref": {
+            "type": "item",
+            "item": "MAX_POTION",
+            "map": "ROUTE_2"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Elixer (item ball) is here. Detour of 45 steps.",
+          "ref": {
+            "type": "item",
+            "item": "ELIXER",
+            "map": "ROUTE_2"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Youngster Owen is off the path, 22 steps aside. Growlithe Lv35.",
+          "ref": {
+            "type": "trainer",
+            "class": "YOUNGSTER",
+            "id": "OWEN"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Youngster Jason is off the path, 18 steps aside. Sandslash Lv33, Crobat Lv33.",
+          "ref": {
+            "type": "trainer",
+            "class": "YOUNGSTER",
+            "id": "JASON"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Psychic Herman is off the path, 23 steps aside. Exeggcute Lv30, Exeggcute Lv30, Exeggutor Lv30.",
+          "ref": {
+            "type": "trainer",
+            "class": "PSYCHIC_T",
+            "id": "HERMAN"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Revive (hidden) is here. Detour of 29 steps.",
+          "ref": {
+            "type": "item",
+            "item": "REVIVE",
+            "map": "ROUTE_11"
+          },
+          "optional": true
+        },
+        {
+          "text": "Optional detour: Berry (tree) is here. Detour of 32 steps.",
+          "ref": {
+            "type": "item",
+            "item": "BERRY",
+            "map": "ROUTE_11"
+          },
+          "optional": true
+        },
+        {
+          "text": "Leave toward Pewter City.",
+          "ref": null
         }
       ],
       "reachedExit": true,
       "goalReached": true,
-      "goal": "ROUTE_5",
+      "goal": "PEWTER_CITY",
       "walkTools": [
         "Cut",
         "Rock Smash",
@@ -18479,7 +21279,7 @@
       "id": "boulder",
       "title": "Pewter Gym",
       "progress": "boulder",
-      "next": "After reaching Pewter, head to the gym for Brock. When you’re ready to move on, leave town east and follow Route 3 into Mt. Moon. The road on the other side leads toward Cerulean.",
+      "next": "After reaching Pewter, head to the gym for Brock. When you’re ready to move on, you can return through Diglett’s Cave to Vermilion, or take Route 3 toward Mt. Moon.",
       "gates": [],
       "maps": [
         {
@@ -18956,322 +21756,10 @@
       ]
     },
     {
-      "id": "cascade",
-      "title": "Cerulean Gym",
-      "progress": "cascade",
-      "next": "If Cerulean Gym is empty, check the cape at the end of Route 25 for Misty. Once she returns, head back to the gym for the battle. If you’re still investigating the Power Plant theft, search the gym’s pool for the hidden Machine Part.",
-      "gates": [],
-      "maps": [
-        {
-          "items": [
-            {
-              "item": "BERSERK_GENE",
-              "kind": "hidden",
-              "where": "on the west side",
-              "note": "",
-              "name": "Berserk Gene"
-            }
-          ],
-          "trainers": [],
-          "npcs": [],
-          "marts": [],
-          "wild": [
-            {
-              "time": "surfing",
-              "species": "Goldeen",
-              "symbol": "GOLDEEN",
-              "min": 5,
-              "max": 10
-            },
-            {
-              "time": "surfing",
-              "species": "Seaking",
-              "symbol": "SEAKING",
-              "min": 10,
-              "max": 10
-            }
-          ],
-          "id": "CERULEAN_CITY"
-        },
-        {
-          "items": [
-            {
-              "item": "MACHINE_PART",
-              "kind": "hidden",
-              "where": "in Cerulean Gym (east side of Cerulean City)",
-              "note": "",
-              "name": "Machine Part"
-            }
-          ],
-          "trainers": [
-            {
-              "class": "MISTY",
-              "id": "MISTY1",
-              "where": "in Cerulean Gym (east side of Cerulean City)",
-              "phone": false,
-              "starter": "",
-              "gifts": [],
-              "name": "Leader Misty",
-              "team": [
-                {
-                  "species": "Golduck",
-                  "level": 42,
-                  "symbol": "GOLDUCK"
-                },
-                {
-                  "species": "Quagsire",
-                  "level": 42,
-                  "symbol": "QUAGSIRE"
-                },
-                {
-                  "species": "Lapras",
-                  "level": 44,
-                  "symbol": "LAPRAS"
-                },
-                {
-                  "species": "Starmie",
-                  "level": 47,
-                  "symbol": "STARMIE"
-                }
-              ],
-              "line": ""
-            },
-            {
-              "class": "SWIMMERF",
-              "id": "DIANA",
-              "where": "in Cerulean Gym (east side of Cerulean City)",
-              "phone": false,
-              "starter": "",
-              "gifts": [],
-              "name": "Swimmer♀ Diana",
-              "team": [
-                {
-                  "species": "Golduck",
-                  "level": 37,
-                  "symbol": "GOLDUCK"
-                }
-              ],
-              "line": ""
-            },
-            {
-              "class": "SWIMMERF",
-              "id": "BRIANA",
-              "where": "in Cerulean Gym (east side of Cerulean City)",
-              "phone": false,
-              "starter": "",
-              "gifts": [],
-              "name": "Swimmer♀ Briana",
-              "team": [
-                {
-                  "species": "Seaking",
-                  "level": 35,
-                  "symbol": "SEAKING"
-                },
-                {
-                  "species": "Seaking",
-                  "level": 35,
-                  "symbol": "SEAKING"
-                }
-              ],
-              "line": ""
-            },
-            {
-              "class": "SWIMMERM",
-              "id": "PARKER",
-              "where": "in Cerulean Gym (east side of Cerulean City)",
-              "phone": false,
-              "starter": "",
-              "gifts": [],
-              "name": "Swimmer♂ Parker",
-              "team": [
-                {
-                  "species": "Horsea",
-                  "level": 32,
-                  "symbol": "HORSEA"
-                },
-                {
-                  "species": "Horsea",
-                  "level": 32,
-                  "symbol": "HORSEA"
-                },
-                {
-                  "species": "Seadra",
-                  "level": 35,
-                  "symbol": "SEADRA"
-                }
-              ],
-              "line": ""
-            }
-          ],
-          "npcs": [],
-          "marts": [],
-          "wild": [],
-          "id": "CERULEAN_GYM"
-        },
-        {
-          "items": [],
-          "trainers": [],
-          "npcs": [],
-          "marts": [
-            {
-              "id": "MART_CERULEAN",
-              "items": [
-                "Great Ball",
-                "Ultra Ball",
-                "Super Potion",
-                "Super Repel",
-                "Full Heal",
-                "X Defend",
-                "X Attack",
-                "Dire Hit",
-                "Surf Mail"
-              ]
-            }
-          ],
-          "wild": [],
-          "id": "CERULEAN_MART"
-        },
-        {
-          "items": [],
-          "trainers": [],
-          "npcs": [],
-          "marts": [],
-          "wild": [],
-          "id": "CERULEAN_POKECENTER_1F"
-        }
-      ],
-      "walk": [
-        {
-          "text": "Field moves already available: Cut, Rock Smash, Strength, Surf, Waterfall, Whirlpool.",
-          "ref": null
-        },
-        {
-          "text": "Enter from Route 5.",
-          "ref": null
-        },
-        {
-          "text": "Go north 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Door into Cerulean Pokémon Center 1F.",
-          "ref": null
-        },
-        {
-          "text": "Go east about 6 steps.",
-          "ref": null
-        },
-        {
-          "text": "Door into Cerulean Mart.",
-          "ref": null
-        },
-        {
-          "text": "Go east about 5 steps.",
-          "ref": null
-        },
-        {
-          "text": "Go north one step.",
-          "ref": null
-        },
-        {
-          "text": "Door to Cerulean Gym.",
-          "ref": null
-        },
-        {
-          "text": "Go north about 6 steps.",
-          "ref": null
-        },
-        {
-          "text": "Swimmer♀ Briana is off the path, 3 steps aside. Seaking Lv35, Seaking Lv35.",
-          "ref": {
-            "type": "trainer",
-            "class": "SWIMMERF",
-            "id": "BRIANA"
-          }
-        },
-        {
-          "text": "Swimmer♂ Parker is off the path, 4 steps aside. Horsea Lv32, Horsea Lv32, Seadra Lv35.",
-          "ref": {
-            "type": "trainer",
-            "class": "SWIMMERM",
-            "id": "PARKER"
-          }
-        },
-        {
-          "text": "Go north one step.",
-          "ref": null
-        },
-        {
-          "text": "Machine Part (hidden) is here. One step aside.",
-          "ref": {
-            "type": "item",
-            "item": "MACHINE_PART",
-            "map": "CERULEAN_GYM"
-          }
-        },
-        {
-          "text": "Go north 2 steps.",
-          "ref": null
-        },
-        {
-          "text": "Swimmer♀ Diana is here. Golduck Lv37.",
-          "ref": {
-            "type": "trainer",
-            "class": "SWIMMERF",
-            "id": "DIANA"
-          }
-        },
-        {
-          "text": "Go north 3 steps.",
-          "ref": null
-        },
-        {
-          "text": "Leader Misty is here. Golduck Lv42, Quagsire Lv42, Lapras Lv44, Starmie Lv47.",
-          "ref": {
-            "type": "trainer",
-            "class": "MISTY",
-            "id": "MISTY1"
-          }
-        },
-        {
-          "text": "Optional detour: Berserk Gene (hidden) is here. Detour of 29 steps.",
-          "ref": {
-            "type": "item",
-            "item": "BERSERK_GENE",
-            "map": "CERULEAN_CITY"
-          },
-          "optional": true
-        },
-        {
-          "text": "Leader Misty is here. This finishes the step. Golduck Lv42, Quagsire Lv42, Lapras Lv44, Starmie Lv47.",
-          "ref": {
-            "type": "trainer",
-            "class": "MISTY",
-            "id": "MISTY1"
-          }
-        },
-        {
-          "text": "Leave toward Route 24.",
-          "ref": null
-        }
-      ],
-      "reachedExit": true,
-      "goalReached": true,
-      "goal": "MISTY1",
-      "walkTools": [
-        "Cut",
-        "Rock Smash",
-        "Strength",
-        "Surf",
-        "Waterfall",
-        "Whirlpool"
-      ]
-    },
-    {
       "id": "thunder",
       "title": "Vermilion Gym",
       "progress": "thunder",
-      "next": "Head to Vermilion Gym to challenge Lt. Surge. If you’re following the Power Plant story afterward, go back through Saffron to Cerulean, then leave Cerulean east for Route 9.",
+      "next": "Head to Vermilion Gym to challenge Lt. Surge. After the battle, Celadon’s gym is west of Saffron if you still need Erika.",
       "gates": [],
       "maps": [
         {
@@ -20344,9 +22832,10 @@
       "id": "volcano",
       "title": "Cinnabar Gym",
       "progress": "volcano",
-      "next": "Surf toward the Seafoam Islands along Route 20. Blaine has moved his gym here since the eruption on Cinnabar. Enter the island cave and take the ladder to reach him.",
+      "next": "Surf toward the Seafoam Islands along Route 20. Blaine has moved his gym here since the eruption on Cinnabar. Enter the island cave and take the ladder to reach him. On Cinnabar Island, talk to Blue so he returns to Viridian Gym.",
       "gates": [
-        "Blaine's gym is the Seafoam Gym in this version."
+        "Blaine's gym is the Seafoam Gym in this version.",
+        "Blue stays on Cinnabar Island until you talk to him there."
       ],
       "maps": [
         {
@@ -20479,8 +22968,11 @@
       "id": "earth",
       "title": "Viridian Gym",
       "progress": "earth",
-      "next": "Once you have the other seven Kanto badges, return to Viridian to find Blue in the gym. After earning his badge, speak to Oak in Pallet Town about Mt. Silver. Then leave Viridian west and go through the League gate to reach Route 28.",
-      "gates": [],
+      "next": "Blue is in Viridian Gym after you talked to him on Cinnabar Island. Challenge him for the Earth Badge. Then go south to Pallet Town and speak to Oak. With all sixteen badges, he opens Mt. Silver. Leave Viridian west through the League gate to reach Route 28.",
+      "gates": [
+        "Blue is absent from Viridian Gym until you meet him on Cinnabar Island.",
+        "Prof. Oak opens Mt. Silver only when you have all sixteen badges."
+      ],
       "maps": [
         {
           "items": [],
@@ -20593,6 +23085,37 @@
           ],
           "wild": [],
           "id": "VIRIDIAN_MART"
+        },
+        {
+          "items": [],
+          "trainers": [],
+          "npcs": [],
+          "marts": [],
+          "wild": [
+            {
+              "time": "surfing",
+              "species": "Tentacool",
+              "symbol": "TENTACOOL",
+              "min": 30,
+              "max": 35
+            },
+            {
+              "time": "surfing",
+              "species": "Tentacruel",
+              "symbol": "TENTACRUEL",
+              "min": 35,
+              "max": 35
+            }
+          ],
+          "id": "PALLET_TOWN"
+        },
+        {
+          "items": [],
+          "trainers": [],
+          "npcs": [],
+          "marts": [],
+          "wild": [],
+          "id": "OAKS_LAB"
         }
       ],
       "walk": [
@@ -20601,19 +23124,7 @@
           "ref": null
         },
         {
-          "text": "Enter from Route 1.",
-          "ref": null
-        },
-        {
-          "text": "Go north about 8 steps.",
-          "ref": null
-        },
-        {
-          "text": "Head north-east.",
-          "ref": null
-        },
-        {
-          "text": "Go north about 10 steps.",
+          "text": "Enter from Route 2.",
           "ref": null
         },
         {
@@ -20665,7 +23176,7 @@
           }
         },
         {
-          "text": "Leave toward Route 2.",
+          "text": "Leave toward Route 1.",
           "ref": null
         }
       ],
