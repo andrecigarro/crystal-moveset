@@ -194,6 +194,47 @@ check("the current Guide step is not done yet", Progress.isGuideStepDone(checked
 const unchecked = Progress.checkGuideStep(guide.steps, progress, ilexIndex, false);
 check("unchecking Ilex Forest restores Ilex as current", unchecked.stepId === "ilex" && unchecked.checkpointId === "ilex");
 
+function checkpointIndex(id) {
+  return progress.checkpoints.findIndex((row) => row.id === id);
+}
+check("guide has 50 steps", guide.steps.length === 50, String(guide.steps.length));
+for (let i = 0; i < guide.steps.length; i++) {
+  const step = guide.steps[i];
+  check(step.id + " progress is a checkpoint", checkpointIndex(step.progress) >= 0, step.progress);
+  if (i === 0) continue;
+  check(
+    step.id + " checkpoint is not earlier than " + guide.steps[i - 1].id,
+    checkpointIndex(step.progress) >= checkpointIndex(guide.steps[i - 1].progress),
+    guide.steps[i - 1].progress + " -> " + step.progress
+  );
+}
+check("National Park stays at or after Plain Badge", guide.steps.find((step) => step.id === "national-park").progress === "plain");
+check("Route 42 stays at or after Mineral Badge", guide.steps.find((step) => step.id === "route-42").progress === "mineral");
+
+for (let i = 0; i < guide.steps.length - 1; i++) {
+  const done = Progress.checkGuideStep(guide.steps, progress, i, true);
+  check("Mark done on " + guide.steps[i].id + " advances to " + guide.steps[i + 1].id, done.stepIndex === i + 1 && done.stepId === guide.steps[i + 1].id, JSON.stringify(done));
+  const stayed = Progress.guideStepIndexFromSaved(guide.steps, progress, { checkpointId: done.checkpointId, stepId: done.stepId });
+  check("saved step after Mark done on " + guide.steps[i].id + " stays on " + guide.steps[i + 1].id, stayed === i + 1, String(stayed));
+}
+const mineralIndex = guide.steps.findIndex((step) => step.id === "mineral");
+const route42Index = guide.steps.findIndex((step) => step.id === "route-42");
+const plainIndex = guide.steps.findIndex((step) => step.id === "plain");
+const parkIndex = guide.steps.findIndex((step) => step.id === "national-park");
+check("Mark done on Olivine Gym advances to Route 42 and Mt. Mortar", Progress.checkGuideStep(guide.steps, progress, mineralIndex, true).stepId === "route-42");
+check("Mark done on Goldenrod Gym advances to National Park", Progress.checkGuideStep(guide.steps, progress, plainIndex, true).stepId === "national-park");
+
+for (let i = 0; i < guide.steps.length; i++) {
+  const here = Progress.applyGuideHere(guide.steps, progress, i);
+  check("I'm here on " + guide.steps[i].id + " sets the active step", here.stepIndex === i && here.stepId === guide.steps[i].id, JSON.stringify(here));
+  const stayed = Progress.guideStepIndexFromSaved(guide.steps, progress, { checkpointId: here.checkpointId, stepId: here.stepId });
+  check("saved I'm here on " + guide.steps[i].id + " stays on that step", stayed === i, String(stayed));
+}
+check("I'm here on Route 42 and Mt. Mortar stays on Route 42", Progress.applyGuideHere(guide.steps, progress, route42Index).stepId === "route-42");
+check("I'm here on National Park stays on National Park", Progress.applyGuideHere(guide.steps, progress, parkIndex).stepId === "national-park");
+check("legacy mineral checkpoint without stepId still opens Olivine Gym", Progress.guideStepIndexFromSaved(guide.steps, progress, { checkpointId: "mineral" }) === mineralIndex);
+check("saved Route 42 step wins even if checkpoint is mineral", Progress.guideStepIndexFromSaved(guide.steps, progress, { checkpointId: "mineral", stepId: "route-42" }) === route42Index);
+
 if (failed) {
   console.error(failed + " failed");
   process.exit(1);

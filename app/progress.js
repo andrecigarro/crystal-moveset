@@ -175,14 +175,21 @@
     return id;
   }
 
+  function checkpointFromStep(steps, progress, stepIndex) {
+    const list = steps || [];
+    if (!list.length) return (progress.checkpoints[0] && progress.checkpoints[0].id) || "new-bark";
+    const index = Math.max(0, Math.min(Number(stepIndex) || 0, list.length - 1));
+    return list[index].progress || furthestCheckpoint(list, progress, index);
+  }
+
   function guideStepIndexFromSaved(steps, progress, saved) {
     const list = steps || [];
     if (!list.length) return 0;
-    const checkpointId = (saved && saved.checkpointId) || "new-bark";
     const stepId = (saved && saved.stepId) || "";
     const savedIndex = list.findIndex((step) => step.id === stepId);
+    if (savedIndex >= 0) return savedIndex;
+    const checkpointId = (saved && saved.checkpointId) || "new-bark";
     const current = indexOf(progress, checkpointId);
-    if (savedIndex >= 0 && indexOf(progress, list[savedIndex].progress) === current) return savedIndex;
     const exact = list.findIndex((step) => step.progress === checkpointId);
     if (exact >= 0) return exact;
     let fallback = 0;
@@ -201,7 +208,7 @@
     return {
       stepIndex: index,
       stepId: list[index].id,
-      checkpointId: furthestCheckpoint(list, progress, index),
+      checkpointId: checkpointFromStep(list, progress, index),
       finished: false,
     };
   }
@@ -241,6 +248,7 @@
     bestRecipient,
     helpfulTypes,
     furthestCheckpoint,
+    checkpointFromStep,
     guideStepIndexFromSaved,
     applyGuideHere,
     checkGuideStep,

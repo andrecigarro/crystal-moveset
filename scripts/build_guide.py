@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STEPS_PATH = ROOT / "scripts" / "guide_steps.json"
 OUT = ROOT / "app" / "data" / "guide.json"
 CRYSTAL = ROOT / "app" / "data" / "crystal.json"
+PROGRESS = ROOT / "app" / "data" / "progress.json"
 
 
 def pinned_commit() -> str:
@@ -1098,6 +1099,17 @@ def main() -> int:
             script = script[len(map_script):]
         return human_script(script) or human_script(npc.get("script") or "")
     steps_in = json.loads(STEPS_PATH.read_text(encoding="utf-8"))
+    checkpoints = [row["id"] for row in json.loads(PROGRESS.read_text(encoding="utf-8"))["checkpoints"]]
+    previous = -1
+    for step in steps_in:
+        if step["progress"] not in checkpoints:
+            raise SystemExit(f"{step['id']} progress {step['progress']} is not a checkpoint")
+        at = checkpoints.index(step["progress"])
+        if at < previous:
+            raise SystemExit(
+                f"{step['id']} progress {step['progress']} goes backward from checkpoint index {previous}"
+            )
+        previous = at
     steps = []
     for step in steps_in:
         parsed_maps = []
