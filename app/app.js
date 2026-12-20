@@ -727,7 +727,10 @@ function loadProgress() {
   if (GUIDE && PROGRESS) {
     const steps = guideSteps();
     const here = stepIndexFromProgress();
-    if (steps[here]) guideStepId = steps[here].id;
+    if (steps[here]) {
+      guideStepId = steps[here].id;
+      checkpointId = CrystalProgress.checkpointFromStep(steps, PROGRESS, here);
+    }
   }
 }
 

@@ -6488,7 +6488,7 @@
     {
       "id": "national-park",
       "title": "National Park and Route 35",
-      "progress": "goldenrod",
+      "progress": "plain",
       "next": "Follow Route 35 north into National Park. If you want TM Dig, look for a gap in the northeast fence. Slip through and follow the outside of the fence around the west side toward the southwest corner. Return to the park and use the east gate for Route 36.",
       "gates": [],
       "maps": [
@@ -10395,7 +10395,7 @@
     {
       "id": "route-42",
       "title": "Route 42 and Mt. Mortar",
-      "progress": "ecruteak",
+      "progress": "mineral",
       "next": "Follow Route 42 east toward Mahogany and Surf across the first pond. Check the southwest side of the big rock in the water for a hidden Max Potion. On the strip of land between the ponds, cut the tree to the south if you want to pick Apricorns. Then cross the second pond and continue east into town.",
       "gates": [],
       "maps": [
