@@ -41,6 +41,15 @@ check("Whirlpool is obtained in Team Rocket HQ", progress.machines.HM06.checkpoi
 check("Sunny Day is still locked at Mahogany Gym", Progress.possession(progress, "TM11", "glacier", { auto: true, overrides: {} }) === "missing");
 check("Icy Wind is in the bag at Mahogany Gym", Progress.possession(progress, "TM16", "glacier", { auto: true, overrides: {} }) === "have");
 check("Sunny Day is in the bag after Radio Tower", Progress.possession(progress, "TM11", "radio-tower", { auto: true, overrides: {} }) === "have");
+check("Power Plant comes after Kanto arrival", checkpointIndex("power-plant") > checkpointIndex("kanto"));
+check("Cascade Badge comes after the Power Plant", checkpointIndex("cascade") > checkpointIndex("power-plant"));
+check("Lavender EXPN Card comes after the Cascade Badge", checkpointIndex("lavender") > checkpointIndex("cascade"));
+check("Snorlax comes after Lavender", checkpointIndex("snorlax") > checkpointIndex("lavender"));
+check("Boulder Badge comes after Snorlax", checkpointIndex("boulder") > checkpointIndex("snorlax"));
+check("Zap Cannon unlocks at the Power Plant", progress.machines.TM07.checkpoint === "power-plant");
+check("Dream Eater unlocks after Snorlax opens Viridian", progress.machines.TM42.checkpoint === "snorlax");
+check("Zap Cannon is still locked on Kanto arrival", Progress.possession(progress, "TM07", "kanto", { auto: true, overrides: {} }) === "missing");
+check("Zap Cannon is in the bag after the Power Plant", Progress.possession(progress, "TM07", "power-plant", { auto: true, overrides: {} }) === "have");
 
 const sample = {
   HM05: "Sprout Tower",
@@ -205,6 +214,27 @@ const atGoldenrod = Progress.suggestions({
 });
 check("advisor hides Goldenrod TMs at Ilex", !atIlex.teach.some((row) => row.code === "TM04" || row.code === "TM38"));
 check("advisor offers Goldenrod TMs after Route 34", atGoldenrod.listed.some((row) => row.code === "TM38" && row.reached));
+
+function progressCheckpointIndex(id) {
+  return progress.checkpoints.findIndex((row) => row.id === id);
+}
+for (let i = 1; i < steps.length; i++) {
+  check(
+    steps[i].id + " checkpoint is not earlier than " + steps[i - 1].id,
+    progressCheckpointIndex(steps[i].progress) >= progressCheckpointIndex(steps[i - 1].progress),
+    steps[i - 1].progress + " -> " + steps[i].progress
+  );
+}
+for (let i = 0; i < steps.length - 1; i++) {
+  const done = Progress.checkGuideStep(steps, progress, i, true);
+  check("Mark done on " + steps[i].id + " advances to " + steps[i + 1].id, done.stepIndex === i + 1 && done.stepId === steps[i + 1].id, JSON.stringify(done));
+}
+for (let i = 0; i < steps.length; i++) {
+  const here = Progress.applyGuideHere(steps, progress, i);
+  check("I'm here on " + steps[i].id + " sets the active step", here.stepIndex === i && here.stepId === steps[i].id, JSON.stringify(here));
+  const stayed = Progress.guideStepIndexFromSaved(steps, progress, { checkpointId: here.checkpointId, stepId: here.stepId });
+  check("saved I'm here on " + steps[i].id + " stays on that step", stayed === i, String(stayed));
+}
 
 if (failed) {
   console.error(failed + " failed");

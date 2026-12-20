@@ -66,7 +66,7 @@ const withCut = partyOf(["paras"], { hmRole: "helper" });
 const ilexNoCut = Planner.planStep({ guide, data, party: noCut, stepId: "ilex" });
 const ilexCut = Planner.planStep({ guide, data, party: withCut, stepId: "ilex" });
 
-check("guide has 50 steps", guide.steps.length === 50, String(guide.steps.length));
+check("guide has 52 steps", guide.steps.length === 52, String(guide.steps.length));
 
 const cutNo = ilexNoCut.callouts.find((row) => row.code === "HM01");
 check("Ilex flags HM01 Cut uncovered without a Cut learner", cutNo && cutNo.covered === false, JSON.stringify(cutNo && { covered: cutNo.covered, lines: cutNo.lines }));

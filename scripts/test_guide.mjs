@@ -73,8 +73,8 @@ const leaders = {
   soul: "JANINE1", marsh: "SABRINA1", volcano: "BLAINE1", earth: "BLUE1",
 };
 for (const [badge, id] of Object.entries(leaders)) {
-  const home = guide.steps.find((step) => step.maps.some((map) => map.trainers.some((trainer) => trainer.id === id)));
-  check(id + " is on the " + badge + " step", home && home.progress === badge, home && home.id);
+  const home = guide.steps.find((step) => step.progress === badge && step.maps.some((map) => map.trainers.some((trainer) => trainer.id === id)));
+  check(id + " is on the " + badge + " step", !!home, home && home.id);
 }
 const joey = route30map.trainers.find((trainer) => trainer.id === "JOEY1");
 check("Joey is Youngster Joey", joey && joey.name === "Youngster Joey", joey && joey.name);
@@ -197,7 +197,7 @@ check("unchecking Ilex Forest restores Ilex as current", unchecked.stepId === "i
 function checkpointIndex(id) {
   return progress.checkpoints.findIndex((row) => row.id === id);
 }
-check("guide has 50 steps", guide.steps.length === 50, String(guide.steps.length));
+check("guide has 52 steps", guide.steps.length === 52, String(guide.steps.length));
 for (let i = 0; i < guide.steps.length; i++) {
   const step = guide.steps[i];
   check(step.id + " progress is a checkpoint", checkpointIndex(step.progress) >= 0, step.progress);
@@ -216,6 +216,24 @@ const radioTowerStep = guide.steps.findIndex((step) => step.id === "radio-tower"
 check("Mahogany Gym comes after Team Rocket HQ", glacierStep > rocketHqStep, rocketHqStep + " -> " + glacierStep);
 check("Mahogany Gym comes before Radio Tower", glacierStep < radioTowerStep, glacierStep + " -> " + radioTowerStep);
 check("Ice Path stays after Radio Tower", guide.steps.findIndex((step) => step.id === "ice-path") > radioTowerStep);
+const powerPlantStep = guide.steps.findIndex((step) => step.id === "power-plant");
+const cascadeStep = guide.steps.findIndex((step) => step.id === "cascade");
+const lavenderStep = guide.steps.findIndex((step) => step.id === "lavender");
+const snorlaxStep = guide.steps.findIndex((step) => step.id === "snorlax");
+const boulderStep = guide.steps.findIndex((step) => step.id === "boulder");
+const volcanoStep = guide.steps.findIndex((step) => step.id === "volcano");
+const earthStep = guide.steps.findIndex((step) => step.id === "earth");
+const mtSilverStep = guide.steps.findIndex((step) => step.id === "mt-silver");
+check("Power Plant and Machine Part come before Lavender EXPN Card", powerPlantStep >= 0 && powerPlantStep < lavenderStep, powerPlantStep + " -> " + lavenderStep);
+check("Power Plant and Machine Part come before Snorlax and Diglett's Cave", powerPlantStep < snorlaxStep, powerPlantStep + " -> " + snorlaxStep);
+check("Cerulean Gym comes after the Machine Part and before Lavender", cascadeStep > powerPlantStep && cascadeStep < lavenderStep, cascadeStep + "");
+check("Lavender EXPN Card comes before Snorlax and Diglett's Cave", lavenderStep < snorlaxStep, lavenderStep + " -> " + snorlaxStep);
+check("Pewter Gym comes after Snorlax opens Diglett's Cave", boulderStep > snorlaxStep, snorlaxStep + " -> " + boulderStep);
+check("Cinnabar comes before Viridian Gym", volcanoStep < earthStep, volcanoStep + " -> " + earthStep);
+check("Mt. Silver stays after Viridian Gym", mtSilverStep > earthStep, earthStep + " -> " + mtSilverStep);
+check("legacy kanto checkpoint without stepId still opens S.S. Aqua and Vermilion", Progress.guideStepIndexFromSaved(guide.steps, progress, { checkpointId: "kanto" }) === guide.steps.findIndex((step) => step.id === "kanto-arrival"));
+check("legacy cascade checkpoint without stepId still opens Cerulean Gym", Progress.guideStepIndexFromSaved(guide.steps, progress, { checkpointId: "cascade" }) === cascadeStep);
+check("legacy boulder checkpoint without stepId still opens Pewter Gym", Progress.guideStepIndexFromSaved(guide.steps, progress, { checkpointId: "boulder" }) === boulderStep);
 
 for (let i = 0; i < guide.steps.length - 1; i++) {
   const done = Progress.checkGuideStep(guide.steps, progress, i, true);
