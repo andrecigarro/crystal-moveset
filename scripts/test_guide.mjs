@@ -183,6 +183,8 @@ check("Guide steps have a done checkbox", appJs.includes("data-step-check") && a
 check("switching to Guide scrolls to the current step", /name === "guide"[\s\S]*scrollGuideToCurrent\(\)/.test(appJs));
 check("scroll targets the current Guide step under the sticky header", appJs.includes('document.getElementById("step-" + stepId)') && appJs.includes("scrollIntoView"));
 check("completed Guide steps stay collapsed by default", appJs.includes('index === here ? "open" : ""') && appJs.includes("isGuideStepDone"));
+check("switching to Party or Add resets scroll to the top", appJs.includes("function resetViewScroll()") && /if \(name !== "guide"\) resetViewScroll\(\)/.test(appJs) && appJs.includes("window.scrollTo(0, 0)"));
+check("Add search focus does not pull the page down", appJs.includes("search.focus({ preventScroll: true })"));
 
 const ilexIndex = guide.steps.findIndex((step) => step.id === "ilex");
 check("legacy Ilex save opens Ilex Forest", Progress.guideStepIndexFromSaved(guide.steps, progress, { checkpointId: "ilex", stepId: "ilex" }) === ilexIndex);
